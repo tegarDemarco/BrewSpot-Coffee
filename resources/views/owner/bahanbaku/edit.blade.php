@@ -43,7 +43,7 @@
                 <label class="form-label">Keterangan</label>
                 <textarea name="keterangan" class="form-control" placeholder="Catatan tambahan...">{{ old('keterangan', $bahanBaku->keterangan ?? '') }}</textarea>
             </div>
-            <button type="submit" class="btn btn-primary">💾 {{ isset($bahanBaku) ? 'Perbarui' : 'Simpan' }} Bahan Baku</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" :size="15" /> {{ isset($bahanBaku) ? 'Perbarui' : 'Simpan' }} Bahan Baku</button>
         </form>
     </div>
 </div>

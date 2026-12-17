@@ -21,7 +21,7 @@
                 </div>
             </div>
             <div class="form-group"><label class="form-label">Deskripsi</label><textarea name="deskripsi" class="form-control" placeholder="Deskripsi singkat menu...">{{ old('deskripsi') }}</textarea></div>
-            <button type="submit" class="btn btn-primary">💾 Simpan Menu</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" :size="15" /> Simpan Menu</button>
         </form>
     </div>
 </div>

@@ -4,13 +4,13 @@
 @section('page-sub','Kelola transaksi sesi mangkal')
 @section('content')
 @if(!$kunjungan)
-<div class="alert alert-warning">⚠️ Tidak ada kunjungan aktif. <a href="{{ route('driver.rute.index') }}" style="font-weight:700">Lihat rute →</a></div>
+<div class="alert alert-warning"><x-icon name="alert-triangle" :size="16" /> <span>Tidak ada kunjungan aktif. <a href="{{ route('driver.rute.index') }}" style="font-weight:700">Lihat rute →</a></span></div>
 @else
 <!-- Header info -->
 <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap">
     <div class="card" style="flex:2;min-width:220px">
         <div class="card-body" style="display:flex;align-items:center;gap:14px">
-            <div style="width:48px;height:48px;background:#d1fae5;border-radius:12px;display:grid;place-items:center;font-size:1.4rem">📍</div>
+            <div style="width:48px;height:48px;background:#d1fae5;color:#065f46;border-radius:12px;display:grid;place-items:center"><x-icon name="map-pin" :size="22" /></div>
             <div>
                 <div style="font-size:.68rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em">Lokasi Aktif</div>
                 <div style="font-weight:800;font-size:1rem">{{ $kunjungan->lokasiMangkal->nama_lokasi }}</div>
@@ -35,18 +35,20 @@
 <div class="grid-col-6-6">
     <!-- INPUT TRANSAKSI -->
     <div class="card">
-        <div class="card-header"><h3>➕ Transaksi Baru</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="plus" :size="16" /> Transaksi Baru</h3></div>
         <div class="card-body">
             <form method="POST" action="{{ route('driver.kunjungan.transaksi') }}" id="form-transaksi">
                 @csrf
                 <div id="items-container"></div>
-                <button type="button" onclick="addItem()" class="btn btn-outline" style="width:100%;margin-bottom:16px;border-style:dashed">➕ Tambah Item</button>
+                <button type="button" onclick="addItem()" class="btn btn-outline" style="width:100%;margin-bottom:16px;border-style:dashed;justify-content:center"><x-icon name="plus" :size="14" /> Tambah Item</button>
                 <div class="form-group">
                     <label class="form-label">Metode Pembayaran</label>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                        @foreach(['tunai'=>'💵 Tunai','qris'=>'📱 QRIS','transfer'=>'🏦 Transfer','lainnya'=>'🔄 Lainnya'] as $val => $label)
+                        @foreach(['tunai'=>['label'=>'Tunai','icon'=>'banknote'],'qris'=>['label'=>'QRIS','icon'=>'smartphone'],'transfer'=>['label'=>'Transfer','icon'=>'landmark'],'lainnya'=>['label'=>'Lainnya','icon'=>'refresh-cw']] as $val => $meta)
                         <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:9px;cursor:pointer;font-size:.82rem;transition:.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor=''">
-                            <input type="radio" name="metode_pembayaran" value="{{ $val }}" {{ $val==='tunai'?'checked':'' }} style="accent-color:var(--navy)"> {{ $label }}
+                            <input type="radio" name="metode_pembayaran" value="{{ $val }}" {{ $val==='tunai'?'checked':'' }} style="accent-color:var(--navy)">
+                            <x-icon :name="$meta['icon']" :size="15" />
+                            <span>{{ $meta['label'] }}</span>
                         </label>
                         @endforeach
                     </div>
@@ -61,7 +63,7 @@
                         <span id="totalDisplay" style="color:var(--blue)">Rp 0</span>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width:100%">💾 Simpan Transaksi</button>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><x-icon name="save" :size="15" /> Simpan Transaksi</button>
             </form>
         </div>
     </div>
@@ -70,7 +72,7 @@
     <div>
         <div class="card" style="margin-bottom:14px">
             <div class="card-header">
-                <h3>🧾 Transaksi Sesi Ini</h3>
+                <h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="receipt" :size="16" /> Transaksi Sesi Ini</h3>
                 <span class="badge badge-blue">{{ $kunjungan->sales->count() }} transaksi</span>
             </div>
             <div style="max-height:380px;overflow-y:auto">
@@ -91,14 +93,14 @@
                     @endforeach
                 </div>
                 @empty
-                <div class="empty-state" style="padding:30px"><div class="ei">🧾</div><p>Belum ada transaksi</p></div>
+                <div class="empty-state" style="padding:30px"><div class="ei"><x-icon name="receipt" :size="24" /></div><p>Belum ada transaksi</p></div>
                 @endforelse
             </div>
         </div>
         <form method="POST" action="{{ route('driver.kunjungan.selesai',$kunjungan) }}">
             @csrf
-            <button class="btn btn-danger" style="width:100%;padding:13px;font-size:.9rem" onclick="return confirm('Selesaikan kunjungan di {{ $kunjungan->lokasiMangkal->nama_lokasi }}?')">
-                ⏹ Selesai Mangkal
+            <button class="btn btn-danger" style="width:100%;padding:13px;font-size:.9rem;justify-content:center" onclick="return confirm('Selesaikan kunjungan di {{ $kunjungan->lokasiMangkal->nama_lokasi }}?')">
+                <x-icon name="stop-circle" :size="16" /> Selesai Mangkal
             </button>
         </form>
     </div>

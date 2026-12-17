@@ -10,8 +10,8 @@
         <p>Analisis performa penjualan berdasarkan lokasi, menu, dan metode pembayaran</p>
     </div>
     <div class="action-bar">
-        <a href="{{ route('owner.rekap.pdf', array_merge(request()->query(), ['preview' => 1])) }}" target="_blank" class="btn btn-outline btn-sm">👁️ Preview PDF</a>
-        <a href="{{ route('owner.rekap.pdf', request()->query()) }}" class="btn btn-primary btn-sm">📄 Download PDF</a>
+        <a href="{{ route('owner.rekap.pdf', array_merge(request()->query(), ['preview' => 1])) }}" target="_blank" class="btn btn-outline btn-sm"><x-icon name="eye" :size="14" /> Preview PDF</a>
+        <a href="{{ route('owner.rekap.pdf', request()->query()) }}" class="btn btn-primary btn-sm"><x-icon name="file-text" :size="14" /> Download PDF</a>
     </div>
 </div>
 
@@ -45,7 +45,7 @@
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="btn btn-primary btn-sm">🔍 Tampilkan Rekap</button>
+            <button type="submit" class="btn btn-primary btn-sm"><x-icon name="search" :size="14" /> Tampilkan Rekap</button>
             <a href="{{ route('owner.rekap.index') }}" class="btn btn-outline btn-sm">Reset</a>
         </form>
     </div>
@@ -54,22 +54,22 @@
 <!-- STAT CARDS -->
 <div class="stat-grid" style="margin-bottom:20px">
     <div class="stat-card blue">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon"><x-icon name="wallet" :size="20" /></div>
         <div class="stat-value">Rp {{ number_format($totalPenjualan,0,',','.') }}</div>
         <div class="stat-label">Total Penjualan</div>
     </div>
     <div class="stat-card green">
-        <div class="stat-icon">🧾</div>
+        <div class="stat-icon"><x-icon name="receipt" :size="20" /></div>
         <div class="stat-value">{{ number_format($totalTransaksi) }}</div>
         <div class="stat-label">Total Transaksi</div>
     </div>
     <div class="stat-card orange">
-        <div class="stat-icon">📍</div>
+        <div class="stat-icon"><x-icon name="map-pin" :size="20" /></div>
         <div class="stat-value">{{ number_format($totalKunjungan) }}</div>
         <div class="stat-label">Total Kunjungan</div>
     </div>
     <div class="stat-card purple">
-        <div class="stat-icon">📈</div>
+        <div class="stat-icon"><x-icon name="trending-up" :size="20" /></div>
         <div class="stat-value">Rp {{ number_format($rataRata,0,',','.') }}</div>
         <div class="stat-label">Rata-rata / Transaksi</div>
     </div>
@@ -78,13 +78,13 @@
 <!-- CHART + METODE PEMBAYARAN -->
 <div class="grid-col-7-5" style="margin-bottom:20px">
     <div class="card">
-        <div class="card-header"><h3>📊 Kontribusi Penjualan per Lokasi</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="bar-chart" :size="16" /> Kontribusi Penjualan per Lokasi</h3></div>
         <div class="card-body">
             <canvas id="chartRekapLokasi" height="210"></canvas>
         </div>
     </div>
     <div class="card">
-        <div class="card-header"><h3>💳 Metode Pembayaran</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="credit-card" :size="16" /> Metode Pembayaran</h3></div>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Metode</th><th>Transaksi</th><th>Total</th></tr></thead>
@@ -107,7 +107,7 @@
 <!-- REKAP PER LOKASI -->
 <div class="card" style="margin-bottom:20px">
     <div class="card-header">
-        <h3>📍 Rekap Penjualan Berdasarkan Lokasi</h3>
+        <h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="map-pin" :size="16" /> Rekap Penjualan Berdasarkan Lokasi</h3>
         <span class="badge badge-blue">{{ $rekapLokasi->count() }} lokasi</span>
     </div>
     <div class="table-wrap">
@@ -158,7 +158,7 @@
 
 <!-- REKAP PER MENU -->
 <div class="card">
-    <div class="card-header"><h3>☕ Rekap Penjualan per Menu</h3></div>
+    <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="coffee" :size="16" /> Rekap Penjualan per Menu</h3></div>
     <div class="table-wrap">
         <table>
             <thead><tr><th>#</th><th>Nama Menu</th><th>Kategori</th><th>Qty Terjual</th><th>Total Pendapatan</th></tr></thead>

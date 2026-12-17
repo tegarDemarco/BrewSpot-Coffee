@@ -6,8 +6,9 @@ use Illuminate\Http\Request;
 
 class LokasiController extends Controller {
     public function index() {
-        $lokasi = LokasiMangkal::orderByDesc('created_at')->paginate(10);
-        return view('owner.lokasi.index', compact('lokasi'));
+        $lokasi = LokasiMangkal::withCount('kunjungan')->orderByDesc('created_at')->paginate(10);
+        $mapLokasi = LokasiMangkal::withCount('kunjungan')->orderBy('nama_lokasi')->get();
+        return view('owner.lokasi.index', compact('lokasi', 'mapLokasi'));
     }
     public function create() { return view('owner.lokasi.create'); }
     public function store(Request $r) {
@@ -30,7 +31,9 @@ class LokasiController extends Controller {
             'latitude'    => 'nullable|numeric|between:-90,90',
             'longitude'   => 'nullable|numeric|between:-180,180',
         ]);
-        $lokasi->update($r->only('nama_lokasi','alamat','deskripsi','latitude','longitude','is_active'));
+        $lokasi->update($r->only('nama_lokasi','alamat','deskripsi','latitude','longitude') + [
+            'is_active' => $r->boolean('is_active'),
+        ]);
         return redirect()->route('owner.lokasi.index')->with('success','Lokasi berhasil diperbarui.');
     }
     public function toggleStatus(LokasiMangkal $lokasi) {

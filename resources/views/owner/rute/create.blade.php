@@ -10,7 +10,7 @@
     @csrf
     <div class="grid-2">
         <div class="card">
-            <div class="card-header"><h3>📋 Informasi Rute</h3></div>
+            <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="clipboard" :size="16" /> Informasi Rute</h3></div>
             <div class="card-body">
                 <div class="form-group"><label class="form-label">Nama Rute *</label><input type="text" name="nama_rute" class="form-control" value="{{ old('nama_rute') }}" placeholder="cth: Rute Senin Pagi" required></div>
                 <div class="form-group"><label class="form-label">Driver *</label>
@@ -24,17 +24,17 @@
             </div>
         </div>
         <div class="card">
-            <div class="card-header"><h3>📍 Susun Titik Mangkal</h3></div>
+            <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="map-pin" :size="16" /> Susun Titik Mangkal</h3></div>
             <div class="card-body">
-                <div class="alert alert-info" style="font-size:.78rem;margin-bottom:14px">💡 Tambahkan lokasi sesuai urutan kunjungan. Drag untuk mengubah urutan.</div>
+                <div class="alert alert-info" style="font-size:.78rem;margin-bottom:14px"><x-icon name="lightbulb" :size="15" /> <span>Tambahkan lokasi sesuai urutan kunjungan. Susun urutan titik mangkal dengan rapi.</span></div>
                 <div id="lokasi-container"></div>
-                <button type="button" onclick="addLokasi()" class="btn btn-outline" style="width:100%;border-style:dashed;margin-top:4px">➕ Tambah Lokasi</button>
+                <button type="button" onclick="addLokasi()" class="btn btn-outline" style="width:100%;border-style:dashed;margin-top:4px;justify-content:center"><x-icon name="plus" :size="14" /> Tambah Lokasi</button>
             </div>
         </div>
     </div>
     <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px">
         <a href="{{ route('owner.rute.index') }}" class="btn btn-outline">Batal</a>
-        <button type="submit" class="btn btn-primary">🗺️ Simpan Rute</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="save" :size="15" /> Simpan Rute</button>
     </div>
 </form>
 @endsection

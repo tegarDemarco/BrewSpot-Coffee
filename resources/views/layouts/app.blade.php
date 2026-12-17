@@ -279,7 +279,7 @@
         border-radius: var(--radius-lg); padding: 22px 24px; color: #fff;
         position: relative; overflow: hidden; margin-bottom: 20px;
     }
-    .kunjungan-hero::after { content: '☕'; position: absolute; right: -8px; bottom: -16px; font-size: 6rem; opacity: .07; }
+    .kunjungan-hero::after { content: ''; position: absolute; right: -28px; bottom: -28px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.14) 0%, transparent 70%); pointer-events: none; }
     .kunjungan-hero .kj-status { font-size: .68rem; font-weight: 700; letter-spacing: .1em; color: #4ade80; margin-bottom: 4px; }
     .kunjungan-hero h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 2px; }
     .kunjungan-hero p { font-size: .8rem; opacity: .75; }
@@ -297,7 +297,7 @@
 
     /* ===================== EMPTY STATE ===================== */
     .empty-state { text-align: center; padding: 48px 20px; color: var(--gray-400); }
-    .empty-state .ei { font-size: 2.8rem; margin-bottom: 10px; opacity: .5; }
+    .empty-state .ei { width: 58px; height: 58px; border-radius: 16px; background: var(--gray-100); color: var(--gray-400); display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
     .empty-state p { font-size: .85rem; }
 
     /* ===================== LOCATION CARD (wireframe style) ===================== */
@@ -458,6 +458,9 @@
         </div>
         <div class="topbar-right">
             @auth
+            <button type="button" id="topbarAiBtn" class="topbar-btn" title="Tanya Brew.AI" aria-label="Buka Brew.AI" style="background:#eff6ff;border:1.5px solid #bfdbfe;box-shadow:0 3px 10px rgba(26,86,219,.12)">
+                <x-brewai-avatar :size="24" :animated="true" />
+            </button>
             @php
                 $navNotifs = \App\Models\AppNotification::where('user_id', auth()->id())
                     ->orderByDesc('created_at')->limit(8)->get();
@@ -486,7 +489,7 @@
                         <form method="POST" action="{{ route('notifications.read', $nf) }}" style="margin:0">
                             @csrf
                             <button type="submit" style="width:100%;text-align:left;background:{{ $nf->is_read ? '#fff' : '#eff6ff' }};border:none;border-bottom:1px solid var(--gray-100);padding:11px 16px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:.15s" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='{{ $nf->is_read ? '#fff' : '#eff6ff' }}'">
-                                <span style="font-size:1.1rem;line-height:1.2">{{ $nf->icon }}</span>
+                                <span style="width:30px;height:30px;border-radius:9px;background:{{ $nf->type === 'warning' ? 'var(--accent-soft)' : ($nf->type === 'success' ? '#d1fae5' : 'var(--blue-soft)') }};color:{{ $nf->type === 'warning' ? '#92400e' : ($nf->type === 'success' ? '#065f46' : 'var(--blue)') }};display:grid;place-items:center;flex-shrink:0"><x-icon :name="$nf->icon ?: 'bell'" :size="15" /></span>
                                 <div style="flex:1;min-width:0">
                                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                                         <span style="font-size:.78rem;font-weight:{{ $nf->is_read ? '600' : '800' }};color:var(--gray-900)">{{ $nf->title }}</span>
@@ -498,8 +501,9 @@
                             </button>
                         </form>
                         @empty
-                        <div style="padding:28px 16px;text-align:center;color:var(--gray-400);font-size:.8rem">
-                            🔔 Belum ada notifikasi
+                        <div style="padding:28px 16px;text-align:center;color:var(--gray-400);font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:8px">
+                            <span style="width:40px;height:40px;border-radius:12px;background:var(--gray-100);display:grid;place-items:center;color:var(--gray-400)"><x-icon name="bell" :size="18" /></span>
+                            <span>Belum ada notifikasi</span>
                         </div>
                         @endforelse
                     </div>
@@ -550,6 +554,9 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
+@auth
+@include('components.chatbot-widget')
+@endauth
 @stack('scripts')
 </body>
 </html>

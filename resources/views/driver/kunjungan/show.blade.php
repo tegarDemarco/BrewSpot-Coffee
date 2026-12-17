@@ -8,7 +8,7 @@
 </div>
 <div class="grid-2">
     <div class="card">
-        <div class="card-header"><h3>ℹ️ Info Kunjungan</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="clock" :size="16" /> Info Kunjungan</h3></div>
         <div class="card-body">
             <table style="width:100%;font-size:.85rem">
                 <tr><td style="padding:8px 0;color:var(--gray-500);width:40%">Lokasi</td><td><strong>{{ $kunjungan->lokasiMangkal->nama_lokasi }}</strong></td></tr>
@@ -21,7 +21,7 @@
         </div>
     </div>
     <div class="card">
-        <div class="card-header"><h3>🧾 Transaksi</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="receipt" :size="16" /> Transaksi</h3></div>
         <div class="card-body">
             @forelse($kunjungan->sales as $s)
             <div style="border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px">
@@ -38,7 +38,7 @@
                 <div style="margin-top:8px;text-align:right;font-weight:700;color:var(--blue)">Rp {{ number_format($s->total,0,',','.') }}</div>
             </div>
             @empty
-            <div class="empty-state" style="padding:30px 0"><div class="ei">🧾</div><p>Tidak ada transaksi</p></div>
+            <div class="empty-state" style="padding:30px 0"><div class="ei"><x-icon name="receipt" :size="24" /></div><p>Tidak ada transaksi</p></div>
             @endforelse
         </div>
     </div>

@@ -8,7 +8,7 @@
 </div>
 <div class="grid-2">
     <div class="card">
-        <div class="card-header"><h3>ℹ️ Informasi Kunjungan</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="clock" :size="16" /> Informasi Kunjungan</h3></div>
         <div class="card-body">
             <table style="width:100%;font-size:.85rem">
                 <tr><td style="padding:8px 0;color:var(--gray-500);width:40%">Driver</td><td><strong>{{ $kunjungan->driver->name }}</strong></td></tr>
@@ -23,17 +23,17 @@
                 </td></tr>
                 <tr><td style="padding:8px 0;color:var(--gray-500)">Total Penjualan</td><td><strong style="color:var(--blue);font-size:1.1rem">Rp {{ number_format($kunjungan->sales->where('status','valid')->sum('total'),0,',','.') }}</strong></td></tr>
             </table>
-            @if($kunjungan->catatan) <div class="alert alert-info" style="margin-top:14px;font-size:.8rem">📝 {{ $kunjungan->catatan }}</div> @endif
+            @if($kunjungan->catatan) <div class="alert alert-info" style="margin-top:14px;font-size:.8rem"><x-icon name="file-text" :size="15" /> {{ $kunjungan->catatan }}</div> @endif
             @if($kunjungan->status==='aktif')
             <form method="POST" action="{{ route('owner.kunjungan.force-selesai',$kunjungan) }}" style="margin-top:14px">
                 @csrf @method('PATCH')
-                <button class="btn btn-danger btn-sm" onclick="return confirm('Paksa selesaikan kunjungan ini?')">⏹ Paksa Selesai</button>
+                <button class="btn btn-danger btn-sm" onclick="return confirm('Paksa selesaikan kunjungan ini?')"><x-icon name="stop-circle" :size="14" /> Paksa Selesai</button>
             </form>
             @endif
         </div>
     </div>
     <div class="card">
-        <div class="card-header"><h3>🧾 Transaksi ({{ $kunjungan->sales->count() }})</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="receipt" :size="16" /> Transaksi ({{ $kunjungan->sales->count() }})</h3></div>
         <div class="card-body">
             @forelse($kunjungan->sales as $s)
             <div style="border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px">
@@ -53,7 +53,7 @@
                 </div>
             </div>
             @empty
-            <div class="empty-state" style="padding:30px 0"><div class="ei">🧾</div><p>Tidak ada transaksi</p></div>
+            <div class="empty-state" style="padding:30px 0"><div class="ei"><x-icon name="receipt" :size="24" /></div><p>Tidak ada transaksi</p></div>
             @endforelse
         </div>
     </div>

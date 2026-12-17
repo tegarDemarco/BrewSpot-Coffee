@@ -20,7 +20,7 @@
                 <td><a href="{{ route('driver.kunjungan.show',$k) }}" class="btn btn-xs btn-outline">Detail</a></td>
             </tr>
             @empty
-            <tr><td colspan="7"><div class="empty-state" style="padding:40px"><div class="ei">📋</div><p>Belum ada riwayat kunjungan</p></div></td></tr>
+            <tr><td colspan="7"><div class="empty-state" style="padding:40px"><div class="ei"><x-icon name="clipboard" :size="26" /></div><p>Belum ada riwayat kunjungan</p></div></td></tr>
             @endforelse
             </tbody>
         </table>

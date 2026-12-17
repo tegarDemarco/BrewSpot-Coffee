@@ -26,7 +26,7 @@ class KunjunganController extends Controller {
             'Kunjungan Diselesaikan Pemilik',
             "Kunjungan Anda di {$kunjungan->lokasiMangkal->nama_lokasi} telah diselesaikan oleh pemilik usaha.",
             'warning',
-            '⏹️',
+            'stop-circle',
             route('driver.kunjungan.show', $kunjungan)
         );
         return back()->with('success','Kunjungan berhasil diselesaikan.');

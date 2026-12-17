@@ -17,6 +17,11 @@ Route::middleware('auth')->prefix('notifications')->name('notifications.')->grou
     Route::post('/read-all', [App\Http\Controllers\NotificationController::class, 'readAll'])->name('read-all');
 });
 
+// ---- AI CHATBOT (Owner & Driver) ----
+Route::middleware('auth')->prefix('chatbot')->name('chatbot.')->group(function () {
+    Route::post('/message', [App\Http\Controllers\ChatbotController::class, 'message'])->name('message');
+});
+
 // ---- OWNER ----
 Route::prefix('owner')->name('owner.')->middleware(['auth','owner'])->group(function () {
 

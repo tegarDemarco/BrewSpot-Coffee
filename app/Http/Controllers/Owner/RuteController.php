@@ -45,7 +45,7 @@ class RuteController extends Controller {
             'Rute Baru Ditugaskan',
             "Anda mendapat rute baru: {$rute->nama_rute} (" . count($r->lokasi_ids) . " lokasi) untuk tanggal {$rute->tanggal_berlaku->format('d M Y')}.",
             'info',
-            '🗺️',
+            'map',
             route('driver.rute.show', $rute)
         );
         return redirect()->route('owner.rute.index')->with('success','Rute berhasil dibuat.');

@@ -27,7 +27,7 @@
                 </div>
             </a>
             @empty
-            <div class="empty-state"><div class="ei">🗺️</div><p>Belum ada rute</p></div>
+            <div class="empty-state"><div class="ei"><x-icon name="map" :size="26" /></div><p>Belum ada rute</p></div>
             @endforelse
         </div>
         <div style="padding:12px 16px;border-top:1px solid var(--gray-100)">{{ $rute->links('vendor.pagination.simple-bs') }}</div>
@@ -77,12 +77,12 @@
                 <a href="{{ route('owner.rute.show',$latest) }}" class="btn btn-primary btn-sm" style="flex:1;justify-content:center">Lihat Detail</a>
                 <form method="POST" action="{{ route('owner.rute.destroy',$latest) }}" onsubmit="return confirm('Hapus rute ini?')">
                     @csrf @method('DELETE')
-                    <button class="btn btn-outline btn-sm btn-danger">🗑</button>
+                    <button class="btn btn-outline btn-sm btn-danger" title="Hapus Rute"><x-icon name="trash" :size="14" /></button>
                 </form>
             </div>
         </div>
         @else
-        <div class="card-body"><div class="empty-state"><div class="ei">🗺️</div><p>Pilih rute untuk melihat detail</p></div></div>
+        <div class="card-body"><div class="empty-state"><div class="ei"><x-icon name="map" :size="26" /></div><p>Pilih rute untuk melihat detail</p></div></div>
         @endif
     </div>
 </div>

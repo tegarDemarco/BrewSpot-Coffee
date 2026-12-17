@@ -15,12 +15,12 @@
         <div class="stat-label">Total Bahan Baku</div>
     </div>
     <div class="stat-card orange">
-        <div class="stat-icon">⚠️</div>
+        <div class="stat-icon"><x-icon name="alert-triangle" :size="20" /></div>
         <div class="stat-value">{{ $stokRendah }}</div>
         <div class="stat-label">Stok Rendah</div>
     </div>
     <div class="stat-card green">
-        <div class="stat-icon">✅</div>
+        <div class="stat-icon"><x-icon name="check-circle" :size="20" /></div>
         <div class="stat-value">{{ $stokCukup }}</div>
         <div class="stat-label">Stok Cukup</div>
     </div>
@@ -53,7 +53,7 @@
                 <td style="font-weight:600">Rp {{ number_format($b->harga_satuan,0,',','.') }}</td>
                 <td style="font-size:.78rem;color:var(--gray-500)">{{ Str::limit($b->keterangan,30) ?? '–' }}</td>
                 <td>
-                    @if($isLow) <span class="badge badge-orange">⚠ Stok Rendah</span>
+                    @if($isLow) <span class="badge badge-orange"><x-icon name="alert-triangle" :size="11" /> Stok Rendah</span>
                     @else <span class="badge badge-green">Cukup</span> @endif
                 </td>
                 <td>
@@ -61,13 +61,13 @@
                         <a href="{{ route('owner.bahanbaku.edit',$b) }}" class="btn btn-xs btn-outline">Edit</a>
                         <form method="POST" action="{{ route('owner.bahanbaku.destroy',$b) }}" onsubmit="return confirm('Hapus bahan baku ini?')">
                             @csrf @method('DELETE')
-                            <button class="btn btn-xs btn-danger">🗑</button>
+                            <button class="btn btn-xs btn-danger" title="Hapus"><x-icon name="trash" :size="12" /></button>
                         </form>
                     </div>
                 </td>
             </tr>
             @empty
-            <tr><td colspan="9"><div class="empty-state" style="padding:40px 0"><div class="ei">🌿</div><p>Belum ada bahan baku</p><a href="{{ route('owner.bahanbaku.create') }}" class="btn btn-primary btn-sm" style="margin-top:10px">Tambah Sekarang</a></div></td></tr>
+            <tr><td colspan="9"><div class="empty-state" style="padding:40px 0"><div class="ei"><x-icon name="package" :size="26" /></div><p>Belum ada bahan baku</p><a href="{{ route('owner.bahanbaku.create') }}" class="btn btn-primary btn-sm" style="margin-top:10px">Tambah Sekarang</a></div></td></tr>
             @endforelse
             </tbody>
         </table>

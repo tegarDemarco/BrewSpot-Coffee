@@ -7,8 +7,8 @@
     <div><h1>Laporan & Analitik</h1><p>Pantau performa usaha kamu secara menyeluruh</p></div>
     <div class="action-bar">
         <form method="GET" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--gray-200);border-radius:9px;padding:5px 12px;font-size:.8rem">
-                📅
+            <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--gray-200);border-radius:9px;padding:5px 12px;font-size:.8rem;color:var(--gray-500)">
+                <x-icon name="calendar" :size="14" />
                 <input type="date" name="dari" value="{{ $dari }}" style="border:none;outline:none;font-size:.8rem;font-family:inherit;color:var(--gray-700)">
                 <span style="color:var(--gray-400)">–</span>
                 <input type="date" name="sampai" value="{{ $sampai }}" style="border:none;outline:none;font-size:.8rem;font-family:inherit;color:var(--gray-700)">
@@ -20,8 +20,8 @@
                 @endforeach
             </select>
             <button class="btn btn-primary btn-sm">Tampilkan</button>
-            <a href="{{ route('owner.rekap.index', request()->query()) }}" class="btn btn-outline btn-sm">📑 Rekap Penjualan</a>
-            <a href="{{ route('owner.rekap.pdf', request()->query()) }}" class="btn btn-outline btn-sm" style="background:var(--navy);color:#fff;border-color:var(--navy)">📄 Export PDF</a>
+            <a href="{{ route('owner.rekap.index', request()->query()) }}" class="btn btn-outline btn-sm"><x-icon name="files" :size="14" /> Rekap Penjualan</a>
+            <a href="{{ route('owner.rekap.pdf', request()->query()) }}" class="btn btn-outline btn-sm" style="background:var(--navy);color:#fff;border-color:var(--navy)"><x-icon name="file-text" :size="14" /> Export PDF</a>
         </form>
     </div>
 </div>
@@ -70,7 +70,7 @@
 <!-- RECOMMENDATION BOX -->
 @if($perLokasi->count() > 0)
 <div style="background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:var(--radius-lg);padding:20px 24px;color:#fff;display:flex;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap">
-    <div style="font-size:1.6rem">⭐</div>
+    <div style="width:44px;height:44px;border-radius:12px;background:rgba(245,158,11,.2);color:var(--accent);display:grid;place-items:center;flex-shrink:0"><x-icon name="star" :size="22" /></div>
     <div style="flex:1">
         <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">Rekomendasi</div>
         <div style="font-size:.82rem;opacity:.85;line-height:1.6">
@@ -84,7 +84,7 @@
 <!-- TABLES -->
 <div class="grid-col-6-6">
     <div class="card">
-        <div class="card-header"><h3>🏆 Performa Per Lokasi</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="award" :size="16" /> Performa Per Lokasi</h3></div>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Rank</th><th>Lokasi</th><th>Transaksi</th><th>Kunjungan</th><th>Total</th></tr></thead>
@@ -105,7 +105,7 @@
         </div>
     </div>
     <div class="card">
-        <div class="card-header"><h3>⏰ Jam Terlaris</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="clock" :size="16" /> Jam Terlaris</h3></div>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Jam</th><th>Transaksi</th><th>Total Penjualan</th></tr></thead>
@@ -123,7 +123,7 @@
             </table>
         </div>
         @if($totalTransaksi < 20)
-        <div style="padding:12px 16px"><div class="alert alert-warning" style="margin:0;font-size:.75rem">📊 Data masih terbatas. Hasil adalah ringkasan historis dan belum cukup untuk menyimpulkan pola yang stabil.</div></div>
+        <div style="padding:12px 16px"><div class="alert alert-warning" style="margin:0;font-size:.75rem"><x-icon name="bar-chart" :size="15" /> <span>Data masih terbatas. Hasil adalah ringkasan historis dan belum cukup untuk menyimpulkan pola yang stabil.</span></div></div>
         @endif
     </div>
 </div>

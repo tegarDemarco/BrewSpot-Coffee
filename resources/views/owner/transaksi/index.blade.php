@@ -24,7 +24,7 @@
 <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap">
     <div class="card" style="flex:1;min-width:200px">
         <div class="card-body" style="display:flex;align-items:center;gap:14px">
-            <div style="width:44px;height:44px;background:#d1fae5;border-radius:10px;display:grid;place-items:center;font-size:1.3rem">📍</div>
+            <div style="width:44px;height:44px;background:#d1fae5;color:#065f46;border-radius:10px;display:grid;place-items:center"><x-icon name="map-pin" :size="20" /></div>
             <div>
                 <div style="font-size:.7rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em">Lokasi Aktif</div>
                 <div style="font-weight:800;font-size:.95rem">{{ $kunjunganAktif->lokasiMangkal->nama_lokasi }}</div>
@@ -64,7 +64,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6"><div class="empty-state" style="padding:30px 0"><div class="ei">🧾</div><p>Belum ada transaksi</p></div></td></tr>
+                <tr><td colspan="6"><div class="empty-state" style="padding:30px 0"><div class="ei"><x-icon name="receipt" :size="24" /></div><p>Belum ada transaksi</p></div></td></tr>
                 @endforelse
                 </tbody>
             </table>

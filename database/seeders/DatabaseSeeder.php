@@ -21,17 +21,68 @@ class DatabaseSeeder extends Seeder {
             'password' => Hash::make('password'), 'role' => 'driver', 'is_active' => true, 'phone' => '082345678901',
         ]);
 
-        // Lokasi
+        // Lokasi (Kabupaten Wonosobo, Jawa Tengah - OpenStreetMap)
         $lokasiData = [
-            ['Area Kampus', 'Jl. Kampus Raya No. 1, Kota', 'Dekat area mahasiswa, ramai pagi dan siang'],
-            ['Area Perkantoran', 'Jl. Sudirman No. 45, Kota', 'Kawasan perkantoran, ramai jam makan siang'],
-            ['Alun-alun Kota', 'Alun-alun Utama Kota', 'Lokasi strategis, ramai sore dan malam'],
-            ['Pasar Pagi', 'Jl. Pasar No. 10, Kota', 'Pasar tradisional, ramai pagi hari'],
-            ['Taman Kota', 'Jl. Taman Indah No. 5', 'Dekat taman, cocok untuk santai sore'],
+            [
+                'Kampus UNSIQ Kalibeber',
+                'Jl. Kalibeber, Ngebrak, Kec. Mojotengah, Kab. Wonosobo, Jawa Tengah 56319',
+                'Area mahasiswa UNSIQ Wonosobo, ramai pagi hingga sore hari',
+                -7.3298078,
+                109.9015305,
+            ],
+            [
+                'Kawasan Perkantoran Pemda Wonosobo',
+                'Jl. Soekarno Hatta, Wonosobo Timur, Kec. Wonosobo, Kab. Wonosobo, Jawa Tengah',
+                'Kawasan Kantor Bupati & perkantoran pusat, ramai jam kerja dan makan siang',
+                -7.3607869,
+                109.9039469,
+            ],
+            [
+                'Alun-Alun Wonosobo',
+                'Jl. Pemuda, Jlegong, Kec. Wonosobo, Kab. Wonosobo, Jawa Tengah 56311',
+                'Pusat keramaian kota Wonosobo, strategis untuk mangkal sore dan malam',
+                -7.3587052,
+                109.9030423,
+            ],
+            [
+                'Pasar Induk Wonosobo',
+                'Jl. Jenderal Ahmad Yani, Jlegong, Kec. Wonosobo, Kab. Wonosobo, Jawa Tengah 56311',
+                'Pusat perdagangan pagi dan siang hari dengan mobilitas tinggi',
+                -7.3626523,
+                109.9019097,
+            ],
+            [
+                'Taman Fatmawati Wonosobo',
+                'Ngampel, Tawangsari, Kec. Wonosobo, Kab. Wonosobo, Jawa Tengah',
+                'Area taman rekreasi keluarga di selatan kota, cocok untuk santai sore',
+                -7.3910145,
+                109.8928205,
+            ],
+            [
+                'Terminal Mendolo Wonosobo',
+                'Jl. Raya Kertek, Mendolo, Ngasinan, Kec. Wonosobo, Jawa Tengah 56313',
+                'Titik transit penumpang & jalur wisata arah Kertek dan Dieng',
+                -7.3677503,
+                109.9244498,
+            ],
+            [
+                'Kawasan Wisata Kejajar (Jalur Dieng)',
+                'Kec. Kejajar, Kab. Wonosobo, Jawa Tengah',
+                'Jalur utama wisatawan menuju Dataran Tinggi Dieng, potensial untuk kopi hangat',
+                -7.2471954,
+                109.9527812,
+            ],
         ];
         $lokasi = [];
         foreach ($lokasiData as $l) {
-            $lokasi[] = LokasiMangkal::create(['nama_lokasi'=>$l[0],'alamat'=>$l[1],'deskripsi'=>$l[2],'is_active'=>true]);
+            $lokasi[] = LokasiMangkal::create([
+                'nama_lokasi' => $l[0],
+                'alamat'      => $l[1],
+                'deskripsi'   => $l[2],
+                'latitude'    => $l[3],
+                'longitude'   => $l[4],
+                'is_active'   => true,
+            ]);
         }
 
         // Menu

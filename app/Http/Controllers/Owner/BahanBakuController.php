@@ -27,7 +27,7 @@ class BahanBakuController extends Controller {
                 'Stok Bahan Baku Menipis',
                 "Stok {$bahan->nama_bahan} tersisa {$bahan->stok} {$bahan->satuan} (minimum {$bahan->stok_minimum} {$bahan->satuan}).",
                 'warning',
-                '⚠️',
+                'alert-triangle',
                 route('owner.bahanbaku.edit', $bahan)
             );
         }
@@ -51,7 +51,7 @@ class BahanBakuController extends Controller {
                 'Stok Bahan Baku Menipis',
                 "Stok {$bahanbaku->nama_bahan} tersisa {$bahanbaku->stok} {$bahanbaku->satuan} (minimum {$bahanbaku->stok_minimum} {$bahanbaku->satuan}).",
                 'warning',
-                '⚠️',
+                'alert-triangle',
                 route('owner.bahanbaku.edit', $bahanbaku)
             );
         }

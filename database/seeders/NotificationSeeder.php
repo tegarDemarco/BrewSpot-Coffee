@@ -15,7 +15,7 @@ class NotificationSeeder extends Seeder {
                 'Selamat Datang di BrewSpot',
                 'Sistem notifikasi real-time & rekap penjualan PDF kini aktif untuk memantau operasional.',
                 'info',
-                '🔔',
+                'bell',
                 route('owner.rekap.index')
             );
 
@@ -26,7 +26,7 @@ class NotificationSeeder extends Seeder {
                     'Stok Bahan Baku Menipis',
                     "Stok {$b->nama_bahan} tersisa {$b->stok} {$b->satuan} (minimum {$b->stok_minimum} {$b->satuan}).",
                     'warning',
-                    '⚠️',
+                    'alert-triangle',
                     route('owner.bahanbaku.edit', $b)
                 );
             }
@@ -39,7 +39,7 @@ class NotificationSeeder extends Seeder {
                 'Jadwal Rute Tersedia',
                 'Periksa daftar rute dan titik mangkal Anda hari ini sebelum memulai perjalanan.',
                 'info',
-                '🗺️',
+                'map',
                 route('driver.rute.index')
             );
         }

@@ -8,13 +8,13 @@
         <a href="{{ route('owner.rute.index') }}" class="btn btn-outline">← Kembali</a>
         <form method="POST" action="{{ route('owner.rute.destroy',$rute) }}" onsubmit="return confirm('Hapus rute ini?')">
             @csrf @method('DELETE')
-            <button class="btn btn-danger btn-sm">🗑 Hapus</button>
+            <button class="btn btn-danger btn-sm"><x-icon name="trash" :size="14" /> Hapus</button>
         </form>
     </div>
 </div>
 <div class="grid-2">
     <div class="card">
-        <div class="card-header"><h3>📍 Urutan Lokasi</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="map-pin" :size="16" /> Urutan Lokasi</h3></div>
         <div class="card-body">
             <div class="rute-steps">
             @foreach($rute->details as $d)
@@ -24,7 +24,7 @@
                     <h4>{{ $d->lokasiMangkal->nama_lokasi }}</h4>
                     <p>{{ $d->lokasiMangkal->alamat }}</p>
                     @if($d->jam_rencana_mulai)
-                    <p style="margin-top:3px;color:var(--blue);font-weight:600;font-size:.75rem">⏰ {{ substr($d->jam_rencana_mulai,0,5) }} – {{ substr($d->jam_rencana_selesai,0,5) }}</p>
+                    <p style="margin-top:3px;color:var(--blue);font-weight:600;font-size:.75rem;display:inline-flex;align-items:center;gap:4px"><x-icon name="clock" :size="12" /> {{ substr($d->jam_rencana_mulai,0,5) }} – {{ substr($d->jam_rencana_selesai,0,5) }}</p>
                     @endif
                 </div>
             </div>
@@ -33,7 +33,7 @@
         </div>
     </div>
     <div class="card">
-        <div class="card-header"><h3>🏃 Kunjungan Aktual</h3></div>
+        <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="activity" :size="16" /> Kunjungan Aktual</h3></div>
         <div class="card-body">
             @forelse($rute->kunjungan as $k)
             <div style="border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px">
@@ -50,7 +50,7 @@
                 <div style="margin-top:5px;font-weight:700;font-size:.82rem;color:var(--blue)">Total: Rp {{ number_format($k->sales->where('status','valid')->sum('total'),0,',','.') }}</div>
             </div>
             @empty
-            <div class="empty-state" style="padding:30px 0"><div class="ei">🏃</div><p>Belum ada kunjungan aktual</p></div>
+            <div class="empty-state" style="padding:30px 0"><div class="ei"><x-icon name="activity" :size="24" /></div><p>Belum ada kunjungan aktual</p></div>
             @endforelse
         </div>
     </div>

@@ -14,7 +14,7 @@
                 <div class="form-group"><label class="form-label">Password *</label><input type="password" name="password" class="form-control" required></div>
                 <div class="form-group"><label class="form-label">Konfirmasi *</label><input type="password" name="password_confirmation" class="form-control" required></div>
             </div>
-            <button type="submit" class="btn btn-primary">💾 Simpan Driver</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" :size="15" /> Simpan Driver</button>
         </form>
     </div>
 </div>

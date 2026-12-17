@@ -11,7 +11,7 @@
     </div>
     <div class="action-bar">
         <span style="font-size:.8rem;color:var(--gray-500);background:#fff;border:1px solid var(--gray-200);padding:7px 14px;border-radius:8px;display:flex;align-items:center;gap:6px">
-            📅 {{ now()->locale('id')->isoFormat('D MMMM Y') }}
+            <x-icon name="calendar" :size="14" /> {{ now()->locale('id')->isoFormat('D MMMM Y') }}
         </span>
         <a href="{{ route('owner.rute.create') }}" class="btn btn-primary btn-sm">+ Buat Rute</a>
     </div>
@@ -73,7 +73,7 @@
         <div class="card-body" style="padding:0">
             @forelse($lokasiteratas->take(3) as $i => $l)
             <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--gray-100)">
-                <div style="width:40px;height:40px;border-radius:8px;background:var(--blue-soft);overflow:hidden;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0">📍</div>
+                <div style="width:40px;height:40px;border-radius:8px;background:var(--blue-soft);color:var(--blue);overflow:hidden;display:grid;place-items:center;flex-shrink:0"><x-icon name="map-pin" :size="18" /></div>
                 <div style="flex:1">
                     <div style="font-weight:700;font-size:.85rem">#{{ $i+1 }} {{ $l->nama_lokasi }}</div>
                     <div style="font-size:.73rem;color:var(--gray-500)">Rp {{ number_format($l->total_penjualan,0,',','.') }} • {{ $l->jumlah_transaksi }} Transaksi</div>
@@ -81,7 +81,7 @@
                 <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.7rem">→</div>
             </div>
             @empty
-            <div class="empty-state" style="padding:30px 0"><div class="ei">📊</div><p>Belum ada data</p></div>
+            <div class="empty-state" style="padding:30px 0"><div class="ei"><x-icon name="bar-chart" :size="24" /></div><p>Belum ada data</p></div>
             @endforelse
         </div>
     </div>
@@ -128,7 +128,7 @@
 
 <!-- TIPS -->
 <div class="tips-card">
-    <div class="tips-icon">💡</div>
+    <div class="tips-icon" style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center"><x-icon name="lightbulb" :size="22" /></div>
     <div class="tips-body">
         <h4>Tips untuk kamu</h4>
         <p>

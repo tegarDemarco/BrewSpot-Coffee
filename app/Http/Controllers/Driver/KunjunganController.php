@@ -26,7 +26,7 @@ class KunjunganController extends Controller {
             'Driver Mulai Mangkal',
             "{$driver->name} mulai mangkal di {$lokasi->nama_lokasi}.",
             'info',
-            '📍',
+            'map-pin',
             route('owner.kunjungan.show', $kunjungan)
         );
         return redirect()->route('driver.kunjungan.aktif')->with('success','Mangkal dimulai!');
@@ -45,7 +45,7 @@ class KunjunganController extends Controller {
             'Kunjungan Selesai',
             auth()->user()->name . " telah menyelesaikan mangkal di {$kunjungan->lokasiMangkal->nama_lokasi}.",
             'success',
-            '✅',
+            'check-circle',
             route('owner.kunjungan.show', $kunjungan)
         );
         return redirect()->route('driver.dashboard')->with('success','Kunjungan selesai!');
@@ -88,7 +88,7 @@ class KunjunganController extends Controller {
                 'Transaksi Baru',
                 auth()->user()->name . ' mencatat penjualan Rp ' . number_format($total, 0, ',', '.') . " di {$kunjungan->lokasiMangkal->nama_lokasi}.",
                 'success',
-                '💰',
+                'wallet',
                 route('owner.transaksi.show', $sale)
             );
         });

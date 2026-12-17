@@ -30,7 +30,7 @@
                 <label class="form-label">Tanggal</label>
                 <input type="date" name="tanggal" class="form-control" value="{{ request('tanggal') }}">
             </div>
-            <button class="btn btn-primary btn-sm">🔍 Filter</button>
+            <button class="btn btn-primary btn-sm"><x-icon name="search" :size="14" /> Filter</button>
             <a href="{{ route('owner.kunjungan.index') }}" class="btn btn-outline btn-sm">Reset</a>
         </form>
     </div>
@@ -51,7 +51,7 @@
                 <td><span class="badge badge-blue">{{ $k->sales->count() }}</span></td>
                 <td style="font-weight:700;color:var(--blue);font-size:.82rem">Rp {{ number_format($k->sales->where('status','valid')->sum('total'),0,',','.') }}</td>
                 <td>
-                    @if($k->status==='aktif') <span class="badge badge-green">🟢 Aktif</span>
+                    @if($k->status==='aktif') <span class="badge badge-green"><span style="width:6px;height:6px;border-radius:50%;background:#059669;display:inline-block"></span> Aktif</span>
                     @elseif($k->status==='selesai') <span class="badge badge-blue">Selesai</span>
                     @else <span class="badge badge-red">Batal</span> @endif
                 </td>
@@ -61,14 +61,14 @@
                         @if($k->status==='aktif')
                         <form method="POST" action="{{ route('owner.kunjungan.force-selesai',$k) }}">
                             @csrf @method('PATCH')
-                            <button class="btn btn-xs btn-danger" onclick="return confirm('Paksa selesaikan?')">⏹</button>
+                            <button class="btn btn-xs btn-danger" onclick="return confirm('Paksa selesaikan?')" title="Paksa Selesai"><x-icon name="stop-circle" :size="12" /></button>
                         </form>
                         @endif
                     </div>
                 </td>
             </tr>
             @empty
-            <tr><td colspan="9"><div class="empty-state" style="padding:40px"><div class="ei">🏃</div><p>Tidak ada kunjungan ditemukan</p></div></td></tr>
+            <tr><td colspan="9"><div class="empty-state" style="padding:40px"><div class="ei"><x-icon name="activity" :size="26" /></div><p>Tidak ada kunjungan ditemukan</p></div></td></tr>
             @endforelse
             </tbody>
         </table>

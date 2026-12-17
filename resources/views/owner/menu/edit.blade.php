@@ -22,7 +22,7 @@
             </div>
             <div class="form-group"><label class="form-label">Deskripsi</label><textarea name="deskripsi" class="form-control">{{ old('deskripsi',$menu->deskripsi) }}</textarea></div>
             <div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--gray-700)"><input type="checkbox" name="is_active" value="1" {{ old('is_active',$menu->is_active)?'checked':'' }} style="accent-color:var(--navy)"> Menu Aktif</label></div>
-            <button type="submit" class="btn btn-primary">💾 Perbarui Menu</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" :size="15" /> Perbarui Menu</button>
         </form>
     </div>
 </div>

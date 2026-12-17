@@ -15,7 +15,7 @@
                 <div class="form-group"><label class="form-label">Konfirmasi</label><input type="password" name="password_confirmation" class="form-control"></div>
             </div>
             <div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--gray-700)"><input type="checkbox" name="is_active" value="1" {{ old('is_active',$driver->is_active)?'checked':'' }} style="accent-color:var(--navy)"> Akun Aktif</label></div>
-            <button type="submit" class="btn btn-primary">💾 Perbarui Data</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" :size="15" /> Perbarui Data</button>
         </form>
     </div>
 </div>

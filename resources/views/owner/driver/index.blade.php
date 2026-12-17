@@ -36,7 +36,7 @@
                 </td>
             </tr>
             @empty
-            <tr><td colspan="7"><div class="empty-state" style="padding:40px"><div class="ei">🚴</div><p>Belum ada driver</p></div></td></tr>
+            <tr><td colspan="7"><div class="empty-state" style="padding:40px"><div class="ei"><x-icon name="truck" :size="26" /></div><p>Belum ada driver</p></div></td></tr>
             @endforelse
             </tbody>
         </table>

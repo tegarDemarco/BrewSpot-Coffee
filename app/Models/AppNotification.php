@@ -12,7 +12,7 @@ class AppNotification extends Model {
         return $this->belongsTo(User::class);
     }
 
-    public static function notifyUser(int $userId, string $title, string $message, string $type = 'info', string $icon = '🔔', ?string $url = null): void {
+    public static function notifyUser(int $userId, string $title, string $message, string $type = 'info', string $icon = 'bell', ?string $url = null): void {
         self::create([
             'user_id' => $userId,
             'title'   => $title,
@@ -24,7 +24,7 @@ class AppNotification extends Model {
         ]);
     }
 
-    public static function notifyOwners(string $title, string $message, string $type = 'info', string $icon = '🔔', ?string $url = null): void {
+    public static function notifyOwners(string $title, string $message, string $type = 'info', string $icon = 'bell', ?string $url = null): void {
         $owners = User::where('role', 'owner')->where('is_active', true)->pluck('id');
         foreach ($owners as $ownerId) {
             self::notifyUser($ownerId, $title, $message, $type, $icon, $url);
