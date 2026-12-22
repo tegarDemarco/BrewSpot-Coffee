@@ -3,6 +3,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Owner;
 use App\Http\Controllers\Driver;
+use App\Http\Controllers\Rider;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -30,6 +31,18 @@ Route::prefix('owner')->name('owner.')->middleware(['auth','owner'])->group(func
     // Driver management
     Route::resource('driver', Owner\DriverController::class)->except('destroy','show');
     Route::patch('driver/{driver}/status', [Owner\DriverController::class, 'toggleStatus'])->name('driver.toggle-status');
+
+    // Rider management
+    Route::resource('rider', Owner\RiderController::class)->except('destroy','show');
+    Route::patch('rider/{rider}/status', [Owner\RiderController::class, 'toggleStatus'])->name('rider.toggle-status');
+
+    // Restock lapangan
+    Route::get('restock', [Owner\RestockController::class, 'index'])->name('restock.index');
+    Route::get('restock/create', [Owner\RestockController::class, 'create'])->name('restock.create');
+    Route::post('restock', [Owner\RestockController::class, 'store'])->name('restock.store');
+    Route::get('restock/{restock}', [Owner\RestockController::class, 'show'])->name('restock.show');
+    Route::patch('restock/{restock}/assign', [Owner\RestockController::class, 'assign'])->name('restock.assign');
+    Route::patch('restock/{restock}/cancel', [Owner\RestockController::class, 'cancel'])->name('restock.cancel');
 
     // Lokasi Mangkal
     Route::resource('lokasi', Owner\LokasiController::class)->except('destroy','show');
@@ -81,4 +94,28 @@ Route::prefix('driver')->name('driver.')->middleware(['auth','driver.only'])->gr
 
     Route::get('/riwayat',               [Driver\KunjunganController::class,'riwayat'])->name('riwayat');
     Route::get('/riwayat/{kunjungan}',   [Driver\KunjunganController::class,'showKunjungan'])->name('kunjungan.show');
+
+    // Request Restock dari Driver ke Rider
+    Route::get('/restock',                   [Driver\RestockController::class, 'index'])->name('restock.index');
+    Route::get('/restock/create',            [Driver\RestockController::class, 'create'])->name('restock.create');
+    Route::post('/restock',                  [Driver\RestockController::class, 'store'])->name('restock.store');
+    Route::get('/restock/{restock}',         [Driver\RestockController::class, 'show'])->name('restock.show');
+    Route::post('/restock/{restock}/terima', [Driver\RestockController::class, 'terima'])->name('restock.terima');
+    Route::post('/restock/{restock}/batal',  [Driver\RestockController::class, 'batal'])->name('restock.batal');
+});
+
+// ---- RIDER ----
+Route::prefix('rider')->name('rider.')->middleware(['auth', 'rider.only'])->group(function () {
+
+    Route::get('/dashboard', [Rider\DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/restock',                    [Rider\RestockController::class, 'index'])->name('restock.index');
+    Route::get('/restock/{restock}',          [Rider\RestockController::class, 'show'])->name('restock.show');
+    Route::post('/restock/{restock}/ambil',   [Rider\RestockController::class, 'ambil'])->name('restock.ambil');
+    Route::post('/restock/{restock}/antar',   [Rider\RestockController::class, 'antar'])->name('restock.antar');
+    Route::post('/restock/{restock}/selesai', [Rider\RestockController::class, 'selesai'])->name('restock.selesai');
+    Route::post('/restock/{restock}/batal',   [Rider\RestockController::class, 'batal'])->name('restock.batal');
+
+    Route::get('/peta',    [Rider\RestockController::class, 'peta'])->name('peta');
+    Route::get('/riwayat', [Rider\RestockController::class, 'riwayat'])->name('riwayat');
 });

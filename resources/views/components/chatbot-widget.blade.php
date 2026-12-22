@@ -3,21 +3,30 @@
     $chatbotDefaultModel = config('services.openrouter.default_model', 'openrouter/free');
     $chatbotUser = auth()->user();
     $isOwner = $chatbotUser->isOwner();
+    $isRider = $chatbotUser->isRider();
+    $roleBadgeText = $isOwner ? 'Owner' : ($isRider ? 'Rider' : 'Driver');
     $firstName = Str::words($chatbotUser->name, 1, '');
 
     $quickCards = $isOwner
         ? [
             ['prompt' => 'Ringkasan penjualan hari ini & bulan ini', 'icon' => 'bar-chart'],
             ['prompt' => 'Bahan baku apa yang stoknya menipis?', 'icon' => 'package'],
-            ['prompt' => 'Cara buat rute harian untuk driver', 'icon' => 'map'],
+            ['prompt' => 'Cek status restock lapangan & rider', 'icon' => 'truck'],
             ['prompt' => 'Cek kunjungan driver yang sedang aktif', 'icon' => 'map-pin'],
         ]
-        : [
-            ['prompt' => 'Apa rute dan titik mangkal saya hari ini?', 'icon' => 'map'],
-            ['prompt' => 'Cara mulai mangkal dan input transaksi', 'icon' => 'receipt'],
-            ['prompt' => 'Berapa total penjualan saya hari ini?', 'icon' => 'wallet'],
-            ['prompt' => 'Daftar harga menu kopi aktif', 'icon' => 'coffee'],
-        ];
+        : ($isRider
+            ? [
+                ['prompt' => 'Ada permintaan restock yang menunggu?', 'icon' => 'package'],
+                ['prompt' => 'Cek tugas pengantaran aktif saya', 'icon' => 'truck'],
+                ['prompt' => 'Di mana saja posisi driver aktif sekarang?', 'icon' => 'map-pin'],
+                ['prompt' => 'Panduan alur ambil hingga selesai restock', 'icon' => 'clipboard'],
+            ]
+            : [
+                ['prompt' => 'Apa rute dan titik mangkal saya hari ini?', 'icon' => 'map'],
+                ['prompt' => 'Cara mulai mangkal dan input transaksi', 'icon' => 'receipt'],
+                ['prompt' => 'Cara request restock ke rider', 'icon' => 'truck'],
+                ['prompt' => 'Daftar harga menu kopi aktif', 'icon' => 'coffee'],
+            ]);
 @endphp
 
 <style>
@@ -1022,7 +1031,7 @@
                 <div>
                     <div class="bs-chat-title">
                         Brew.AI
-                        <span class="bs-chat-role-pill">{{ $isOwner ? 'Owner' : 'Driver' }}</span>
+                        <span class="bs-chat-role-pill">{{ $roleBadgeText }}</span>
                     </div>
                     <div class="bs-chat-sub">
                         <span style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block"></span>
@@ -1102,9 +1111,11 @@
                     <h2>Halo, {{ $firstName }}! Aku Brew.AI</h2>
                     <p>
                         @if($isOwner)
-                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan ringkasan penjualan hari ini, stok bahan baku, rute driver, titik mangkal, atau panduan sistem.
+                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan ringkasan penjualan hari ini, stok bahan baku, rute driver, restock rider, atau panduan sistem.
+                        @elseif($isRider)
+                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan antrian restock driver, lokasi driver aktif di Wonosobo, atau panduan pengantaran stok.
                         @else
-                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan jadwal rute Anda hari ini, panduan mangkal, input transaksi, atau daftar menu aktif.
+                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan jadwal rute Anda hari ini, panduan mangkal, request restock ke rider, atau daftar menu aktif.
                         @endif
                     </p>
                     <div class="bs-hero-grid">
@@ -1190,6 +1201,7 @@
     const userId = @json($chatbotUser->id);
     const userName = @json($chatbotUser->name);
     const isOwner = @json($isOwner);
+    const isRider = @json($isRider);
 
     const legacySessionKey = `brewspot_chat_history_v1_${userId}`;
     const sessionsKey = `brewai_chat_sessions_v1_${userId}`;
@@ -1266,9 +1278,13 @@
     }
 
     function welcomeText() {
-        return isOwner
-            ? `Halo **${userName}**! Aku **Brew.AI**, siap bantu memantau penjualan, stok bahan baku, rute driver, titik mangkal, dan panduan sistem BrewSpot.`
-            : `Halo **${userName}**! Aku **Brew.AI**, siap bantu cek rute hari ini, panduan mangkal, input transaksi, dan daftar menu BrewSpot.`;
+        if (isOwner) {
+            return `Halo **${userName}**! Aku **Brew.AI**, siap bantu memantau penjualan, stok bahan baku, rute driver, restock rider, titik mangkal, dan panduan sistem BrewSpot.`;
+        }
+        if (isRider) {
+            return `Halo **${userName}**! Aku **Brew.AI**, siap bantu cek antrian restock, tugas pengantaran aktif, lokasi driver di lapangan, dan panduan alur restock.`;
+        }
+        return `Halo **${userName}**! Aku **Brew.AI**, siap bantu cek rute hari ini, panduan mangkal, request restock ke rider, input transaksi, dan daftar menu BrewSpot.`;
     }
 
     function loadSessions() {

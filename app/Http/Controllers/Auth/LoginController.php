@@ -34,8 +34,13 @@ class LoginController extends Controller {
     }
 
     private function redirectByRole() {
-        return Auth::user()->isOwner()
-            ? redirect()->route('owner.dashboard')
-            : redirect()->route('driver.dashboard');
+        $user = Auth::user();
+        if ($user->isOwner()) {
+            return redirect()->route('owner.dashboard');
+        }
+        if ($user->isRider()) {
+            return redirect()->route('rider.dashboard');
+        }
+        return redirect()->route('driver.dashboard');
     }
 }

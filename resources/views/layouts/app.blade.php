@@ -6,7 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title','BrewSpot') – BrewSpot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
     /* ===================== DESIGN TOKENS ===================== */
@@ -49,13 +51,13 @@
     /* ===================== SIDEBAR ===================== */
     .sidebar {
         width: var(--sidebar-w); background: var(--navy);
-        min-height: 100vh; position: fixed; top: 0; left: 0; z-index: 200;
+        height: 100vh; height: 100dvh; position: fixed; top: 0; bottom: 0; left: 0; z-index: 200;
         display: flex; flex-direction: column; overflow: hidden;
     }
     /* Logo */
     .sidebar-brand {
         padding: 20px 20px 16px; display: flex; align-items: center; gap: 10px;
-        border-bottom: 1px solid rgba(255,255,255,.07);
+        border-bottom: 1px solid rgba(255,255,255,.07); flex-shrink: 0;
     }
     .brand-logo {
         width: 36px; height: 36px; flex-shrink: 0;
@@ -64,8 +66,15 @@
     .brand-text span { font-size: .65rem; color: rgba(255,255,255,.45); font-weight: 400; letter-spacing: .08em; }
 
     /* Nav */
-    .sidebar-nav { flex: 1; padding: 10px 0; overflow-y: auto; }
-    .sidebar-nav::-webkit-scrollbar { width: 0; }
+    .sidebar-nav {
+        flex: 1; min-height: 0; padding: 10px 0; overflow-y: auto;
+        overscroll-behavior: contain; scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,.18) transparent;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 5px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 999px; }
+    .sidebar-nav::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.32); }
     .nav-label {
         padding: 14px 20px 5px; font-size: .6rem; font-weight: 700;
         text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.3);
@@ -89,7 +98,7 @@
 
     /* Sidebar footer */
     .sidebar-footer {
-        padding: 12px 16px 16px; border-top: 1px solid rgba(255,255,255,.07);
+        padding: 12px 16px 16px; border-top: 1px solid rgba(255,255,255,.07); flex-shrink: 0;
     }
     .sidebar-user {
         display: flex; align-items: center; gap: 10px; padding: 8px;
@@ -146,6 +155,7 @@
         background: var(--navy); color: #fff;
     }
     .role-badge.driver { background: var(--blue); }
+    .role-badge.rider  { background: #0f766e; }
 
     /* ===================== CONTENT ===================== */
     .content { padding: 24px 28px; flex: 1; }
@@ -399,6 +409,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 Driver
             </a>
+            <a href="{{ route('owner.rider.index') }}" class="nav-link {{ request()->routeIs('owner.rider.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Rider
+            </a>
+            <a href="{{ route('owner.restock.index') }}" class="nav-link {{ request()->routeIs('owner.restock.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                Restock Lapangan
+            </a>
             <a href="{{ route('owner.kunjungan.index') }}" class="nav-link {{ request()->routeIs('owner.kunjungan.*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 Kunjungan
@@ -406,6 +424,24 @@
             <a href="{{ route('owner.pengaturan') }}" class="nav-link {{ request()->routeIs('owner.pengaturan') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 Pengaturan
+            </a>
+        @elseif(auth()->user()->isRider())
+            <div class="nav-label">Menu Rider</div>
+            <a href="{{ route('rider.dashboard') }}" class="nav-link {{ request()->routeIs('rider.dashboard') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="{{ route('rider.restock.index') }}" class="nav-link {{ request()->routeIs('rider.restock.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Antrian Restock
+            </a>
+            <a href="{{ route('rider.peta') }}" class="nav-link {{ request()->routeIs('rider.peta') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Peta Driver Lapangan
+            </a>
+            <a href="{{ route('rider.riwayat') }}" class="nav-link {{ request()->routeIs('rider.riwayat') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Riwayat Pengantaran
             </a>
         @else
             <div class="nav-label">Main Menu</div>
@@ -420,6 +456,10 @@
             <a href="{{ route('driver.kunjungan.aktif') }}" class="nav-link {{ request()->routeIs('driver.kunjungan.aktif') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 Kunjungan Aktif
+            </a>
+            <a href="{{ route('driver.restock.index') }}" class="nav-link {{ request()->routeIs('driver.restock.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Request Restock
             </a>
             <a href="{{ route('driver.riwayat') }}" class="nav-link {{ request()->routeIs('driver.riwayat') || request()->routeIs('driver.kunjungan.show') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
@@ -512,7 +552,7 @@
             <div class="topbar-user">
                 <div class="avatar">{{ strtoupper(substr(auth()->user()->name,0,2)) }}</div>
                 <span class="uname">{{ Str::words(auth()->user()->name, 1, '') }}</span>
-                <span class="role-badge {{ auth()->user()->isDriver() ? 'driver':'' }}">{{ auth()->user()->isOwner() ? 'Pemilik Usaha':'Driver' }}</span>
+                <span class="role-badge {{ auth()->user()->isDriver() ? 'driver' : (auth()->user()->isRider() ? 'rider' : '') }}">{{ auth()->user()->isOwner() ? 'Pemilik Usaha' : (auth()->user()->isRider() ? 'Rider' : 'Driver') }}</span>
             </div>
             @endauth
         </div>

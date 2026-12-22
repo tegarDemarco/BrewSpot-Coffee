@@ -103,6 +103,9 @@
                 <x-icon name="stop-circle" :size="16" /> Selesai Mangkal
             </button>
         </form>
+        <a href="{{ route('driver.restock.create') }}" class="btn btn-outline" style="width:100%;padding:11px;font-size:.86rem;justify-content:center;margin-top:10px">
+            <x-icon name="truck" :size="16" /> Request Restock dari Rider
+        </a>
     </div>
 </div>
 @endif

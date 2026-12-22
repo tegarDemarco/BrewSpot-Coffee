@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'owner' => \App\Http\Middleware\OwnerOnly::class,
             'driver.only' => \App\Http\Middleware\DriverOnly::class,
+            'rider.only' => \App\Http\Middleware\RiderOnly::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

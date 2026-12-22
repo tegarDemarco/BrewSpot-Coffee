@@ -14,9 +14,13 @@ class User extends Authenticatable {
 
     public function isOwner(): bool { return $this->role === 'owner'; }
     public function isDriver(): bool { return $this->role === 'driver'; }
+    public function isRider(): bool { return $this->role === 'rider'; }
 
     public function ruteSebagaiOwner() { return $this->hasMany(Rute::class, 'owner_id'); }
     public function ruteSebagaiDriver() { return $this->hasMany(Rute::class, 'driver_id'); }
     public function kunjungan()         { return $this->hasMany(Kunjungan::class, 'driver_id'); }
     public function kunjunganAktif()    { return $this->hasOne(Kunjungan::class, 'driver_id')->where('status','aktif'); }
+    public function restockSebagaiDriver() { return $this->hasMany(Restock::class, 'driver_id'); }
+    public function restockSebagaiRider()  { return $this->hasMany(Restock::class, 'rider_id'); }
+    public function restockAktifRider()    { return $this->hasOne(Restock::class, 'rider_id')->whereIn('status', ['diambil', 'diantar']); }
 }

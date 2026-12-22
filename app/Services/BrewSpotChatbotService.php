@@ -6,6 +6,7 @@ use App\Models\BahanBaku;
 use App\Models\Kunjungan;
 use App\Models\LokasiMangkal;
 use App\Models\Menu;
+use App\Models\Restock;
 use App\Models\Rute;
 use App\Models\Sale;
 use App\Models\User;
@@ -210,7 +211,9 @@ class BrewSpotChatbotService
      */
     public function buildSystemPrompt(User $user): string
     {
-        $roleLabel = $user->isOwner() ? 'Owner (Pemilik Usaha)' : 'Driver';
+        $roleLabel = $user->isOwner()
+            ? 'Owner (Pemilik Usaha)'
+            : ($user->isRider() ? 'Rider (Pengantar Restock)' : 'Driver');
         $liveContext = $this->buildLiveContext($user);
 
         return <<<PROMPT
@@ -247,12 +250,20 @@ PANDUAN SISTEM WEBSITE BREWSPOT:
   8. **Rekap Penjualan** (`/owner/rekap`): Rekapitulasi penjualan lengkap beserta tombol ekspor PDF (`/owner/rekap/pdf`).
   9. **Driver** (`/owner/driver`): Kelola data driver dan aktif/nonaktifkan akun driver.
   10. **Kunjungan** (`/owner/kunjungan`): Pantau sesi mangkal driver (aktif/selesai/batal) serta fitur paksa selesai kunjungan jika diperlukan.
-  11. **Pengaturan** (`/owner/pengaturan`): Ubah profil dan password Owner.
+  11. **Rider** (`/owner/rider`): Kelola data akun rider pengantar restock dan aktif/nonaktifkan akun rider.
+  12. **Restock Lapangan** (`/owner/restock`): Pantau seluruh permintaan & penugasan restock dari Driver/Owner ke Rider, tugaskan Rider, atau batalkan restock.
+  13. **Pengaturan** (`/owner/pengaturan`): Ubah profil dan password Owner.
 - Peran **Driver** memiliki menu di sidebar:
   1. **Dashboard** (`/driver/dashboard`): Status kunjungan aktif saat ini (hero card), penjualan hari ini, rute hari ini, dan riwayat kunjungan terakhir.
-  2. **Rute Saya** (`/driver/rute`): Melihat daftar rute yang ditugaskan Owner beserta urutan lokasi & jam rencana, serta tombol untuk memulai mangkal.
-  3. **Kunjungan Aktif** (`/driver/kunjungan/aktif`): Aturan sistem hanya memperbolehkan **1 kunjungan aktif dalam satu waktu**. Selama kunjungan aktif, driver menginput transaksi penjualan (pilih menu aktif, jumlah/qty, metode pembayaran: `tunai`, `transfer`, `qris`, atau `lainnya`, dan catatan opsional), lalu menekan **Selesai Mangkal** jika selesai di titik tersebut. Setiap mulai mangkal, selesai mangkal, dan transaksi baru akan mengirim notifikasi ke Owner.
-  4. **Riwayat Transaksi** (`/driver/riwayat`): Melihat daftar kunjungan yang sudah selesai beserta durasi dan rincian transaksinya.
+  2. **Rute Saya** (`/driver/rute`): Melihat daftar rute yang ditugaskan Owner beserta urutan lokasi & jam rencana, peta OpenStreetMap Wonosobo, serta tombol untuk memulai mangkal.
+  3. **Kunjungan Aktif** (`/driver/kunjungan/aktif`): Aturan sistem hanya memperbolehkan **1 kunjungan aktif dalam satu waktu**. Selama kunjungan aktif, driver menginput transaksi penjualan (pilih menu aktif, jumlah/qty, metode pembayaran: `tunai`, `transfer`, `qris`, atau `lainnya`, dan catatan opsional), tombol request restock ke rider, lalu menekan **Selesai Mangkal** jika selesai di titik tersebut.
+  4. **Request Restock** (`/driver/restock`): Mengajukan permintaan stok produk (menu) atau bahan baku baru saat menipis agar diantarkan oleh Rider ke titik mangkal, serta mengonfirmasi penerimaan stok (`terima`).
+  5. **Riwayat Transaksi** (`/driver/riwayat`): Melihat daftar kunjungan yang sudah selesai beserta durasi dan rincian transaksinya.
+- Peran **Rider (Pengantar Restock)** memiliki menu di sidebar:
+  1. **Dashboard** (`/rider/dashboard`): Tugas pengantaran aktif saat ini, antrian restock menunggu, total selesai hari ini, jumlah driver aktif di lapangan, dan riwayat pengantaran terakhir.
+  2. **Antrian Restock** (`/rider/restock`): Daftar permintaan restock dengan filter (`Aktif & Antrian`, `Menunggu`, `Tugas Saya`, `Selesai`, `Semua`). Alur status: **Menunggu Rider** -> **Ambil Tugas (`diambil`)** -> **Mulai Antar (`diantar`)** -> **Selesaikan Pengantaran (`selesai`)**. Saat selesai, stok gudang `bahan_baku` otomatis dikurangi secara idempoten.
+  3. **Peta Driver Lapangan** (`/rider/peta`): Peta OpenStreetMap area Kabupaten Wonosobo yang menampilkan driver sedang mangkal & titik restock aktif/menunggu lengkap dengan tombol GPS perangkat, satelit, dan layar penuh.
+  4. **Riwayat Pengantaran** (`/rider/riwayat`): Rekam jejak pengantaran restock yang sudah selesai atau dibatalkan oleh Rider.
 
 DATA OPERASIONAL TERKINI (LIVE DARI DATABASE, SESUAI PERAN PENGGUNA):
 {$liveContext}
@@ -317,6 +328,9 @@ PROMPT;
                     : $ruteHariIni->map(fn ($r) => "{$r->nama_rute} [Driver: ".($r->driver->name ?? '-').", Status: {$r->status}]")->implode('; ');
 
                 $totalDriverAktif = User::where('role', 'driver')->where('is_active', true)->count();
+                $totalRiderAktif = User::where('role', 'rider')->where('is_active', true)->count();
+                $restockMenunggu = Restock::where('status', 'menunggu')->count();
+                $restockBerjalan = Restock::whereIn('status', ['diambil', 'diantar'])->count();
                 $lokasiAktif = LokasiMangkal::aktif()->orderBy('nama_lokasi')->pluck('nama_lokasi');
                 $lokasiText = $lokasiAktif->isEmpty() ? 'Belum ada lokasi aktif.' : $lokasiAktif->implode(', ');
 
@@ -325,11 +339,51 @@ PROMPT;
                     '- Penjualan Hari Ini: Rp '.number_format($penjualanHariIni, 0, ',', '.')." ({$transaksiHariIni} transaksi valid)",
                     '- Penjualan Bulan Ini: Rp '.number_format($penjualanBulanIni, 0, ',', '.')." ({$transaksiBulanIni} transaksi valid)",
                     "- Driver Aktif: {$totalDriverAktif} orang",
+                    "- Rider Aktif: {$totalRiderAktif} orang",
+                    "- Restock Lapangan: {$restockMenunggu} menunggu rider, {$restockBerjalan} sedang diproses/diantar",
                     "- Kunjungan Aktif Sekarang ({$kunjunganAktifList->count()}): {$kunjunganAktifText}",
                     "- Rute Hari Ini: {$ruteText}",
                     "- Peringatan Stok Bahan Baku Menipis: {$stokMenipisText}",
                     "- Titik Mangkal Aktif ({$lokasiAktif->count()}): {$lokasiText}",
                     "- Daftar Menu Aktif: {$menuText}",
+                ]);
+            }
+
+            if ($user->isRider()) {
+                $tugasAktif = Restock::with(['driver:id,name', 'lokasiMangkal:id,nama_lokasi', 'items'])
+                    ->where('rider_id', $user->id)
+                    ->whereIn('status', ['diambil', 'diantar'])
+                    ->first();
+
+                $tugasText = $tugasAktif
+                    ? "{$tugasAktif->kode_restock} ({$tugasAktif->status_label}) ke ".($tugasAktif->driver->name ?? 'Driver').' di '.($tugasAktif->lokasiMangkal->nama_lokasi ?? 'lokasi lapangan')." ({$tugasAktif->items->count()} item)."
+                    : 'Tidak ada tugas pengantaran aktif saat ini.';
+
+                $antrian = Restock::with(['driver:id,name', 'lokasiMangkal:id,nama_lokasi'])
+                    ->where('status', 'menunggu')
+                    ->get();
+                $antrianText = $antrian->isEmpty()
+                    ? 'Tidak ada permintaan restock yang menunggu.'
+                    : $antrian->map(fn ($r) => "{$r->kode_restock} [{$r->prioritas}] untuk ".($r->driver->name ?? 'Driver').' di '.($r->lokasiMangkal->nama_lokasi ?? 'lapangan'))->implode('; ');
+
+                $selesaiHariIni = Restock::where('rider_id', $user->id)
+                    ->where('status', 'selesai')
+                    ->whereDate('waktu_selesai', $today)
+                    ->count();
+
+                $driverAktifList = Kunjungan::with(['driver:id,name', 'lokasiMangkal:id,nama_lokasi'])
+                    ->where('status', 'aktif')
+                    ->get();
+                $driverAktifText = $driverAktifList->isEmpty()
+                    ? 'Tidak ada driver yang sedang mangkal saat ini.'
+                    : $driverAktifList->map(fn ($k) => ($k->driver->name ?? 'Driver').' di '.($k->lokasiMangkal->nama_lokasi ?? 'Lokasi'))->implode('; ');
+
+                return implode("\n", [
+                    "- Tanggal: {$todayStr}",
+                    "- Tugas Pengantaran Aktif Anda: {$tugasText}",
+                    "- Antrian Restock Menunggu ({$antrian->count()}): {$antrianText}",
+                    "- Pengantaran Selesai Hari Ini: {$selesaiHariIni} pengantaran",
+                    "- Driver Aktif di Lapangan ({$driverAktifList->count()}): {$driverAktifText}",
                 ]);
             }
 

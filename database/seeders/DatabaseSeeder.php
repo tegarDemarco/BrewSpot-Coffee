@@ -1,6 +1,6 @@
 <?php
 namespace Database\Seeders;
-use App\Models\{User, LokasiMangkal, Menu, Rute, RuteDetail, Kunjungan, Sale, SaleDetail};
+use App\Models\{User, LokasiMangkal, Menu, Rute, RuteDetail, Kunjungan, Sale, SaleDetail, Restock, RestockItem};
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
@@ -19,6 +19,10 @@ class DatabaseSeeder extends Seeder {
         $driver2 = User::create([
             'name' => 'Siti Rahayu', 'email' => 'siti@brewspot.id',
             'password' => Hash::make('password'), 'role' => 'driver', 'is_active' => true, 'phone' => '082345678901',
+        ]);
+        $rider1 = User::create([
+            'name' => 'Andi Pratama', 'email' => 'rider@brewspot.id',
+            'password' => Hash::make('password'), 'role' => 'rider', 'is_active' => true, 'phone' => '083456789012',
         ]);
 
         // Lokasi (Kabupaten Wonosobo, Jawa Tengah - OpenStreetMap)
@@ -146,5 +150,23 @@ class DatabaseSeeder extends Seeder {
                 }
             }
         }
+
+        // Sample Restock untuk Rider
+        $restockSample = Restock::create([
+            'driver_id' => $driver1->id,
+            'lokasi_mangkal_id' => $lokasi[2]->id, // Alun-Alun Wonosobo
+            'created_by' => $driver1->id,
+            'status' => 'menunggu',
+            'prioritas' => 'mendesak',
+            'catatan_driver' => 'Stok kopi susu & es mulai menipis, mohon segera diantar ke Alun-Alun Wonosobo.',
+        ]);
+        RestockItem::create([
+            'restock_id' => $restockSample->id,
+            'item_type' => 'menu',
+            'menu_id' => $menus[1]->id,
+            'nama_item' => $menus[1]->nama_menu,
+            'qty' => 20,
+            'satuan' => 'cup',
+        ]);
     }
 }
