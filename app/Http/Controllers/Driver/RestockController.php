@@ -9,6 +9,7 @@ use App\Models\LokasiMangkal;
 use App\Models\Menu;
 use App\Models\Restock;
 use App\Models\RestockItem;
+use App\Models\Rute;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -34,11 +35,16 @@ class RestockController extends Controller
     {
         $driver = auth()->user();
         $kunjunganAktif = $driver->kunjunganAktif()->with('lokasiMangkal')->first();
+        $ruteAktif = Rute::where('driver_id', $driver->id)
+            ->where('status', 'aktif')
+            ->with(['details.lokasiMangkal', 'details.kunjungan' => fn ($q) => $q->where('driver_id', $driver->id)])
+            ->orderByDesc('tanggal_berlaku')
+            ->first();
         $lokasi = LokasiMangkal::aktif()->orderBy('nama_lokasi')->get();
         $menus = Menu::aktif()->orderBy('kategori')->orderBy('nama_menu')->get();
         $bahanBaku = BahanBaku::orderBy('nama_bahan')->get();
 
-        return view('driver.restock.create', compact('kunjunganAktif', 'lokasi', 'menus', 'bahanBaku'));
+        return view('driver.restock.create', compact('kunjunganAktif', 'ruteAktif', 'lokasi', 'menus', 'bahanBaku'));
     }
 
     public function store(Request $r)
@@ -47,6 +53,8 @@ class RestockController extends Controller
 
         $r->validate([
             'lokasi_mangkal_id' => 'nullable|exists:lokasi_mangkal,id',
+            'driver_latitude' => 'nullable|numeric|between:-90,90',
+            'driver_longitude' => 'nullable|numeric|between:-180,180',
             'prioritas' => 'required|in:normal,mendesak',
             'catatan_driver' => 'nullable|string|max:500',
             'items' => 'required|array|min:1',
@@ -58,12 +66,28 @@ class RestockController extends Controller
 
         $kunjunganAktif = $driver->kunjunganAktif;
         $lokasiId = $r->lokasi_mangkal_id ?: $kunjunganAktif?->lokasi_mangkal_id;
+        $lokasiModel = $lokasiId ? LokasiMangkal::find($lokasiId) : null;
 
-        $restock = DB::transaction(function () use ($r, $driver, $kunjunganAktif, $lokasiId) {
+        $submittedLat = $r->filled('driver_latitude') ? (float) $r->input('driver_latitude') : null;
+        $submittedLng = $r->filled('driver_longitude') ? (float) $r->input('driver_longitude') : null;
+
+        // Ignore coarse IP/VPN coordinates outside Kabupaten Wonosobo and fall back to the selected titik mangkal.
+        if (! LokasiMangkal::isWithinWonosobo($submittedLat, $submittedLng)) {
+            $submittedLat = ($lokasiModel && LokasiMangkal::isWithinWonosobo($lokasiModel->latitude, $lokasiModel->longitude))
+                ? $lokasiModel->latitude
+                : null;
+            $submittedLng = ($lokasiModel && LokasiMangkal::isWithinWonosobo($lokasiModel->latitude, $lokasiModel->longitude))
+                ? $lokasiModel->longitude
+                : null;
+        }
+
+        $restock = DB::transaction(function () use ($r, $driver, $kunjunganAktif, $lokasiId, $submittedLat, $submittedLng) {
             $restock = Restock::create([
                 'driver_id' => $driver->id,
                 'kunjungan_id' => $kunjunganAktif?->id,
                 'lokasi_mangkal_id' => $lokasiId,
+                'driver_latitude' => $submittedLat,
+                'driver_longitude' => $submittedLng,
                 'created_by' => $driver->id,
                 'status' => 'menunggu',
                 'prioritas' => $r->prioritas,

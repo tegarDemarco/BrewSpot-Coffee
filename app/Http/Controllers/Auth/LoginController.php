@@ -41,6 +41,9 @@ class LoginController extends Controller {
         if ($user->isRider()) {
             return redirect()->route('rider.dashboard');
         }
+        if ($user->isBarista()) {
+            return redirect()->route('barista.dashboard');
+        }
         return redirect()->route('driver.dashboard');
     }
 }

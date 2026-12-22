@@ -109,8 +109,16 @@ class RiderRoleTest extends TestCase
     {
         $fx = $this->makeFixture();
 
-        // 1. Driver submits a restock request while actively selling in the field
+        // 1. Driver views request form (OpenStreetMap + active route + real-time GPS) and submits restock
+        $this->actingAs($fx['driver'])->get(route('driver.restock.create'))
+            ->assertOk()
+            ->assertSee('driverRestockMap', false)
+            ->assertSee('navigator.geolocation.watchPosition', false)
+            ->assertSee('BrewSpotOSM.attachControls', false);
+
         $storeRes = $this->actingAs($fx['driver'])->post(route('driver.restock.store'), [
+            'driver_latitude' => -7.3591234,
+            'driver_longitude' => 109.9035678,
             'prioritas' => 'mendesak',
             'catatan_driver' => 'Tolong segera antar ke sisi barat alun-alun',
             'items' => [
@@ -123,6 +131,8 @@ class RiderRoleTest extends TestCase
         $storeRes->assertRedirect(route('driver.restock.show', $restock));
         $this->assertSame('menunggu', $restock->status);
         $this->assertSame($fx['lokasi']->id, $restock->lokasi_mangkal_id);
+        $this->assertEqualsWithDelta(-7.3591234, $restock->driver_latitude, 0.0001);
+        $this->assertEqualsWithDelta(109.9035678, $restock->driver_longitude, 0.0001);
         $this->assertDatabaseHas('app_notifications', [
             'user_id' => $fx['rider']->id,
             'title' => 'Permintaan Restock Baru',
@@ -186,6 +196,36 @@ class RiderRoleTest extends TestCase
             ->assertSee($restock->kode_restock, false);
 
         $this->actingAs($fx['rider'])->get(route('rider.riwayat'))->assertOk();
+    }
+
+    public function test_out_of_area_ip_coordinates_fall_back_to_wonosobo_location(): void
+    {
+        $fx = $this->makeFixture();
+
+        // Simulate coarse out-of-country IP geolocation (e.g. China 35.39, 114.06)
+        $this->actingAs($fx['driver'])->post(route('driver.restock.store'), [
+            'lokasi_mangkal_id' => $fx['lokasi']->id,
+            'driver_latitude' => 35.394627,
+            'driver_longitude' => 114.065132,
+            'prioritas' => 'mendesak',
+            'items' => [
+                ['item_type' => 'bahan_baku', 'item_id' => $fx['bahan']->id, 'qty' => 2, 'satuan' => 'liter'],
+            ],
+        ])->assertRedirect();
+
+        $restock = Restock::latest('id')->firstOrFail();
+        $this->assertEqualsWithDelta((float) $fx['lokasi']->latitude, (float) $restock->driver_latitude, 0.0001);
+        $this->assertEqualsWithDelta((float) $fx['lokasi']->longitude, (float) $restock->driver_longitude, 0.0001);
+
+        // Even if an older record has out-of-bounds coordinates, rider views ignore them and stay in Wonosobo
+        $restock->update([
+            'driver_latitude' => 35.394627,
+            'driver_longitude' => 114.065132,
+        ]);
+
+        $this->actingAs($fx['rider'])->get(route('rider.restock.show', $restock))
+            ->assertOk()
+            ->assertSee('const hasDriverGps = false;', false);
     }
 
     public function test_brew_ai_renders_rider_context(): void

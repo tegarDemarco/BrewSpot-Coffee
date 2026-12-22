@@ -20,7 +20,11 @@
 @php
     $isMine = $restock->rider_id === auth()->id();
     $loc = $restock->lokasiMangkal;
-    $hasCoords = $loc && $loc->latitude !== null && $loc->longitude !== null;
+    $hasLocCoords = $loc && \App\Models\LokasiMangkal::isWithinWonosobo($loc->latitude, $loc->longitude);
+    $hasDriverGps = \App\Models\LokasiMangkal::isWithinWonosobo($restock->driver_latitude, $restock->driver_longitude);
+    $hasCoords = $hasDriverGps || $hasLocCoords;
+    $navLat = $hasDriverGps ? $restock->driver_latitude : ($hasLocCoords ? $loc->latitude : null);
+    $navLng = $hasDriverGps ? $restock->driver_longitude : ($hasLocCoords ? $loc->longitude : null);
 @endphp
 
 <div class="page-header">
@@ -44,7 +48,7 @@
             <div class="card-header">
                 <h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="map-pin" :size="16" /> Lokasi Antar: {{ $loc->nama_lokasi ?? 'Belum ditentukan' }}</h3>
                 @if($hasCoords)
-                <a href="https://www.openstreetmap.org/?mlat={{ $loc->latitude }}&mlon={{ $loc->longitude }}#map=17/{{ $loc->latitude }}/{{ $loc->longitude }}" target="_blank" rel="noopener" class="btn btn-xs btn-outline">Buka OSM ↗</a>
+                <a href="https://www.openstreetmap.org/?mlat={{ $navLat }}&mlon={{ $navLng }}#map=17/{{ $navLat }}/{{ $navLng }}" target="_blank" rel="noopener" class="btn btn-xs btn-outline">Buka OSM ↗</a>
                 @endif
             </div>
             <div id="riderDetailMap" class="bs-map-canvas"></div>
@@ -73,6 +77,11 @@
                         <td style="font-size:.78rem;color:var(--gray-500)">
                             @if($item->item_type === 'bahan_baku' && $item->bahanBaku)
                                 {{ rtrim(rtrim(number_format($item->bahanBaku->stok, 2, ',', '.'), '0'), ',') }} {{ $item->bahanBaku->satuan }}
+                                @if($restock->stok_dipotong)
+                                    <span class="badge badge-green" style="margin-left:4px">Terpotong</span>
+                                @endif
+                            @elseif($item->item_type === 'menu' && $item->menu)
+                                {{ rtrim(rtrim(number_format($item->menu->stok_produksi, 2, ',', '.'), '0'), ',') }} cup
                                 @if($restock->stok_dipotong)
                                     <span class="badge badge-green" style="margin-left:4px">Terpotong</span>
                                 @endif
@@ -194,22 +203,37 @@
 <script>
 (function () {
     const wonosoboCenter = [-7.3614, 109.9017];
-    const hasCoords = @json($hasCoords);
-    const lat = @json($hasCoords ? (float) $loc->latitude : null);
-    const lng = @json($hasCoords ? (float) $loc->longitude : null);
+    const hasLocCoords = @json($hasLocCoords);
+    const locLat = @json($hasLocCoords ? (float) $loc->latitude : null);
+    const locLng = @json($hasLocCoords ? (float) $loc->longitude : null);
+    const hasDriverGps = @json($hasDriverGps);
+    const gpsLat = @json($hasDriverGps ? (float) $restock->driver_latitude : null);
+    const gpsLng = @json($hasDriverGps ? (float) $restock->driver_longitude : null);
     const title = @json($loc->nama_lokasi ?? 'Lokasi Pengantaran');
     const alamat = @json($loc->alamat ?? '');
 
+    const initialCenter = hasDriverGps
+        ? [gpsLat, gpsLng]
+        : (hasLocCoords ? [locLat, locLng] : wonosoboCenter);
+
     const map = L.map('riderDetailMap', {
-        center: hasCoords ? [lat, lng] : wonosoboCenter,
-        zoom: hasCoords ? 15 : 13,
+        center: initialCenter,
+        zoom: (hasDriverGps || hasLocCoords) ? 15 : 13,
     });
+
+    const bounds = [];
+    if (hasLocCoords) bounds.push([locLat, locLng]);
+    if (hasDriverGps) bounds.push([gpsLat, gpsLng]);
 
     const statusEl = document.getElementById('riderDetMapStatus');
     window.BrewSpotOSM.attachControls({
         map,
         cardEl: document.getElementById('riderDetailMapCard'),
-        onCenter: () => hasCoords ? map.setView([lat, lng], 16) : map.setView(wonosoboCenter, 13),
+        onCenter: () => {
+            if (bounds.length > 1) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+            else if (bounds.length === 1) map.setView(bounds[0], 16);
+            else map.setView(wonosoboCenter, 13);
+        },
         onStatus: function (msg, type) {
             if (!statusEl) return;
             statusEl.textContent = msg;
@@ -217,17 +241,49 @@
         },
     });
 
-    if (hasCoords) {
-        const marker = L.marker([lat, lng], {
+    if (hasLocCoords) {
+        const marker = L.marker([locLat, locLng], {
             icon: window.BrewSpotOSM.makeRoutePinIcon('R', @json($restock->status === 'selesai' ? 'selesai' : 'aktif')),
             title,
         }).addTo(map);
         marker.bindPopup(`
             <div>
-                <strong style="font-size:13px;color:#0d1b3e">${window.BrewSpotOSM.escapeHtml(title)}</strong>
-                <div style="font-size:11.5px;color:#475569;margin-top:4px">${window.BrewSpotOSM.escapeHtml(alamat)}</div>
+                <strong style="font-size:13px;color:#0a0a0a;text-transform:uppercase">${window.BrewSpotOSM.escapeHtml(title)}</strong>
+                <div style="font-size:11.5px;color:#52524c;margin-top:4px">${window.BrewSpotOSM.escapeHtml(alamat)}</div>
+            </div>
+        `, { className: 'bs-osm-popup' });
+        if (!hasDriverGps) marker.openPopup();
+    }
+
+    if (hasDriverGps) {
+        const gpsIcon = L.divIcon({
+            className: '',
+            html: '<div class="bs-device-dot"></div>',
+            iconSize: [16, 16],
+            iconAnchor: [8, 8],
+        });
+        const gpsMarker = L.marker([gpsLat, gpsLng], { icon: gpsIcon, zIndexOffset: 950 }).addTo(map);
+        gpsMarker.bindPopup(`
+            <div>
+                <strong style="font-size:13px;color:#0a0a0a;text-transform:uppercase">Posisi Real-Time Driver</strong>
+                <div style="font-size:11px;color:#52524c;margin-top:3px"><code>${gpsLat.toFixed(6)}, ${gpsLng.toFixed(6)}</code></div>
             </div>
         `, { className: 'bs-osm-popup' }).openPopup();
+    }
+
+    if (hasLocCoords && hasDriverGps) {
+        const distSq = Math.pow(locLat - gpsLat, 2) + Math.pow(locLng - gpsLng, 2);
+        if (distSq > 0.00000004) {
+            L.polyline([[locLat, locLng], [gpsLat, gpsLng]], {
+                color: '#ff3b1d',
+                weight: 3,
+                opacity: 0.85,
+                dashArray: '6, 6',
+            }).addTo(map);
+        }
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 17 });
+    } else if (hasDriverGps || hasLocCoords) {
+        map.setView(initialCenter, 16);
     }
 })();
 </script>

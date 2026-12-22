@@ -16,43 +16,45 @@
 .bs-map-pin {
     width: 30px;
     height: 30px;
-    border-radius: 50% 50% 50% 0;
-    transform: rotate(-45deg);
-    border: 2.5px solid #ffffff;
-    box-shadow: 0 4px 10px rgba(13, 27, 62, 0.32);
+    border-radius: 0;
+    transform: none;
+    border: 2px solid #0a0a0a;
+    box-shadow: 3px 3px 0 #0a0a0a;
     display: grid;
     place-items: center;
     transition: transform .15s ease;
 }
 .bs-map-pin.active {
-    background: linear-gradient(135deg, #0d1b3e 0%, #1a56db 100%);
+    background: #ffe600;
 }
 .bs-map-pin.inactive {
-    background: #94a3b8;
+    background: #d4d4ca;
 }
 .bs-map-pin-inner {
     width: 10px;
     height: 10px;
-    border-radius: 50%;
-    background: #fbbf24;
-    transform: rotate(45deg);
+    border-radius: 0;
+    background: #ff3b1d;
+    border: 1.5px solid #0a0a0a;
+    transform: none;
 }
 .bs-map-pin.inactive .bs-map-pin-inner {
-    background: #f1f5f9;
+    background: #ffffff;
 }
 .bs-osm-popup .leaflet-popup-content-wrapper {
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(13, 27, 62, 0.18);
+    border-radius: 0;
+    border: 2px solid #0a0a0a;
+    box-shadow: 4px 4px 0 #0a0a0a;
     padding: 2px;
 }
 .bs-osm-popup .leaflet-popup-content {
     margin: 11px 13px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     min-width: 210px;
 }
 .lokasi-list-item.is-selected {
-    border-color: var(--blue);
-    background: #eff6ff;
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 #0a0a0a;
 }
 </style>
 @endpush
@@ -122,7 +124,7 @@
                 data-lng="{{ $l->longitude }}"
                 style="{{ ($l->latitude && $l->longitude) ? 'cursor:pointer' : '' }}"
             >
-                <div class="lokasi-thumb" style="background:{{ $l->is_active ? 'var(--blue-soft)':'var(--gray-100)' }};color:{{ $l->is_active ? 'var(--blue)':'var(--gray-400)' }}"><x-icon name="map-pin" :size="20" /></div>
+                <div class="lokasi-thumb" style="background:{{ $l->is_active ? 'var(--yellow)':'var(--gray-100)' }};color:{{ $l->is_active ? 'var(--ink)':'var(--gray-400)' }}"><x-icon name="map-pin" :size="20" /></div>
                 <div class="lokasi-info">
                     <strong>{{ $l->nama_lokasi }}</strong>
                     <span>{{ Str::limit($l->alamat, 48) }}</span>
@@ -250,25 +252,25 @@
         }).addTo(map);
 
         const statusBadge = loc.is_active
-            ? '<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700">Aktif</span>'
-            : '<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700">Nonaktif</span>';
+            ? '<span style="background:#bbf7d0;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:2px 7px;font-size:10px;font-weight:700;text-transform:uppercase">Aktif</span>'
+            : '<span style="background:#ff3b1d;color:#ffffff;border:1.5px solid #0a0a0a;padding:2px 7px;font-size:10px;font-weight:700;text-transform:uppercase">Nonaktif</span>';
 
         const osmLink = `https://www.openstreetmap.org/?mlat=${loc.latitude}&mlon=${loc.longitude}#map=17/${loc.latitude}/${loc.longitude}`;
 
         const popupHtml = `
             <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
-                    <strong style="font-size:13px;color:#0d1b3e">${escapeHtml(loc.nama_lokasi)}</strong>
+                    <strong style="font-size:13px;color:#0a0a0a;text-transform:uppercase">${escapeHtml(loc.nama_lokasi)}</strong>
                     ${statusBadge}
                 </div>
-                <div style="font-size:11.5px;color:#475569;line-height:1.45;margin-bottom:6px">${escapeHtml(loc.alamat)}</div>
-                ${loc.deskripsi ? `<div style="font-size:11px;color:#64748b;margin-bottom:6px">${escapeHtml(loc.deskripsi)}</div>` : ''}
-                <div style="font-size:10.5px;color:#64748b;margin-bottom:8px">
+                <div style="font-size:11.5px;color:#52524c;line-height:1.45;margin-bottom:6px">${escapeHtml(loc.alamat)}</div>
+                ${loc.deskripsi ? `<div style="font-size:11px;color:#52524c;margin-bottom:6px">${escapeHtml(loc.deskripsi)}</div>` : ''}
+                <div style="font-size:10.5px;color:#52524c;margin-bottom:8px">
                     Koordinat: <code>${loc.latitude.toFixed(5)}, ${loc.longitude.toFixed(5)}</code> • ${loc.kunjungan_count} kunjungan
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <a href="${escapeHtml(loc.edit_url)}" style="background:#0d1b3e;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none">Edit Lokasi</a>
-                    <a href="${osmLink}" target="_blank" rel="noopener" style="background:#eff6ff;color:#1a56db;border:1px solid #bfdbfe;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none">Buka OSM ↗</a>
+                    <a href="${escapeHtml(loc.edit_url)}" style="background:#ffe600;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:4px 9px;font-size:11px;font-weight:700;text-decoration:none;text-transform:uppercase">Edit Lokasi</a>
+                    <a href="${osmLink}" target="_blank" rel="noopener" style="background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:4px 9px;font-size:11px;font-weight:700;text-decoration:none;text-transform:uppercase">Buka OSM ↗</a>
                 </div>
             </div>
         `;

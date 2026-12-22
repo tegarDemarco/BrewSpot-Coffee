@@ -6,6 +6,7 @@ use App\Models\BahanBaku;
 use App\Models\Kunjungan;
 use App\Models\LokasiMangkal;
 use App\Models\Menu;
+use App\Models\MenuProduction;
 use App\Models\Restock;
 use App\Models\Rute;
 use App\Models\Sale;
@@ -213,7 +214,9 @@ class BrewSpotChatbotService
     {
         $roleLabel = $user->isOwner()
             ? 'Owner (Pemilik Usaha)'
-            : ($user->isRider() ? 'Rider (Pengantar Restock)' : 'Driver');
+            : ($user->isRider()
+                ? 'Rider (Pengantar Restock)'
+                : ($user->isBarista() ? 'Barista (Produksi Produk)' : 'Driver'));
         $liveContext = $this->buildLiveContext($user);
 
         return <<<PROMPT
@@ -241,7 +244,7 @@ ATURAN UTAMA & BATASAN KETAT:
 PANDUAN SISTEM WEBSITE BREWSPOT:
 - Peran **Owner (Pemilik Usaha)** memiliki menu di sidebar:
   1. **Dashboard** (`/owner/dashboard`): Ringkasan total penjualan bulan ini, jumlah transaksi valid, lokasi aktif, driver aktif, grafik penjualan 7 hari terakhir, lokasi terlaris, dan kunjungan terbaru.
-  2. **Menu** (`/owner/menu`): Tambah/edit menu kopi & non-kopi (`kopi` / `non-kopi`), atur harga, deskripsi, serta aktif/nonaktifkan menu.
+  2. **Menu** (`/owner/menu`): Tambah/edit menu kopi & non-kopi (`kopi` / `non-kopi`), atur harga, stok siap restock (`stok_produksi`), batas minimum (`stok_minimum`), deskripsi, serta aktif/nonaktifkan menu.
   3. **Bahan Baku** (`/owner/bahanbaku`): Kelola stok bahan baku, stok minimum, satuan, harga satuan. Jika `stok <= stok_minimum`, statusnya menjadi stok menipis dan sistem mengirim notifikasi peringatan ke Owner.
   4. **Titik Mangkal** (`/owner/lokasi`): Kelola lokasi mangkal (nama lokasi, alamat, deskripsi, latitude/longitude, status aktif/nonaktif).
   5. **Rute & Jadwal** (`/owner/rute`): Buat penugasan rute harian untuk driver berisi urutan titik mangkal dan rencana jam mulai–selesai. Driver menerima notifikasi otomatis saat ditugaskan.
@@ -251,8 +254,10 @@ PANDUAN SISTEM WEBSITE BREWSPOT:
   9. **Driver** (`/owner/driver`): Kelola data driver dan aktif/nonaktifkan akun driver.
   10. **Kunjungan** (`/owner/kunjungan`): Pantau sesi mangkal driver (aktif/selesai/batal) serta fitur paksa selesai kunjungan jika diperlukan.
   11. **Rider** (`/owner/rider`): Kelola data akun rider pengantar restock dan aktif/nonaktifkan akun rider.
-  12. **Restock Lapangan** (`/owner/restock`): Pantau seluruh permintaan & penugasan restock dari Driver/Owner ke Rider, tugaskan Rider, atau batalkan restock.
-  13. **Pengaturan** (`/owner/pengaturan`): Ubah profil dan password Owner.
+  12. **Barista** (`/owner/barista`): Kelola data akun barista produksi produk dan aktif/nonaktifkan akun barista.
+  13. **Produksi Barista** (`/owner/produksi`): Pantau seluruh batch produksi menu yang dikerjakan Barista beserta bahan baku yang digunakan dan stok produk siap restock.
+  14. **Restock Lapangan** (`/owner/restock`): Pantau seluruh permintaan & penugasan restock dari Driver/Owner ke Rider, tugaskan Rider, atau batalkan restock.
+  15. **Pengaturan** (`/owner/pengaturan`): Ubah profil dan password Owner.
 - Peran **Driver** memiliki menu di sidebar:
   1. **Dashboard** (`/driver/dashboard`): Status kunjungan aktif saat ini (hero card), penjualan hari ini, rute hari ini, dan riwayat kunjungan terakhir.
   2. **Rute Saya** (`/driver/rute`): Melihat daftar rute yang ditugaskan Owner beserta urutan lokasi & jam rencana, peta OpenStreetMap Wonosobo, serta tombol untuk memulai mangkal.
@@ -261,9 +266,13 @@ PANDUAN SISTEM WEBSITE BREWSPOT:
   5. **Riwayat Transaksi** (`/driver/riwayat`): Melihat daftar kunjungan yang sudah selesai beserta durasi dan rincian transaksinya.
 - Peran **Rider (Pengantar Restock)** memiliki menu di sidebar:
   1. **Dashboard** (`/rider/dashboard`): Tugas pengantaran aktif saat ini, antrian restock menunggu, total selesai hari ini, jumlah driver aktif di lapangan, dan riwayat pengantaran terakhir.
-  2. **Antrian Restock** (`/rider/restock`): Daftar permintaan restock dengan filter (`Aktif & Antrian`, `Menunggu`, `Tugas Saya`, `Selesai`, `Semua`). Alur status: **Menunggu Rider** -> **Ambil Tugas (`diambil`)** -> **Mulai Antar (`diantar`)** -> **Selesaikan Pengantaran (`selesai`)**. Saat selesai, stok gudang `bahan_baku` otomatis dikurangi secara idempoten.
+  2. **Antrian Restock** (`/rider/restock`): Daftar permintaan restock dengan filter (`Aktif & Antrian`, `Menunggu`, `Tugas Saya`, `Selesai`, `Semua`). Alur status: **Menunggu Rider** -> **Ambil Tugas (`diambil`)** -> **Mulai Antar (`diantar`)** -> **Selesaikan Pengantaran (`selesai`)**. Saat selesai, stok gudang `bahan_baku` atau `stok_produksi` menu (jika item bertipe produk/menu) otomatis dikurangi secara idempoten, dan notifikasi dikirim ke Barista/Owner bila stok menipis.
   3. **Peta Driver Lapangan** (`/rider/peta`): Peta OpenStreetMap area Kabupaten Wonosobo yang menampilkan driver sedang mangkal & titik restock aktif/menunggu lengkap dengan tombol GPS perangkat, satelit, dan layar penuh.
   4. **Riwayat Pengantaran** (`/rider/riwayat`): Rekam jejak pengantaran restock yang sudah selesai atau dibatalkan oleh Rider.
+- Peran **Barista (Produksi Produk)** memiliki menu di sidebar:
+  1. **Dashboard** (`/barista/dashboard`): Ringkasan produksi selesai hari ini, batch sedang diproses, total cup diproduksi hari ini, daftar menu dengan stok siap restock (`stok_produksi`) menipis, serta daftar batch terbaru.
+  2. **Produksi Produk** (`/barista/produksi`): Catat & kelola batch produksi produk (`diproses`, `selesai`, `dibatalkan`), memilih produk menu, jumlah hasil (`qty_hasil`), dan bahan baku yang dipakai. Saat diselesaikan (`selesai`), `stok_produksi` pada menu otomatis bertambah dan stok `bahan_baku` yang digunakan otomatis berkurang secara atomik, disertai notifikasi ke Owner & Rider.
+  3. **Stok & Kebutuhan** (`/barista/stok`): Memantau `stok_produksi` siap restock tiap menu terhadap `stok_minimum`, permintaan restock aktif dari Driver/Rider yang membutuhkan produk, dan stok bahan baku.
 
 DATA OPERASIONAL TERKINI (LIVE DARI DATABASE, SESUAI PERAN PENGGUNA):
 {$liveContext}
@@ -282,11 +291,11 @@ PROMPT;
             $menusAktif = Menu::aktif()
                 ->orderBy('kategori')
                 ->orderBy('nama_menu')
-                ->get(['nama_menu', 'kategori', 'harga']);
+                ->get(['nama_menu', 'kategori', 'harga', 'stok_produksi', 'stok_minimum']);
 
             $menuText = $menusAktif->isEmpty()
                 ? 'Belum ada menu aktif.'
-                : $menusAktif->map(fn ($m) => "{$m->nama_menu} ({$m->kategori}, Rp ".number_format($m->harga, 0, ',', '.').')')->implode('; ');
+                : $menusAktif->map(fn ($m) => "{$m->nama_menu} ({$m->kategori}, Rp ".number_format($m->harga, 0, ',', '.').", stok siap restock: {$m->stok_produksi} cup)")->implode('; ');
 
             if ($user->isOwner()) {
                 $penjualanHariIni = Sale::where('status', 'valid')->whereDate('created_at', $today)->sum('total');
@@ -329,6 +338,17 @@ PROMPT;
 
                 $totalDriverAktif = User::where('role', 'driver')->where('is_active', true)->count();
                 $totalRiderAktif = User::where('role', 'rider')->where('is_active', true)->count();
+                $totalBaristaAktif = User::where('role', 'barista')->where('is_active', true)->count();
+                $produksiHariIni = MenuProduction::where('status', 'selesai')
+                    ->whereDate('waktu_produksi', $today)
+                    ->sum('qty_hasil');
+                $menuMenipis = Menu::aktif()
+                    ->whereRaw('stok_produksi <= stok_minimum')
+                    ->orderBy('nama_menu')
+                    ->get(['nama_menu', 'stok_produksi', 'stok_minimum']);
+                $menuMenipisText = $menuMenipis->isEmpty()
+                    ? 'Semua stok produksi menu aman.'
+                    : $menuMenipis->map(fn ($m) => "{$m->nama_menu} ({$m->stok_produksi}/min {$m->stok_minimum} cup)")->implode('; ');
                 $restockMenunggu = Restock::where('status', 'menunggu')->count();
                 $restockBerjalan = Restock::whereIn('status', ['diambil', 'diantar'])->count();
                 $lokasiAktif = LokasiMangkal::aktif()->orderBy('nama_lokasi')->pluck('nama_lokasi');
@@ -340,12 +360,67 @@ PROMPT;
                     '- Penjualan Bulan Ini: Rp '.number_format($penjualanBulanIni, 0, ',', '.')." ({$transaksiBulanIni} transaksi valid)",
                     "- Driver Aktif: {$totalDriverAktif} orang",
                     "- Rider Aktif: {$totalRiderAktif} orang",
+                    "- Barista Aktif: {$totalBaristaAktif} orang (total produksi selesai hari ini: {$produksiHariIni} cup)",
                     "- Restock Lapangan: {$restockMenunggu} menunggu rider, {$restockBerjalan} sedang diproses/diantar",
                     "- Kunjungan Aktif Sekarang ({$kunjunganAktifList->count()}): {$kunjunganAktifText}",
                     "- Rute Hari Ini: {$ruteText}",
+                    "- Peringatan Stok Produk Menu Menipis: {$menuMenipisText}",
                     "- Peringatan Stok Bahan Baku Menipis: {$stokMenipisText}",
                     "- Titik Mangkal Aktif ({$lokasiAktif->count()}): {$lokasiText}",
                     "- Daftar Menu Aktif: {$menuText}",
+                ]);
+            }
+
+            if ($user->isBarista()) {
+                $batchSelesaiHariIni = MenuProduction::where('status', 'selesai')
+                    ->whereDate('waktu_produksi', $today)
+                    ->count();
+                $cupProduksiHariIni = (int) MenuProduction::where('status', 'selesai')
+                    ->whereDate('waktu_produksi', $today)
+                    ->sum('qty_hasil');
+                $batchDiproses = MenuProduction::with('menu:id,nama_menu')
+                    ->where('status', 'diproses')
+                    ->orderByDesc('waktu_produksi')
+                    ->get();
+                $batchDiprosesText = $batchDiproses->isEmpty()
+                    ? 'Tidak ada batch produksi yang sedang diproses.'
+                    : $batchDiproses->map(fn ($p) => "{$p->kode_produksi}: ".($p->menu->nama_menu ?? 'Menu')." ({$p->qty_hasil} {$p->satuan})")->implode('; ');
+
+                $menuMenipis = Menu::aktif()
+                    ->whereRaw('stok_produksi <= stok_minimum')
+                    ->orderBy('stok_produksi')
+                    ->get(['nama_menu', 'stok_produksi', 'stok_minimum']);
+                $menuMenipisText = $menuMenipis->isEmpty()
+                    ? 'Semua stok produksi menu aman.'
+                    : $menuMenipis->map(fn ($m) => "{$m->nama_menu} (sisa {$m->stok_produksi}, min {$m->stok_minimum} cup)")->implode('; ');
+
+                $stokBahanMenipis = BahanBaku::whereRaw('stok <= stok_minimum')
+                    ->orderBy('nama_bahan')
+                    ->get(['nama_bahan', 'stok', 'stok_minimum', 'satuan']);
+                $stokBahanText = $stokBahanMenipis->isEmpty()
+                    ? 'Semua stok bahan baku aman.'
+                    : $stokBahanMenipis->map(fn ($b) => "{$b->nama_bahan} (".rtrim(rtrim((string) $b->stok, '0'), '.')." {$b->satuan})")->implode('; ');
+
+                $restockMenuAktif = Restock::with(['driver:id,name', 'items' => fn ($q) => $q->where('item_type', 'menu')])
+                    ->whereIn('status', ['menunggu', 'diambil', 'diantar'])
+                    ->whereHas('items', fn ($q) => $q->where('item_type', 'menu'))
+                    ->get();
+                $restockMenuText = $restockMenuAktif->isEmpty()
+                    ? 'Belum ada permintaan restock produk dari driver/rider saat ini.'
+                    : $restockMenuAktif->map(function ($r) {
+                        $itemsSummary = $r->items->map(fn ($i) => "{$i->nama_item} x{$i->qty}")->implode(', ');
+
+                        return "{$r->kode_restock} ({$r->status_label}): {$itemsSummary}";
+                    })->implode('; ');
+
+                return implode("\n", [
+                    "- Tanggal: {$todayStr}",
+                    "- Produksi Selesai Hari Ini: {$batchSelesaiHariIni} batch ({$cupProduksiHariIni} cup/pcs)",
+                    "- Batch Sedang Diproses ({$batchDiproses->count()}): {$batchDiprosesText}",
+                    "- Menu Stok Siap Restock Menipis: {$menuMenipisText}",
+                    "- Kebutuhan Restock Produk Lapangan: {$restockMenuText}",
+                    "- Bahan Baku Menipis: {$stokBahanText}",
+                    "- Daftar Menu & Stok Siap Restock: {$menuText}",
                 ]);
             }
 

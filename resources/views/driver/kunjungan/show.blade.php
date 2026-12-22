@@ -24,7 +24,7 @@
         <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="receipt" :size="16" /> Transaksi</h3></div>
         <div class="card-body">
             @forelse($kunjungan->sales as $s)
-            <div style="border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px">
+            <div style="border:2px solid var(--ink);padding:12px;margin-bottom:10px;background:#fff">
                 <div style="display:flex;justify-content:space-between;margin-bottom:6px">
                     <span style="font-size:.72rem;color:var(--gray-400)">{{ $s->created_at->format('H:i') }}</span>
                     <span class="badge {{ $s->status==='valid'?'badge-green':'badge-red' }}">{{ $s->status }}</span>

@@ -4,16 +4,16 @@
 #osmPickerMap {
     height: 360px;
     width: 100%;
-    border-radius: 12px;
-    border: 1.5px solid var(--gray-200);
+    border-radius: 0;
+    border: 2px solid var(--ink);
     isolation: isolate;
     z-index: 1;
-    background: #e2e8f0;
+    background: var(--paper);
 }
 .osm-search-results {
     margin-top: 8px;
-    border: 1px solid var(--gray-200);
-    border-radius: 10px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
     background: #fff;
     max-height: 180px;
     overflow-y: auto;
@@ -27,28 +27,28 @@
     text-align: left;
     padding: 9px 12px;
     border: none;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--gray-200);
     background: #fff;
     font-size: .78rem;
-    color: var(--gray-700);
+    color: var(--ink);
     transition: background .12s;
 }
 .osm-search-item:last-child { border-bottom: none; }
-.osm-search-item:hover { background: #eff6ff; color: var(--navy); }
+.osm-search-item:hover { background: var(--yellow); color: var(--ink); }
 .osm-sync-status {
     margin-top: 8px;
     font-size: .74rem;
-    font-weight: 600;
+    font-weight: 700;
     min-height: 18px;
     color: var(--gray-500);
 }
-.osm-sync-status.loading { color: var(--blue); }
+.osm-sync-status.loading { color: var(--red); }
 .osm-sync-status.done { color: var(--success); }
 .osm-sync-status.error { color: var(--danger); }
 .form-control.osm-flash {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.14);
-    transition: border-color .25s ease, box-shadow .25s ease;
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--yellow);
+    transition: box-shadow .25s ease;
 }
 </style>
 @endpush

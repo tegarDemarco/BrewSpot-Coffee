@@ -5,7 +5,7 @@
     @else
         <a href="{{ $paginator->previousPageUrl() }}" class="page-link">← Prev</a>
     @endif
-    <span style="font-size:.8rem;color:#6b7280;padding:7px 4px">Hal. {{ $paginator->currentPage() }}</span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;color:#0a0a0a;padding:7px 6px">HAL. {{ $paginator->currentPage() }}</span>
     @if ($paginator->hasMorePages())
         <a href="{{ $paginator->nextPageUrl() }}" class="page-link">Next →</a>
     @else

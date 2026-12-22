@@ -46,11 +46,11 @@ function addLokasi() {
     count++;
     const opts = lokasi.map(l=>`<option value="${l.id}">${l.nama}</option>`).join('');
     document.getElementById('lokasi-container').insertAdjacentHTML('beforeend',`
-    <div style="border:1.5px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px;position:relative">
+    <div style="border:2px solid var(--ink);padding:12px;margin-bottom:10px;position:relative;background:#fff">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-            <div style="width:26px;height:26px;background:var(--navy);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;flex-shrink:0">${count}</div>
-            <strong style="font-size:.82rem;color:var(--gray-700)">Lokasi ke-${count}</strong>
-            <button type="button" onclick="this.closest('div[style]').remove();renumber()" style="margin-left:auto;background:#fee2e2;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:.72rem;color:#991b1b">✕ Hapus</button>
+            <div class="rute-step-badge" style="width:26px;height:26px;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:700;flex-shrink:0">${count}</div>
+            <strong style="font-size:.82rem;color:var(--ink);text-transform:uppercase">Lokasi ke-${count}</strong>
+            <button type="button" onclick="this.closest('div[style]').remove();renumber()" style="margin-left:auto;background:var(--red);border:1.5px solid var(--ink);padding:3px 8px;cursor:pointer;font-size:.72rem;font-weight:700;color:#fff">✕ Hapus</button>
         </div>
         <select name="lokasi_ids[]" class="form-control" required style="margin-bottom:8px"><option value="">-- Pilih Lokasi --</option>${opts}</select>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -61,7 +61,7 @@ function addLokasi() {
 }
 function renumber() {
     document.querySelectorAll('#lokasi-container>div').forEach((el,i) => {
-        const sp = el.querySelector('div[style*="border-radius:50%"]'); if(sp) sp.textContent=i+1;
+        const sp = el.querySelector('.rute-step-badge'); if(sp) sp.textContent=i+1;
         const str = el.querySelector('strong'); if(str) str.textContent=`Lokasi ke-${i+1}`;
     });
     count = document.querySelectorAll('#lokasi-container>div').length;

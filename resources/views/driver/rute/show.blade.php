@@ -157,13 +157,13 @@
         }).addTo(map);
 
         const statusLabel = stop.status === 'selesai'
-            ? '<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700">Selesai</span>'
+            ? '<span style="background:#bbf7d0;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:2px 7px;font-size:10px;font-weight:700;text-transform:uppercase">Selesai</span>'
             : (stop.status === 'aktif'
-                ? '<span style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700">Sedang Mangkal</span>'
-                : '<span style="background:#f1f5f9;color:#334155;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700">Menunggu</span>');
+                ? '<span style="background:#ffe600;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:2px 7px;font-size:10px;font-weight:700;text-transform:uppercase">Sedang Mangkal</span>'
+                : '<span style="background:#f5f5f0;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:2px 7px;font-size:10px;font-weight:700;text-transform:uppercase">Menunggu</span>');
 
         const jamText = (stop.jam_mulai && stop.jam_selesai)
-            ? `<div style="font-size:11px;color:#1a56db;font-weight:600;margin-bottom:4px;display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${window.BrewSpotOSM.escapeHtml(stop.jam_mulai)} – ${window.BrewSpotOSM.escapeHtml(stop.jam_selesai)}</div>`
+            ? `<div style="font-size:11px;color:#ff3b1d;font-weight:700;margin-bottom:4px;display:inline-flex;align-items:center;gap:4px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${window.BrewSpotOSM.escapeHtml(stop.jam_mulai)} – ${window.BrewSpotOSM.escapeHtml(stop.jam_selesai)}</div>`
             : '';
 
         const osmLink = `https://www.openstreetmap.org/?mlat=${stop.latitude}&mlon=${stop.longitude}#map=17/${stop.latitude}/${stop.longitude}`;
@@ -171,13 +171,13 @@
         marker.bindPopup(`
             <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
-                    <strong style="font-size:13px;color:#0d1b3e">${stop.urutan}. ${window.BrewSpotOSM.escapeHtml(stop.nama_lokasi)}</strong>
+                    <strong style="font-size:13px;color:#0a0a0a;text-transform:uppercase">${stop.urutan}. ${window.BrewSpotOSM.escapeHtml(stop.nama_lokasi)}</strong>
                     ${statusLabel}
                 </div>
-                <div style="font-size:11.5px;color:#475569;line-height:1.4;margin-bottom:5px">${window.BrewSpotOSM.escapeHtml(stop.alamat)}</div>
+                <div style="font-size:11.5px;color:#52524c;line-height:1.4;margin-bottom:5px">${window.BrewSpotOSM.escapeHtml(stop.alamat)}</div>
                 ${jamText}
-                <div style="font-size:10.5px;color:#64748b;margin-bottom:7px">Koordinat: <code>${stop.latitude.toFixed(5)}, ${stop.longitude.toFixed(5)}</code></div>
-                <a href="${osmLink}" target="_blank" rel="noopener" style="display:inline-block;background:#eff6ff;color:#1a56db;border:1px solid #bfdbfe;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none">Buka Navigasi OSM ↗</a>
+                <div style="font-size:10.5px;color:#52524c;margin-bottom:7px">Koordinat: <code>${stop.latitude.toFixed(5)}, ${stop.longitude.toFixed(5)}</code></div>
+                <a href="${osmLink}" target="_blank" rel="noopener" style="display:inline-block;background:#ffe600;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:4px 9px;font-size:11px;font-weight:700;text-decoration:none;text-transform:uppercase">Buka Navigasi OSM ↗</a>
             </div>
         `, { className: 'bs-osm-popup' });
 
@@ -186,9 +186,9 @@
 
     if (boundsPoints.length > 1) {
         L.polyline(boundsPoints, {
-            color: '#1a56db',
+            color: '#ff3b1d',
             weight: 3.5,
-            opacity: 0.78,
+            opacity: 0.85,
             dashArray: '8, 6',
         }).addTo(map);
     }

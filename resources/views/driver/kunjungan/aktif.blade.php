@@ -4,13 +4,14 @@
 @section('page-sub','Kelola transaksi sesi mangkal')
 @section('content')
 @if(!$kunjungan)
-<div class="alert alert-warning"><x-icon name="alert-triangle" :size="16" /> <span>Tidak ada kunjungan aktif. <a href="{{ route('driver.rute.index') }}" style="font-weight:700">Lihat rute →</a></span></div>
+<div class="alert alert-warning"><x-icon name="alert-triangle" :size="16" /> <span>Belum ada sesi mangkal aktif. Pilih titik mangkal di bawah untuk mulai berjualan.</span></div>
+@include('driver.partials._mulai_mangkal_card', ['lokasiAktif' => $lokasiAktif, 'ruteHariIni' => $ruteHariIni])
 @else
 <!-- Header info -->
 <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap">
     <div class="card" style="flex:2;min-width:220px">
         <div class="card-body" style="display:flex;align-items:center;gap:14px">
-            <div style="width:48px;height:48px;background:#d1fae5;color:#065f46;border-radius:12px;display:grid;place-items:center"><x-icon name="map-pin" :size="22" /></div>
+            <div style="width:48px;height:48px;background:var(--mint);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center"><x-icon name="map-pin" :size="22" /></div>
             <div>
                 <div style="font-size:.68rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em">Lokasi Aktif</div>
                 <div style="font-weight:800;font-size:1rem">{{ $kunjungan->lokasiMangkal->nama_lokasi }}</div>
@@ -45,7 +46,7 @@
                     <label class="form-label">Metode Pembayaran</label>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
                         @foreach(['tunai'=>['label'=>'Tunai','icon'=>'banknote'],'qris'=>['label'=>'QRIS','icon'=>'smartphone'],'transfer'=>['label'=>'Transfer','icon'=>'landmark'],'lainnya'=>['label'=>'Lainnya','icon'=>'refresh-cw']] as $val => $meta)
-                        <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:9px;cursor:pointer;font-size:.82rem;transition:.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor=''">
+                        <label style="display:flex;align-items:center;gap:8px;padding:9px 12px;border:2px solid var(--ink);cursor:pointer;font-size:.82rem;font-weight:600;background:#fff;transition:.12s" onmouseover="this.style.background='#fffef0'" onmouseout="this.style.background='#fff'">
                             <input type="radio" name="metode_pembayaran" value="{{ $val }}" {{ $val==='tunai'?'checked':'' }} style="accent-color:var(--navy)">
                             <x-icon :name="$meta['icon']" :size="15" />
                             <span>{{ $meta['label'] }}</span>
@@ -57,7 +58,7 @@
                     <label class="form-label">Catatan (opsional)</label>
                     <input type="text" name="catatan" class="form-control" placeholder="cth: pesanan khusus...">
                 </div>
-                <div style="background:var(--gray-50);border-radius:10px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--gray-200)">
+                <div style="background:var(--paper);padding:12px 14px;margin-bottom:14px;border:2px solid var(--ink)">
                     <div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:700">
                         <span>Total Transaksi</span>
                         <span id="totalDisplay" style="color:var(--blue)">Rp 0</span>

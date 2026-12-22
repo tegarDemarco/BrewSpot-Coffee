@@ -37,5 +37,12 @@ class AppNotification extends Model {
             self::notifyUser($riderId, $title, $message, $type, $icon, $url);
         }
     }
+
+    public static function notifyBaristas(string $title, string $message, string $type = 'info', string $icon = 'bell', ?string $url = null): void {
+        $baristas = User::where('role', 'barista')->where('is_active', true)->pluck('id');
+        foreach ($baristas as $baristaId) {
+            self::notifyUser($baristaId, $title, $message, $type, $icon, $url);
+        }
+    }
 }
 

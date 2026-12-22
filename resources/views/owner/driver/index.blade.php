@@ -17,7 +17,7 @@
                 <td style="color:var(--gray-400)">{{ $drivers->firstItem()+$i }}</td>
                 <td>
                     <div style="display:flex;align-items:center;gap:10px">
-                        <div style="width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;flex-shrink:0">{{ strtoupper(substr($d->name,0,2)) }}</div>
+                        <div style="width:36px;height:36px;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:700;flex-shrink:0">{{ strtoupper(substr($d->name,0,2)) }}</div>
                         <div><strong>{{ $d->name }}</strong></div>
                     </div>
                 </td>

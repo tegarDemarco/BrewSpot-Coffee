@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Driver;
 use App\Http\Controllers\Controller;
-use App\Models\{Kunjungan, Rute};
+use App\Models\{Kunjungan, LokasiMangkal, Rute};
 use Carbon\Carbon;
 
 class DashboardController extends Controller {
@@ -11,10 +11,15 @@ class DashboardController extends Controller {
 
         $kunjunganAktif = $driver->kunjunganAktif()->with('lokasiMangkal')->first();
         $ruteHariIni    = Rute::where('driver_id', $driver->id)
-            ->where('tanggal_berlaku', $today)
-            ->where('status','aktif')
-            ->with(['details.lokasiMangkal'])
+            ->whereDate('tanggal_berlaku', $today)
+            ->where('status', 'aktif')
+            ->with([
+                'details.lokasiMangkal',
+                'details.kunjungan' => fn($q) => $q->where('driver_id', $driver->id),
+            ])
             ->first();
+
+        $lokasiAktif = LokasiMangkal::aktif()->orderBy('nama_lokasi')->get();
 
         $riwayatSingkat = Kunjungan::where('driver_id', $driver->id)
             ->where('status','selesai')
@@ -29,7 +34,7 @@ class DashboardController extends Controller {
             ->sum('sales.total');
 
         return view('driver.dashboard', compact(
-            'kunjunganAktif','ruteHariIni','riwayatSingkat','totalPenjualanHariIni'
+            'kunjunganAktif', 'ruteHariIni', 'lokasiAktif', 'riwayatSingkat', 'totalPenjualanHariIni'
         ));
     }
 }

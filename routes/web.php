@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Owner;
 use App\Http\Controllers\Driver;
 use App\Http\Controllers\Rider;
+use App\Http\Controllers\Barista;
 
 Route::get('/', fn() => redirect()->route('login'));
 
@@ -35,6 +36,11 @@ Route::prefix('owner')->name('owner.')->middleware(['auth','owner'])->group(func
     // Rider management
     Route::resource('rider', Owner\RiderController::class)->except('destroy','show');
     Route::patch('rider/{rider}/status', [Owner\RiderController::class, 'toggleStatus'])->name('rider.toggle-status');
+
+    // Barista & Produksi management
+    Route::resource('barista', Owner\BaristaController::class)->except('destroy','show');
+    Route::patch('barista/{barista}/status', [Owner\BaristaController::class, 'toggleStatus'])->name('barista.toggle-status');
+    Route::get('produksi', [Owner\ProduksiController::class, 'index'])->name('produksi.index');
 
     // Restock lapangan
     Route::get('restock', [Owner\RestockController::class, 'index'])->name('restock.index');
@@ -118,4 +124,19 @@ Route::prefix('rider')->name('rider.')->middleware(['auth', 'rider.only'])->grou
 
     Route::get('/peta',    [Rider\RestockController::class, 'peta'])->name('peta');
     Route::get('/riwayat', [Rider\RestockController::class, 'riwayat'])->name('riwayat');
+});
+
+// ---- BARISTA ----
+Route::prefix('barista')->name('barista.')->middleware(['auth', 'barista.only'])->group(function () {
+
+    Route::get('/dashboard', [Barista\DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/produksi',                    [Barista\ProduksiController::class, 'index'])->name('produksi.index');
+    Route::get('/produksi/create',             [Barista\ProduksiController::class, 'create'])->name('produksi.create');
+    Route::post('/produksi',                   [Barista\ProduksiController::class, 'store'])->name('produksi.store');
+    Route::get('/produksi/{produksi}',         [Barista\ProduksiController::class, 'show'])->name('produksi.show');
+    Route::post('/produksi/{produksi}/selesai',[Barista\ProduksiController::class, 'selesai'])->name('produksi.selesai');
+    Route::post('/produksi/{produksi}/batal',  [Barista\ProduksiController::class, 'batal'])->name('produksi.batal');
+
+    Route::get('/stok', [Barista\ProduksiController::class, 'stok'])->name('stok');
 });

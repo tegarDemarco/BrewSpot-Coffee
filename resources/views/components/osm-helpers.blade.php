@@ -13,57 +13,54 @@
     display: flex;
     flex-direction: column;
     width: 38px;
-    border-radius: 14px;
+    border-radius: 0;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.76);
-    backdrop-filter: blur(10px) saturate(1.4);
-    -webkit-backdrop-filter: blur(10px) saturate(1.4);
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 4px 14px rgba(13, 27, 62, 0.16);
+    background: #ffffff;
+    border: 2px solid #0a0a0a;
+    box-shadow: 3px 3px 0 #0a0a0a;
 }
 .bs-osm-zoom-pill button {
     width: 100%;
     height: 36px;
     border: none;
     background: transparent;
-    color: #0f172a;
+    color: #0a0a0a;
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition: background .15s ease, color .15s ease;
+    transition: background .12s ease, color .12s ease;
 }
 .bs-osm-zoom-pill button:first-child {
-    border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    border-bottom: 2px solid #0a0a0a;
 }
 .bs-osm-zoom-pill button:hover {
-    background: rgba(255, 255, 255, 0.58);
-    color: var(--blue);
+    background: #ffe600;
+    color: #0a0a0a;
 }
 .bs-osm-glass-btn {
     width: 38px;
     height: 38px;
-    border-radius: 13px;
-    background: rgba(255, 255, 255, 0.76);
-    backdrop-filter: blur(10px) saturate(1.4);
-    -webkit-backdrop-filter: blur(10px) saturate(1.4);
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 4px 14px rgba(13, 27, 62, 0.16);
-    color: #0f172a;
+    border-radius: 0;
+    background: #ffffff;
+    border: 2px solid #0a0a0a;
+    box-shadow: 3px 3px 0 #0a0a0a;
+    color: #0a0a0a;
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    transition: transform .12s ease, background .12s ease, color .12s ease, box-shadow .12s ease;
     position: relative;
 }
 .bs-osm-glass-btn:hover {
-    background: rgba(255, 255, 255, 0.94);
-    color: var(--blue);
-    transform: translateY(-1px);
+    background: #ffe600;
+    color: #0a0a0a;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #0a0a0a;
 }
 .bs-osm-glass-btn.active {
-    background: rgba(13, 27, 62, 0.9);
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.55);
+    background: #0a0a0a;
+    color: #ffe600;
+    border-color: #0a0a0a;
 }
 .bs-osm-glass-btn:disabled {
     opacity: .65;
@@ -109,46 +106,51 @@
 .bs-device-dot {
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    background: #2563eb;
-    border: 3px solid #ffffff;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28);
+    border-radius: 0;
+    background: #ff3b1d;
+    border: 2.5px solid #0a0a0a;
+    box-shadow: 0 0 0 4px rgba(255, 59, 29, 0.25);
     animation: bsGpsPulse 2s infinite ease-out;
 }
 @keyframes bsGpsPulse {
-    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
-    70% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(255, 59, 29, 0.55); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 59, 29, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 59, 29, 0); }
 }
 .bs-route-pin {
     width: 32px;
     height: 32px;
-    border-radius: 50% 50% 50% 0;
-    transform: rotate(-45deg);
-    border: 2.5px solid #ffffff;
-    box-shadow: 0 4px 10px rgba(13, 27, 62, 0.34);
+    border-radius: 0;
+    transform: none;
+    border: 2px solid #0a0a0a;
+    box-shadow: 3px 3px 0 #0a0a0a;
     display: grid;
     place-items: center;
 }
-.bs-route-pin.pending { background: linear-gradient(135deg, #0d1b3e 0%, #1e3a6e 100%); }
-.bs-route-pin.active  { background: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%); }
-.bs-route-pin.done    { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+.bs-route-pin.pending { background: #0a0a0a; }
+.bs-route-pin.active  { background: #ffe600; }
+.bs-route-pin.done    { background: #bbf7d0; }
 .bs-route-pin span {
-    transform: rotate(45deg);
+    transform: none;
     color: #fff;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
 }
+.bs-route-pin.active span,
+.bs-route-pin.done span {
+    color: #0a0a0a;
+}
 .bs-osm-popup .leaflet-popup-content-wrapper {
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(13, 27, 62, 0.18);
+    border-radius: 0;
+    border: 2px solid #0a0a0a;
+    box-shadow: 4px 4px 0 #0a0a0a;
     padding: 2px;
 }
 .bs-osm-popup .leaflet-popup-content {
     margin: 11px 13px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     min-width: 210px;
 }
 </style>
@@ -167,6 +169,21 @@ window.BrewSpotOSM = (function () {
         expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
         compress: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
     };
+
+    const WONOSOBO_BOUNDS = {
+        latMin: -7.65,
+        latMax: -7.10,
+        lngMin: 109.65,
+        lngMax: 110.20,
+    };
+
+    function isWithinWonosobo(lat, lng) {
+        const la = Number(lat);
+        const ln = Number(lng);
+        return Number.isFinite(la) && Number.isFinite(ln)
+            && la >= WONOSOBO_BOUNDS.latMin && la <= WONOSOBO_BOUNDS.latMax
+            && ln >= WONOSOBO_BOUNDS.lngMin && ln <= WONOSOBO_BOUNDS.lngMax;
+    }
 
     function escapeHtml(str) {
         return String(str || '')
@@ -342,11 +359,22 @@ window.BrewSpotOSM = (function () {
                 function (pos) {
                     btnLocate.disabled = false;
                     btnLocate.classList.remove('is-locating');
-                    btnLocate.classList.add('active');
 
                     const lat = pos.coords.latitude;
                     const lng = pos.coords.longitude;
                     const accuracy = Math.round(pos.coords.accuracy || 0);
+
+                    if (!isWithinWonosobo(lat, lng) || accuracy > 5000) {
+                        const reason = !isWithinWonosobo(lat, lng)
+                            ? `Lokasi IP perangkat (${lat.toFixed(2)}, ${lng.toFixed(2)}) terdeteksi di luar Kabupaten Wonosobo (±${accuracy} m).`
+                            : `Akurasi GPS terlalu rendah (±${accuracy} m).`;
+                        if (typeof onStatus === 'function') {
+                            onStatus(`${reason} Gunakan titik rute atau klik langsung pada peta Wonosobo.`, 'error');
+                        }
+                        return;
+                    }
+
+                    btnLocate.classList.add('active');
 
                     if (userMarker) map.removeLayer(userMarker);
                     if (userAccuracyCircle) map.removeLayer(userAccuracyCircle);
@@ -360,19 +388,19 @@ window.BrewSpotOSM = (function () {
 
                     userAccuracyCircle = L.circle([lat, lng], {
                         radius: Math.max(accuracy, 15),
-                        color: '#2563eb',
-                        fillColor: '#3b82f6',
-                        fillOpacity: 0.14,
-                        weight: 1.5,
+                        color: '#0a0a0a',
+                        fillColor: '#ffe600',
+                        fillOpacity: 0.18,
+                        weight: 2,
                     }).addTo(map);
 
                     userMarker = L.marker([lat, lng], { icon: gpsIcon, zIndexOffset: 900 })
                         .addTo(map)
                         .bindPopup(
-                            `<div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px">` +
-                            `<strong style="color:#0d1b3e;display:inline-flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Lokasi Perangkat Anda</strong><br>` +
-                            `<span style="color:#475569">Koordinat: <code>${lat.toFixed(6)}, ${lng.toFixed(6)}</code></span><br>` +
-                            `<span style="color:#64748b;font-size:11px">Akurasi GPS: ±${accuracy} meter</span>` +
+                            `<div style="font-family:'Space Grotesk',sans-serif;font-size:12px">` +
+                            `<strong style="color:#0a0a0a;display:inline-flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff3b1d" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Lokasi Perangkat Anda</strong><br>` +
+                            `<span style="color:#52524c">Koordinat: <code>${lat.toFixed(6)}, ${lng.toFixed(6)}</code></span><br>` +
+                            `<span style="color:#52524c;font-size:11px">Akurasi GPS: ±${accuracy} meter</span>` +
                             `</div>`
                         );
 
@@ -463,7 +491,7 @@ window.BrewSpotOSM = (function () {
         return { setLayerMode, toggleFullscreen };
     }
 
-    return { escapeHtml, createLayers, makeRoutePinIcon, attachControls };
+    return { escapeHtml, createLayers, makeRoutePinIcon, attachControls, isWithinWonosobo, WONOSOBO_BOUNDS };
 })();
 </script>
 @endpush

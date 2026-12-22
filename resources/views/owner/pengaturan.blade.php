@@ -12,8 +12,8 @@
     <div class="card">
         <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="user" :size="16" /> Profil Akun</h3></div>
         <div class="card-body">
-            <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;background:var(--gray-50);border-radius:10px;border:1px solid var(--gray-200)">
-                <div style="width:60px;height:60px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:1.3rem;font-weight:800;color:#fff">{{ strtoupper(substr(auth()->user()->name,0,2)) }}</div>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;background:var(--paper);border:2px solid var(--ink)">
+                <div style="width:60px;height:60px;border:2px solid var(--ink);background:var(--yellow);display:grid;place-items:center;font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--ink)">{{ strtoupper(substr(auth()->user()->name,0,2)) }}</div>
                 <div>
                     <div style="font-weight:800;font-size:1rem">{{ auth()->user()->name }}</div>
                     <div style="font-size:.8rem;color:var(--gray-500)">{{ auth()->user()->email }}</div>

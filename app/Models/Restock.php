@@ -19,6 +19,8 @@ class Restock extends Model
         'rider_id',
         'kunjungan_id',
         'lokasi_mangkal_id',
+        'driver_latitude',
+        'driver_longitude',
         'created_by',
         'status',
         'prioritas',
@@ -31,6 +33,8 @@ class Restock extends Model
     ];
 
     protected $casts = [
+        'driver_latitude' => 'float',
+        'driver_longitude' => 'float',
         'stok_dipotong' => 'boolean',
         'waktu_diambil' => 'datetime',
         'waktu_diantar' => 'datetime',
@@ -154,6 +158,31 @@ class Restock extends Model
                                 'warning',
                                 'alert-triangle',
                                 route('owner.bahanbaku.edit', $bahan)
+                            );
+                        }
+                    } elseif ($item->item_type === 'menu' && $item->menu_id) {
+                        $menu = Menu::whereKey($item->menu_id)->lockForUpdate()->first();
+                        if (! $menu) {
+                            continue;
+                        }
+                        $newProdStock = max(0, (float) $menu->stok_produksi - (float) $item->qty);
+                        $menu->update(['stok_produksi' => $newProdStock]);
+
+                        if ($newProdStock <= (float) $menu->stok_minimum) {
+                            $lowStockWarnings[] = "Produk {$menu->nama_menu} tersisa {$newProdStock} cup (min {$menu->stok_minimum} cup)";
+                            AppNotification::notifyBaristas(
+                                'Stok Produk Menipis - Perlu Produksi',
+                                "Setelah restock {$locked->kode_restock}, stok siap antar {$menu->nama_menu} tersisa {$newProdStock} cup (minimum {$menu->stok_minimum} cup).",
+                                'warning',
+                                'coffee',
+                                route('barista.produksi.create', ['menu_id' => $menu->id])
+                            );
+                            AppNotification::notifyOwners(
+                                'Stok Produk Produksi Menipis',
+                                "Stok siap antar {$menu->nama_menu} tersisa {$newProdStock} cup. Segera jadwalkan produksi Barista.",
+                                'warning',
+                                'coffee',
+                                route('owner.produksi.index')
                             );
                         }
                     }

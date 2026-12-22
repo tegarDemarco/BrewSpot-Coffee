@@ -5,28 +5,28 @@
     <title>Rekap Penjualan BrewSpot ({{ $dari }} s/d {{ $sampai }})</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 11px; color: #0f172a; line-height: 1.45; padding: 24px; }
-        .header { border-bottom: 2px solid #0d1b3e; padding-bottom: 12px; margin-bottom: 18px; display: table; width: 100%; }
+        body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 11px; color: #0a0a0a; line-height: 1.45; padding: 24px; }
+        .header { border-bottom: 3px solid #0a0a0a; padding-bottom: 12px; margin-bottom: 18px; display: table; width: 100%; }
         .header-left { display: table-cell; vertical-align: middle; }
-        .header-right { display: table-cell; text-align: right; vertical-align: middle; font-size: 10px; color: #475569; }
-        .brand { font-size: 20px; font-weight: bold; color: #0d1b3e; letter-spacing: 0.5px; }
-        .sub { font-size: 10px; color: #1a56db; margin-top: 2px; }
-        .meta { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-size: 10px; }
-        .meta strong { color: #0d1b3e; }
+        .header-right { display: table-cell; text-align: right; vertical-align: middle; font-size: 10px; color: #52524c; }
+        .brand { font-size: 22px; font-weight: bold; color: #0a0a0a; letter-spacing: 1px; }
+        .sub { font-size: 10px; color: #ff3b1d; font-weight: bold; text-transform: uppercase; margin-top: 2px; }
+        .meta { background: #f5f5f0; border: 2px solid #0a0a0a; padding: 10px 14px; margin-bottom: 16px; font-size: 10px; }
+        .meta strong { color: #0a0a0a; }
         .summary-table { width: 100%; border-collapse: separate; border-spacing: 8px 0; margin: 0 -8px 18px -8px; }
-        .summary-box { background: #f1f5f9; border-left: 4px solid #1a56db; padding: 10px 12px; border-radius: 4px; width: 25%; }
-        .summary-label { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: bold; }
-        .summary-value { font-size: 14px; font-weight: bold; color: #0d1b3e; margin-top: 3px; }
-        h2 { font-size: 13px; color: #0d1b3e; margin: 16px 0 8px; border-left: 3px solid #1a56db; padding-left: 8px; }
-        table.data { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-        table.data th { background: #0d1b3e; color: #ffffff; padding: 7px 8px; text-align: left; font-size: 9.5px; text-transform: uppercase; }
-        table.data td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; font-size: 10px; }
-        table.data tr:nth-child(even) td { background: #f8fafc; }
+        .summary-box { background: #ffe600; border: 2px solid #0a0a0a; padding: 10px 12px; width: 25%; }
+        .summary-label { font-size: 9px; text-transform: uppercase; color: #0a0a0a; font-weight: bold; }
+        .summary-value { font-size: 14px; font-weight: bold; color: #0a0a0a; margin-top: 3px; }
+        h2 { font-size: 13px; color: #0a0a0a; text-transform: uppercase; margin: 16px 0 8px; border-left: 4px solid #ff3b1d; padding-left: 8px; }
+        table.data { width: 100%; border-collapse: collapse; margin-bottom: 14px; border: 1.5px solid #0a0a0a; }
+        table.data th { background: #0a0a0a; color: #ffe600; padding: 7px 8px; text-align: left; font-size: 9.5px; text-transform: uppercase; }
+        table.data td { padding: 6px 8px; border-bottom: 1px solid #d4d4ca; font-size: 10px; }
+        table.data tr:nth-child(even) td { background: #f5f5f0; }
         .text-right { text-align: right; }
         .text-center { text-align: center; }
         .bold { font-weight: bold; }
-        .blue { color: #1a56db; font-weight: bold; }
-        .footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-size: 9px; color: #64748b; text-align: right; }
+        .blue { color: #ff3b1d; font-weight: bold; }
+        .footer { margin-top: 24px; padding-top: 10px; border-top: 2px solid #0a0a0a; font-size: 9px; color: #52524c; text-align: right; }
     </style>
 </head>
 <body>

@@ -7,7 +7,7 @@
     <div><h1>Laporan & Analitik</h1><p>Pantau performa usaha kamu secara menyeluruh</p></div>
     <div class="action-bar">
         <form method="GET" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--gray-200);border-radius:9px;padding:5px 12px;font-size:.8rem;color:var(--gray-500)">
+            <div style="display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);padding:5px 12px;font-size:.8rem;color:var(--ink)">
                 <x-icon name="calendar" :size="14" />
                 <input type="date" name="dari" value="{{ $dari }}" style="border:none;outline:none;font-size:.8rem;font-family:inherit;color:var(--gray-700)">
                 <span style="color:var(--gray-400)">–</span>
@@ -21,7 +21,7 @@
             </select>
             <button class="btn btn-primary btn-sm">Tampilkan</button>
             <a href="{{ route('owner.rekap.index', request()->query()) }}" class="btn btn-outline btn-sm"><x-icon name="files" :size="14" /> Rekap Penjualan</a>
-            <a href="{{ route('owner.rekap.pdf', request()->query()) }}" class="btn btn-outline btn-sm" style="background:var(--navy);color:#fff;border-color:var(--navy)"><x-icon name="file-text" :size="14" /> Export PDF</a>
+            <a href="{{ route('owner.rekap.pdf', request()->query()) }}" class="btn btn-blue btn-sm"><x-icon name="file-text" :size="14" /> Export PDF</a>
         </form>
     </div>
 </div>
@@ -69,15 +69,15 @@
 
 <!-- RECOMMENDATION BOX -->
 @if($perLokasi->count() > 0)
-<div style="background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:var(--radius-lg);padding:20px 24px;color:#fff;display:flex;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap">
-    <div style="width:44px;height:44px;border-radius:12px;background:rgba(245,158,11,.2);color:var(--accent);display:grid;place-items:center;flex-shrink:0"><x-icon name="star" :size="22" /></div>
+<div style="background:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--yellow);padding:20px 24px;color:#fff;display:flex;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap">
+    <div style="width:44px;height:44px;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);display:grid;place-items:center;flex-shrink:0"><x-icon name="star" :size="22" /></div>
     <div style="flex:1">
-        <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">Rekomendasi</div>
-        <div style="font-size:.82rem;opacity:.85;line-height:1.6">
+        <div style="font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;color:var(--yellow);margin-bottom:4px">Rekomendasi</div>
+        <div style="font-size:.82rem;opacity:.9;line-height:1.6">
             Pertahankan jadwal di <strong>{{ $perLokasi->first()->nama_lokasi }}</strong> karena menjadi lokasi dengan penjualan tertinggi dalam periode ini ({{ $perLokasi->first()->jumlah_transaksi }} transaksi).
         </div>
     </div>
-    <a href="{{ route('owner.rute.create') }}" class="btn btn-outline btn-sm" style="color:var(--navy);flex-shrink:0">Lihat Detail →</a>
+    <a href="{{ route('owner.rute.create') }}" class="btn btn-primary btn-sm" style="flex-shrink:0">Lihat Detail →</a>
 </div>
 @endif
 
@@ -91,7 +91,7 @@
                 <tbody>
                 @forelse($perLokasi as $i => $l)
                 <tr>
-                    <td><div style="width:24px;height:24px;background:{{ ['var(--navy)','#3b82f6','#60a5fa'][$i] ?? 'var(--gray-300)' }};color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700">{{ $i+1 }}</div></td>
+                    <td><div style="width:26px;height:26px;border:1.5px solid var(--ink);background:{{ ['#ffe600','#ff3b1d','#0a0a0a'][$i] ?? '#ecece2' }};color:{{ $i===0 ? '#0a0a0a' : ($i<=2 ? '#fff' : '#0a0a0a') }};display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:700">{{ $i+1 }}</div></td>
                     <td><strong>{{ $l->nama_lokasi }}</strong></td>
                     <td>{{ $l->jumlah_transaksi }}</td>
                     <td>{{ $l->jumlah_kunjungan }}</td>
@@ -132,16 +132,16 @@
 <script>
 new Chart(document.getElementById('chartLokasi').getContext('2d'), {
     type: 'bar',
-    data: { labels: {!!json_encode($perLokasi->pluck('nama_lokasi')->map(fn($n)=>Str::limit($n,10)))!!}, datasets:[{data:{!!json_encode($perLokasi->pluck('total_penjualan'))!!},backgroundColor:'#1a56db',borderRadius:6,barThickness:28}] },
-    options: { responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10}}},x:{grid:{display:false},ticks:{font:{size:10}}}} }
+    data: { labels: {!!json_encode($perLokasi->pluck('nama_lokasi')->map(fn($n)=>Str::limit($n,10)))!!}, datasets:[{data:{!!json_encode($perLokasi->pluck('total_penjualan'))!!},backgroundColor:'#0a0a0a',hoverBackgroundColor:'#ff3b1d',borderColor:'#0a0a0a',borderWidth:2,borderRadius:0,barThickness:28}] },
+    options: { responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#d4d4ca'},ticks:{color:'#0a0a0a',callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10,weight:'bold'}}},x:{grid:{display:false},ticks:{color:'#0a0a0a',font:{size:10,weight:'bold'}}}} }
 });
 new Chart(document.getElementById('chartJam').getContext('2d'), {
     type: 'line',
     data: {
         labels: {!!json_encode($perJam->sortBy('jam')->pluck('jam')->map(fn($j)=>sprintf('%02d:00',$j)))!!},
-        datasets:[{data:{!!json_encode($perJam->sortBy('jam')->pluck('total_penjualan'))!!},borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',borderWidth:2.5,pointBackgroundColor:'#f59e0b',pointRadius:4,tension:.4,fill:true}]
+        datasets:[{data:{!!json_encode($perJam->sortBy('jam')->pluck('total_penjualan'))!!},borderColor:'#ff3b1d',backgroundColor:'rgba(255,230,0,.35)',borderWidth:3,pointBackgroundColor:'#0a0a0a',pointBorderColor:'#ffe600',pointBorderWidth:2,pointRadius:4,tension:0,fill:true}]
     },
-    options: { responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10}}},x:{grid:{display:false},ticks:{font:{size:10}}}} }
+    options: { responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#d4d4ca'},ticks:{color:'#0a0a0a',callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10,weight:'bold'}}},x:{grid:{display:false},ticks:{color:'#0a0a0a',font:{size:10,weight:'bold'}}}} }
 });
 </script>
 @endpush

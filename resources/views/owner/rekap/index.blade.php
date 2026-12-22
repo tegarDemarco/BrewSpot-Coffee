@@ -140,8 +140,8 @@
                 <td style="font-size:.8rem">Rp {{ number_format($avgKunjungan,0,',','.') }}</td>
                 <td style="min-width:130px">
                     <div style="display:flex;align-items:center;gap:8px">
-                        <div style="flex:1;height:7px;background:var(--gray-100);border-radius:4px;overflow:hidden">
-                            <div style="width:{{ $persen }}%;height:100%;background:var(--blue)"></div>
+                        <div style="flex:1;height:10px;background:var(--paper);border:1.5px solid var(--ink);overflow:hidden">
+                            <div style="width:{{ $persen }}%;height:100%;background:var(--red)"></div>
                         </div>
                         <span style="font-size:.75rem;font-weight:700;color:var(--navy)">{{ $persen }}%</span>
                     </div>
@@ -190,8 +190,11 @@ new Chart(document.getElementById('chartRekapLokasi').getContext('2d'), {
         labels: rlLabels,
         datasets: [{
             data: rlData,
-            backgroundColor: '#1a56db',
-            borderRadius: 6,
+            backgroundColor: '#0a0a0a',
+            hoverBackgroundColor: '#ff3b1d',
+            borderColor: '#0a0a0a',
+            borderWidth: 2,
+            borderRadius: 0,
             barThickness: 30
         }]
     },

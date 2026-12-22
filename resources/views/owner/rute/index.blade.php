@@ -61,15 +61,14 @@
                 @endforeach
             </div>
             <!-- Mini map visualization -->
-            <div style="margin-top:16px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:10px;padding:16px;min-height:120px;position:relative;overflow:hidden">
-                <div style="position:absolute;inset:0;opacity:.1;background:repeating-linear-gradient(0deg,transparent,transparent 19px,#94a3b8 19px,#94a3b8 20px),repeating-linear-gradient(90deg,transparent,transparent 19px,#94a3b8 19px,#94a3b8 20px)"></div>
+            <div style="margin-top:16px;background:var(--paper);border:2px solid var(--ink);padding:16px;min-height:110px;position:relative;overflow:hidden">
                 <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-around;padding:10px 0">
                     @foreach($latest->details->take(4) as $d)
                     <div style="text-align:center">
-                        <div style="width:28px;height:28px;background:var(--navy);border-radius:50%;border:2px solid #fff;margin:0 auto 4px;display:grid;place-items:center;font-size:.65rem;color:#fff;font-weight:700">{{ $d->urutan }}</div>
-                        <div style="font-size:.6rem;font-weight:600;color:var(--navy);max-width:50px;text-align:center">{{ Str::limit($d->lokasiMangkal->nama_lokasi,8) }}</div>
+                        <div style="width:28px;height:28px;background:var(--yellow);border:2px solid var(--ink);margin:0 auto 4px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--ink);font-weight:700">{{ $d->urutan }}</div>
+                        <div style="font-size:.62rem;font-weight:700;color:var(--ink);max-width:56px;text-align:center">{{ Str::limit($d->lokasiMangkal->nama_lokasi,8) }}</div>
                     </div>
-                    @if(!$loop->last) <div style="flex:1;height:2px;background:var(--navy);opacity:.3;max-width:30px"></div> @endif
+                    @if(!$loop->last) <div style="flex:1;height:2px;background:var(--ink);max-width:30px"></div> @endif
                     @endforeach
                 </div>
             </div>

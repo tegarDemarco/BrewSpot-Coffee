@@ -15,6 +15,7 @@ class User extends Authenticatable {
     public function isOwner(): bool { return $this->role === 'owner'; }
     public function isDriver(): bool { return $this->role === 'driver'; }
     public function isRider(): bool { return $this->role === 'rider'; }
+    public function isBarista(): bool { return $this->role === 'barista'; }
 
     public function ruteSebagaiOwner() { return $this->hasMany(Rute::class, 'owner_id'); }
     public function ruteSebagaiDriver() { return $this->hasMany(Rute::class, 'driver_id'); }
@@ -23,4 +24,5 @@ class User extends Authenticatable {
     public function restockSebagaiDriver() { return $this->hasMany(Restock::class, 'driver_id'); }
     public function restockSebagaiRider()  { return $this->hasMany(Restock::class, 'rider_id'); }
     public function restockAktifRider()    { return $this->hasOne(Restock::class, 'rider_id')->whereIn('status', ['diambil', 'diantar']); }
+    public function productions()          { return $this->hasMany(MenuProduction::class, 'barista_id'); }
 }

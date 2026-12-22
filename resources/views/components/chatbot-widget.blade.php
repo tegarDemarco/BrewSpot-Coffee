@@ -4,15 +4,16 @@
     $chatbotUser = auth()->user();
     $isOwner = $chatbotUser->isOwner();
     $isRider = $chatbotUser->isRider();
-    $roleBadgeText = $isOwner ? 'Owner' : ($isRider ? 'Rider' : 'Driver');
+    $isBarista = $chatbotUser->isBarista();
+    $roleBadgeText = $isOwner ? 'Owner' : ($isRider ? 'Rider' : ($isBarista ? 'Barista' : 'Driver'));
     $firstName = Str::words($chatbotUser->name, 1, '');
 
     $quickCards = $isOwner
         ? [
             ['prompt' => 'Ringkasan penjualan hari ini & bulan ini', 'icon' => 'bar-chart'],
-            ['prompt' => 'Bahan baku apa yang stoknya menipis?', 'icon' => 'package'],
+            ['prompt' => 'Bahan baku & stok produksi apa yang menipis?', 'icon' => 'package'],
             ['prompt' => 'Cek status restock lapangan & rider', 'icon' => 'truck'],
-            ['prompt' => 'Cek kunjungan driver yang sedang aktif', 'icon' => 'map-pin'],
+            ['prompt' => 'Cek produksi barista & kunjungan aktif', 'icon' => 'coffee'],
         ]
         : ($isRider
             ? [
@@ -21,12 +22,19 @@
                 ['prompt' => 'Di mana saja posisi driver aktif sekarang?', 'icon' => 'map-pin'],
                 ['prompt' => 'Panduan alur ambil hingga selesai restock', 'icon' => 'clipboard'],
             ]
-            : [
-                ['prompt' => 'Apa rute dan titik mangkal saya hari ini?', 'icon' => 'map'],
-                ['prompt' => 'Cara mulai mangkal dan input transaksi', 'icon' => 'receipt'],
-                ['prompt' => 'Cara request restock ke rider', 'icon' => 'truck'],
-                ['prompt' => 'Daftar harga menu kopi aktif', 'icon' => 'coffee'],
-            ]);
+            : ($isBarista
+                ? [
+                    ['prompt' => 'Menu apa yang stok produksinya menipis?', 'icon' => 'coffee'],
+                    ['prompt' => 'Ada permintaan restock produk dari driver?', 'icon' => 'truck'],
+                    ['prompt' => 'Ringkasan produksi saya hari ini', 'icon' => 'clipboard'],
+                    ['prompt' => 'Bagaimana alur catat & selesaikan produksi?', 'icon' => 'package'],
+                ]
+                : [
+                    ['prompt' => 'Apa rute dan titik mangkal saya hari ini?', 'icon' => 'map'],
+                    ['prompt' => 'Cara mulai mangkal dan input transaksi', 'icon' => 'receipt'],
+                    ['prompt' => 'Cara request restock ke rider', 'icon' => 'truck'],
+                    ['prompt' => 'Daftar harga menu kopi aktif', 'icon' => 'coffee'],
+                ]));
 @endphp
 
 <style>
@@ -78,82 +86,75 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 16px 7px 8px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-    color: #fff;
+    padding: 7px 14px 7px 7px;
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
     font-weight: 700;
-    font-size: .85rem;
-    box-shadow: 0 12px 28px -6px rgba(13, 27, 62, 0.45);
-    transition: transform .28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .25s ease;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .16s ease, box-shadow .16s ease;
 }
 .bs-chat-fab:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 18px 34px -6px rgba(26, 86, 219, 0.48);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
 }
 .bs-chat-fab-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #eff6ff;
-    border: 1.5px solid #bfdbfe;
+    width: 34px;
+    height: 34px;
+    border-radius: 0;
+    background: #fff;
+    border: 2px solid var(--ink);
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    transition: transform .32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform .2s ease;
 }
 .bs-chat-fab:hover .bs-chat-fab-icon {
-    transform: rotate(-6deg) scale(1.08);
+    transform: scale(1.05);
 }
 .bs-chat-fab-dot {
     width: 8px;
     height: 8px;
-    border-radius: 50%;
-    background: var(--success);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    border-radius: 0;
+    background: var(--red);
+    border: 1.5px solid var(--ink);
 }
 
 /* ===================== BREW.AI PANEL (COMPACT + FULLSCREEN) ===================== */
 .bs-chat-panel {
     position: fixed;
     right: 24px;
-    bottom: 84px;
+    bottom: 86px;
     z-index: 960;
-    width: 410px;
+    width: 416px;
     max-width: calc(100vw - 28px);
     height: 590px;
     max-height: calc(100vh - 110px);
     background: #fff;
-    border: 1px solid var(--gray-200);
-    border-radius: 18px;
-    box-shadow: 0 22px 48px -12px rgba(13, 27, 62, 0.28);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 6px 6px 0 var(--ink);
     display: flex;
     flex-direction: row;
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(14px) scale(0.97);
     transform-origin: bottom right;
-    transition: opacity .26s cubic-bezier(0.22, 1, 0.36, 1),
-                transform .28s cubic-bezier(0.22, 1, 0.36, 1),
-                width .25s ease,
-                height .25s ease,
-                border-radius .25s ease,
-                visibility 0s linear .28s;
+    transition: opacity .22s ease, transform .22s ease, width .2s ease, height .2s ease, visibility 0s linear .22s;
 }
 .bs-chat-panel.open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0) scale(1);
-    transition: opacity .26s cubic-bezier(0.22, 1, 0.36, 1),
-                transform .28s cubic-bezier(0.22, 1, 0.36, 1),
-                width .25s ease,
-                height .25s ease,
-                border-radius .25s ease,
-                visibility 0s linear 0s;
+    transition: opacity .22s ease, transform .22s ease, width .2s ease, height .2s ease, visibility 0s linear 0s;
 }
 .bs-chat-panel.expanded {
     inset: 0 !important;
@@ -165,17 +166,18 @@
     max-height: 100vh !important;
     border-radius: 0 !important;
     border: none !important;
+    box-shadow: none !important;
     z-index: 1250 !important;
-    background: var(--gray-50);
+    background: var(--paper);
 }
 
 /* ===================== FULLSCREEN LEFT SIDEBAR ===================== */
 .bs-fs-sidebar {
     display: none;
-    width: 270px;
+    width: 274px;
     flex-shrink: 0;
     background: #fff;
-    border-right: 1px solid var(--gray-200);
+    border-right: 2px solid var(--ink);
     flex-direction: column;
     overflow: hidden;
 }
@@ -183,54 +185,66 @@
     display: flex;
 }
 .bs-fs-brand {
-    padding: 16px 16px 12px;
+    padding: 15px 16px;
     display: flex;
     align-items: center;
     gap: 10px;
+    background: var(--yellow);
+    border-bottom: 2px solid var(--ink);
 }
 .bs-fs-brand-badge {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: #eff6ff;
-    border: 1.5px solid #bfdbfe;
+    width: 38px;
+    height: 38px;
+    border-radius: 0;
+    background: #fff;
+    border: 2px solid var(--ink);
     display: grid;
     place-items: center;
     flex-shrink: 0;
 }
 .bs-fs-brand h4 {
-    font-size: .92rem;
-    font-weight: 800;
-    color: var(--gray-900);
-    line-height: 1.15;
+    font-family: 'Anton', 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.05;
 }
 .bs-fs-brand span {
-    font-size: .72rem;
-    color: var(--gray-500);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--ink);
 }
 .bs-fs-new-btn {
-    margin: 0 14px 10px;
+    margin: 12px 14px 10px;
     padding: 10px 14px;
-    border-radius: 11px;
-    border: none;
-    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
-    color: #fff;
-    font-size: .82rem;
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--yellow);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .78rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    box-shadow: 0 4px 12px rgba(26, 86, 219, 0.25);
-    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 3px 3px 0 var(--yellow);
+    transition: transform .12s ease, box-shadow .12s ease;
 }
 .bs-fs-new-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(26, 86, 219, 0.34);
+    transform: translate(-1px, -1px);
+    background: var(--red);
+    color: #fff;
+    box-shadow: 4px 4px 0 var(--ink);
 }
 .bs-fs-search-wrap {
     padding: 0 14px 10px;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: 2px solid var(--ink);
 }
 .bs-fs-search {
     position: relative;
@@ -240,24 +254,24 @@
     left: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--gray-400);
+    color: var(--ink);
     display: grid;
     place-items: center;
 }
 .bs-fs-search input {
     width: 100%;
     padding: 8px 10px 8px 31px;
-    border-radius: 9px;
-    border: 1.5px solid var(--gray-200);
-    background: var(--gray-50);
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper);
     font-family: inherit;
     font-size: .78rem;
-    color: var(--gray-900);
+    color: var(--ink);
 }
 .bs-fs-search input:focus {
     outline: none;
-    border-color: var(--blue);
     background: #fff;
+    box-shadow: 2px 2px 0 var(--yellow);
 }
 .bs-fs-history-list {
     flex: 1;
@@ -265,18 +279,20 @@
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 .bs-fs-foot {
     padding: 10px 14px;
-    border-top: 1px solid var(--gray-100);
+    border-top: 2px solid var(--ink);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: .71rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
     color: var(--gray-500);
-    background: var(--gray-50);
+    background: var(--paper);
 }
 
 /* ===================== MAIN CHAT COLUMN ===================== */
@@ -289,14 +305,15 @@
     background: #fff;
 }
 .bs-chat-panel.expanded .bs-chat-main {
-    background: var(--gray-50);
+    background: var(--paper);
 }
 
 /* Compact Header */
 .bs-chat-header {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    background: var(--ink);
     color: #fff;
-    padding: 13px 15px;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--ink);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -312,9 +329,9 @@
 /* Fullscreen Topbar */
 .bs-fs-topbar {
     display: none;
-    height: 58px;
+    height: 60px;
     background: #fff;
-    border-bottom: 1px solid var(--gray-200);
+    border-bottom: 2px solid var(--ink);
     padding: 0 20px;
     align-items: center;
     justify-content: space-between;
@@ -332,24 +349,27 @@
     min-width: 0;
 }
 .bs-fs-toggle-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    border: 1.5px solid var(--gray-200);
+    width: 36px;
+    height: 36px;
+    border-radius: 0;
+    border: 2px solid var(--ink);
     background: #fff;
-    color: var(--gray-700);
+    color: var(--ink);
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    box-shadow: 2px 2px 0 var(--ink);
 }
 .bs-fs-toggle-btn:hover {
-    border-color: var(--blue);
-    color: var(--blue);
+    background: var(--yellow);
 }
 .bs-fs-chat-title {
-    font-size: .9rem;
-    font-weight: 700;
-    color: var(--gray-900);
+    font-family: 'Anton', 'Space Grotesk', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -360,18 +380,18 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    border-radius: 999px;
-    border: 1.5px solid var(--gray-200);
-    background: var(--gray-50);
-    color: var(--blue);
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--red);
 }
 .bs-fs-model-pill select {
     border: none;
     background: transparent;
     padding: 2px 4px;
-    font-size: .78rem;
+    font-size: .76rem;
     font-weight: 700;
-    color: var(--gray-900);
+    color: var(--ink);
     box-shadow: none !important;
 }
 .bs-fs-focus-pill {
@@ -379,38 +399,44 @@
     align-items: center;
     gap: 6px;
     padding: 5px 12px;
-    border-radius: 999px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: var(--blue);
-    font-size: .75rem;
+    border-radius: 0;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .72rem;
     font-weight: 700;
+    text-transform: uppercase;
 }
 .bs-fs-pill-btn {
     padding: 6px 13px;
-    border-radius: 999px;
-    font-size: .76rem;
+    border-radius: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .74rem;
     font-weight: 700;
+    text-transform: uppercase;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border: 1.5px solid var(--gray-200);
+    border: 2px solid var(--ink);
     background: #fff;
-    color: var(--gray-700);
-    transition: all .15s;
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: all .12s;
 }
 .bs-fs-pill-btn:hover {
-    border-color: var(--navy);
-    color: var(--navy);
+    background: var(--yellow);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
 }
 .bs-fs-pill-btn.dark {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #fff;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--yellow);
 }
 .bs-fs-pill-btn.dark:hover {
-    background: var(--blue);
-    border-color: var(--blue);
+    background: var(--red);
+    color: #fff;
 }
 
 .bs-chat-brand {
@@ -420,11 +446,11 @@
     min-width: 0;
 }
 .bs-chat-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: #eff6ff;
-    border: 1.5px solid #bfdbfe;
+    width: 38px;
+    height: 38px;
+    border-radius: 0;
+    background: var(--yellow);
+    border: 2px solid #fff;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -436,24 +462,30 @@
     animation: brewaiThinkBounce .75s ease-in-out infinite;
 }
 .bs-chat-title {
-    font-size: .92rem;
-    font-weight: 800;
-    line-height: 1.2;
+    font-family: 'Anton', 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.1;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 .bs-chat-role-pill {
-    font-size: .62rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .6rem;
     font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    color: #dbeafe;
-    border: 1px solid rgba(191, 219, 254, 0.4);
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 0;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 1.5px solid #fff;
 }
 .bs-chat-sub {
-    font-size: .7rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .66rem;
     color: rgba(255, 255, 255, 0.78);
     display: flex;
     align-items: center;
@@ -466,35 +498,37 @@
     gap: 5px;
 }
 .bs-chat-icon-btn {
-    width: 31px;
-    height: 31px;
-    border-radius: 8px;
-    border: none;
-    background: rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.9);
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: transparent;
+    color: #fff;
     display: grid;
     place-items: center;
-    transition: background .15s, color .15s;
+    transition: background .12s, color .12s;
 }
 .bs-chat-icon-btn:hover,
 .bs-chat-icon-btn.active {
-    background: rgba(255, 255, 255, 0.25);
-    color: #fff;
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--ink);
 }
 
 .bs-chat-model-bar {
-    background: var(--gray-50);
-    border-bottom: 1px solid var(--gray-200);
-    padding: 9px 14px;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    padding: 8px 14px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
 }
 .bs-chat-model-label {
-    font-size: .7rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .68rem;
     font-weight: 700;
-    color: var(--gray-500);
+    color: var(--ink);
     text-transform: uppercase;
     letter-spacing: .05em;
     white-space: nowrap;
@@ -503,19 +537,18 @@
     flex: 1;
     min-width: 0;
     padding: 6px 10px;
-    border-radius: 8px;
-    border: 1.5px solid var(--gray-200);
+    border-radius: 0;
+    border: 2px solid var(--ink);
     background: #fff;
-    color: var(--gray-900);
-    font-size: .77rem;
-    font-weight: 600;
+    color: var(--ink);
+    font-size: .76rem;
+    font-weight: 700;
     font-family: inherit;
     cursor: pointer;
 }
 .bs-chat-model-select:focus {
     outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+    box-shadow: 2px 2px 0 var(--yellow);
 }
 
 /* ===================== WORKSPACE & HERO WELCOME ===================== */
@@ -526,7 +559,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--gray-50);
+    background: var(--paper);
 }
 
 .bs-hero-welcome {
@@ -550,21 +583,23 @@
     margin: auto;
 }
 .bs-hero-logo-box {
-    width: 62px;
-    height: 62px;
-    border-radius: 18px;
-    background: #dbeafe;
-    border: 1.5px solid #bfdbfe;
+    width: 64px;
+    height: 64px;
+    border-radius: 0;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
     display: inline-grid;
     place-items: center;
     margin-bottom: 16px;
-    box-shadow: 0 8px 20px rgba(26, 86, 219, 0.14);
+    box-shadow: 4px 4px 0 var(--ink);
 }
 .bs-hero-inner h2 {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: var(--gray-900);
-    letter-spacing: -0.02em;
+    font-family: 'Anton', 'Space Grotesk', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: .02em;
+    text-transform: uppercase;
     margin-bottom: 8px;
 }
 .bs-hero-inner p {
@@ -578,32 +613,34 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-top: 26px;
+    margin-top: 24px;
     text-align: left;
 }
 .bs-hero-card {
     background: #fff;
-    border: 1.5px solid var(--gray-200);
-    border-radius: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
     padding: 14px 16px;
     display: flex;
     align-items: center;
     gap: 12px;
     cursor: pointer;
-    transition: border-color .16s, box-shadow .16s, transform .16s;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: background .12s, box-shadow .12s, transform .12s;
     text-align: left;
 }
 .bs-hero-card:hover {
-    border-color: var(--blue);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
+    background: var(--yellow);
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: translate(-2px, -2px);
 }
 .bs-hero-card-icon {
     width: 36px;
     height: 36px;
-    border-radius: 10px;
-    background: #eff6ff;
-    color: var(--blue);
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -612,13 +649,14 @@
     display: block;
     font-size: .81rem;
     font-weight: 700;
-    color: var(--gray-900);
+    color: var(--ink);
     line-height: 1.3;
 }
 .bs-hero-card span {
     display: block;
-    font-size: .71rem;
-    color: var(--gray-400);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .68rem;
+    color: var(--gray-500);
     margin-top: 2px;
 }
 
@@ -651,44 +689,44 @@
 }
 .bs-msg-bubble {
     padding: 10px 13px;
-    border-radius: 14px;
+    border-radius: 0;
+    border: 2px solid var(--ink);
     font-size: .82rem;
     line-height: 1.55;
     word-wrap: break-word;
+    box-shadow: 3px 3px 0 var(--ink);
 }
 .bs-msg-row.user .bs-msg-bubble {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-    color: #fff;
-    border-bottom-right-radius: 4px;
-    box-shadow: var(--shadow);
+    background: var(--yellow);
+    color: var(--ink);
 }
 .bs-msg-row.assistant .bs-msg-bubble {
     background: #fff;
-    color: var(--gray-900);
-    border: 1px solid var(--gray-200);
-    border-bottom-left-radius: 4px;
-    box-shadow: var(--shadow);
+    color: var(--ink);
 }
 .bs-msg-bubble p { margin: 0 0 6px; }
 .bs-msg-bubble p:last-child { margin-bottom: 0; }
 .bs-msg-bubble ul, .bs-msg-bubble ol { margin: 4px 0 6px 18px; }
 .bs-msg-bubble li { margin-bottom: 2px; }
 .bs-msg-bubble code {
-    background: var(--gray-100);
-    color: var(--navy);
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
     padding: 1px 5px;
-    border-radius: 5px;
-    font-size: .75rem;
+    border-radius: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .74rem;
 }
 .bs-msg-row.user .bs-msg-bubble code {
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
+    background: #fff;
+    color: var(--ink);
 }
 .bs-msg-meta {
-    font-size: .65rem;
-    color: var(--gray-400);
-    margin-top: 4px;
-    padding: 0 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .64rem;
+    color: var(--gray-500);
+    margin-top: 5px;
+    padding: 0 2px;
 }
 
 /* ===================== COMPACT HISTORY DRAWER ===================== */
@@ -715,17 +753,18 @@
 }
 .bs-history-head {
     padding: 12px 14px;
-    border-bottom: 1px solid var(--gray-200);
+    border-bottom: 2px solid var(--ink);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: var(--gray-50);
+    background: var(--yellow);
 }
 .bs-history-head h4 {
-    font-size: .84rem;
-    font-weight: 800;
-    color: var(--navy);
+    font-size: .82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -739,8 +778,8 @@
     gap: 8px;
 }
 .bs-history-item {
-    border: 1.5px solid var(--gray-200);
-    border-radius: 11px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
     padding: 9px 11px;
     background: #fff;
     cursor: pointer;
@@ -748,25 +787,26 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
-    transition: border-color .15s, background .15s;
+    transition: background .12s, box-shadow .12s;
 }
 .bs-history-item:hover {
-    border-color: var(--blue);
-    background: var(--gray-50);
+    background: #fffbeb;
+    box-shadow: 2px 2px 0 var(--ink);
 }
 .bs-history-item.is-active {
-    border-color: var(--blue);
-    background: #eff6ff;
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 var(--ink);
 }
 .bs-history-title {
     font-size: .79rem;
     font-weight: 700;
-    color: var(--gray-900);
+    color: var(--ink);
     line-height: 1.35;
     margin-bottom: 3px;
 }
 .bs-history-meta {
-    font-size: .67rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .66rem;
     color: var(--gray-500);
     display: flex;
     align-items: center;
@@ -776,25 +816,25 @@
 .bs-history-del {
     width: 25px;
     height: 25px;
-    border-radius: 7px;
-    border: none;
-    background: transparent;
-    color: var(--gray-400);
+    border-radius: 0;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    transition: background .15s, color .15s;
+    transition: background .12s, color .12s;
 }
 .bs-history-del:hover {
-    background: #fee2e2;
-    color: var(--danger);
+    background: var(--red);
+    color: #fff;
 }
 
 /* ===================== PROMPTS & INPUT AREA ===================== */
 .bs-chat-prompts {
     padding: 8px 14px;
     background: #fff;
-    border-top: 1px solid var(--gray-100);
+    border-top: 2px solid var(--ink);
     display: flex;
     gap: 6px;
     overflow-x: auto;
@@ -805,23 +845,22 @@
 .bs-prompt-chip {
     flex-shrink: 0;
     padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--blue-soft);
-    background: #eff6ff;
-    color: var(--blue);
+    border-radius: 0;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
     font-size: .71rem;
-    font-weight: 600;
-    transition: all .15s;
+    font-weight: 700;
+    transition: all .12s;
 }
 .bs-prompt-chip:hover {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #fff;
+    background: var(--yellow);
+    box-shadow: 2px 2px 0 var(--ink);
 }
 
 .bs-chat-footer {
     background: #fff;
-    border-top: 1px solid var(--gray-200);
+    border-top: 2px solid var(--ink);
     padding: 10px 12px 9px;
     flex-shrink: 0;
 }
@@ -837,32 +876,29 @@
 }
 .bs-chat-panel.expanded .bs-chat-form {
     background: #fff;
-    border: 1.5px solid var(--gray-200);
-    border-radius: 999px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
     padding: 7px 9px 7px 10px;
-    box-shadow: 0 8px 24px rgba(13, 27, 62, 0.07);
+    box-shadow: 4px 4px 0 var(--ink);
     align-items: center;
 }
 .bs-chat-panel.expanded .bs-chat-form:focus-within {
-    border-color: var(--blue);
-    box-shadow: 0 8px 26px rgba(26, 86, 219, 0.14);
+    box-shadow: 6px 6px 0 var(--yellow);
 }
 .bs-fs-input-plus {
     display: none;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--gray-200);
-    background: var(--gray-50);
-    color: var(--gray-600, #475569);
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
     place-items: center;
     flex-shrink: 0;
-    transition: all .15s;
+    transition: all .12s;
 }
 .bs-fs-input-plus:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-    background: #eff6ff;
+    background: var(--yellow);
 }
 .bs-chat-panel.expanded .bs-fs-input-plus {
     display: grid;
@@ -874,19 +910,18 @@
     min-height: 40px;
     max-height: 100px;
     padding: 9px 12px;
-    border: 1.5px solid var(--gray-200);
-    border-radius: 11px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
     font-family: inherit;
     font-size: .82rem;
-    color: var(--gray-900);
-    background: var(--gray-50);
+    color: var(--ink);
+    background: var(--paper);
     line-height: 1.4;
 }
 .bs-chat-input:focus {
     outline: none;
-    border-color: var(--blue);
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+    box-shadow: 2px 2px 0 var(--yellow);
 }
 .bs-chat-panel.expanded .bs-chat-input {
     border: none;
@@ -899,29 +934,31 @@
 .bs-chat-send {
     width: 40px;
     height: 40px;
-    border-radius: 11px;
-    border: none;
-    background: var(--blue);
-    color: #fff;
+    border-radius: 0;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--yellow);
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    transition: background .15s, transform .15s;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: background .12s, transform .12s;
 }
 .bs-chat-panel.expanded .bs-chat-send {
     width: 36px;
     height: 36px;
-    border-radius: 50%;
-    background: #dbeafe;
-    color: var(--blue);
+    border-radius: 0;
+    background: var(--yellow);
+    color: var(--ink);
 }
 .bs-chat-panel.expanded .bs-chat-send:hover:not(:disabled) {
-    background: var(--blue);
+    background: var(--red);
     color: #fff;
 }
 .bs-chat-send:hover:not(:disabled) {
-    background: var(--navy);
-    transform: translateY(-1px);
+    background: var(--red);
+    color: #fff;
+    transform: translate(-1px, -1px);
 }
 .bs-chat-send:disabled {
     opacity: .55;
@@ -933,9 +970,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: .67rem;
-    color: var(--gray-400);
-    padding: 0 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .65rem;
+    color: var(--gray-500);
+    padding: 0 2px;
 }
 
 .bs-typing {
@@ -1111,9 +1149,11 @@
                     <h2>Halo, {{ $firstName }}! Aku Brew.AI</h2>
                     <p>
                         @if($isOwner)
-                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan ringkasan penjualan hari ini, stok bahan baku, rute driver, restock rider, atau panduan sistem.
+                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan ringkasan penjualan hari ini, stok bahan baku, produksi barista, rute driver, atau restock rider.
                         @elseif($isRider)
                             Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan antrian restock driver, lokasi driver aktif di Wonosobo, atau panduan pengantaran stok.
+                        @elseif($isBarista)
+                            Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan stok produk siap restock yang menipis, kebutuhan restock lapangan, atau panduan catat batch produksi.
                         @else
                             Asisten AI cerdas di <strong>BrewSpot</strong>. Tanyakan jadwal rute Anda hari ini, panduan mangkal, request restock ke rider, atau daftar menu aktif.
                         @endif
@@ -1142,7 +1182,7 @@
                 <div class="bs-history-head">
                     <h4><x-icon name="clock" :size="15" /> Riwayat Chat <span id="bsHistoryCountBadge" class="badge badge-blue">0</span></h4>
                     <div style="display:flex;align-items:center;gap:6px">
-                        <button type="button" id="bsHistoryClearAllBtn" class="btn btn-xs btn-outline" style="color:var(--danger);border-color:#fecaca">Hapus Semua</button>
+                        <button type="button" id="bsHistoryClearAllBtn" class="btn btn-xs btn-danger">Hapus Semua</button>
                         <button type="button" id="bsHistoryCloseBtn" class="btn btn-xs btn-outline">Tutup</button>
                     </div>
                 </div>
@@ -1202,6 +1242,7 @@
     const userName = @json($chatbotUser->name);
     const isOwner = @json($isOwner);
     const isRider = @json($isRider);
+    const isBarista = @json($isBarista);
 
     const legacySessionKey = `brewspot_chat_history_v1_${userId}`;
     const sessionsKey = `brewai_chat_sessions_v1_${userId}`;
@@ -1279,10 +1320,13 @@
 
     function welcomeText() {
         if (isOwner) {
-            return `Halo **${userName}**! Aku **Brew.AI**, siap bantu memantau penjualan, stok bahan baku, rute driver, restock rider, titik mangkal, dan panduan sistem BrewSpot.`;
+            return `Halo **${userName}**! Aku **Brew.AI**, siap bantu memantau penjualan, stok bahan baku, produksi barista, rute driver, restock rider, dan panduan sistem BrewSpot.`;
         }
         if (isRider) {
             return `Halo **${userName}**! Aku **Brew.AI**, siap bantu cek antrian restock, tugas pengantaran aktif, lokasi driver di lapangan, dan panduan alur restock.`;
+        }
+        if (isBarista) {
+            return `Halo **${userName}**! Aku **Brew.AI**, siap bantu memantau stok produk siap restock, kebutuhan restock lapangan, bahan baku, dan panduan batch produksi.`;
         }
         return `Halo **${userName}**! Aku **Brew.AI**, siap bantu cek rute hari ini, panduan mangkal, request restock ke rider, input transaksi, dan daftar menu BrewSpot.`;
     }

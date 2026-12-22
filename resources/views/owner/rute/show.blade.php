@@ -36,7 +36,7 @@
         <div class="card-header"><h3 style="display:inline-flex;align-items:center;gap:7px"><x-icon name="activity" :size="16" /> Kunjungan Aktual</h3></div>
         <div class="card-body">
             @forelse($rute->kunjungan as $k)
-            <div style="border:1px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px">
+            <div style="border:2px solid var(--ink);padding:12px;margin-bottom:10px;background:#fff">
                 <div style="display:flex;justify-content:space-between;margin-bottom:6px">
                     <strong style="font-size:.85rem">{{ $k->lokasiMangkal->nama_lokasi ?? '–' }}</strong>
                     @if($k->status==='aktif') <span class="badge badge-green">Aktif</span>

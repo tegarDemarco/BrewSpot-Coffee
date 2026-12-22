@@ -26,25 +26,25 @@
     <h2>{{ $tugasAktif->driver->name ?? 'Driver' }} — {{ $tugasAktif->lokasiMangkal->nama_lokasi ?? 'Lokasi Lapangan' }}</h2>
     <p>{{ $tugasAktif->kode_restock }} • {{ $tugasAktif->lokasiMangkal->alamat ?? 'Alamat menyusul' }}</p>
     <div style="display:flex;gap:14px;margin:14px 0;flex-wrap:wrap">
-        <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:8px 14px">
-            <div style="font-size:.65rem;opacity:.7;margin-bottom:2px">Total Item</div>
+        <div style="background:#1c1c1a;border:1.5px solid #ffe600;padding:8px 14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:#ffe600;text-transform:uppercase;margin-bottom:2px">Total Item</div>
             <div style="font-weight:700">{{ $tugasAktif->items->count() }} item</div>
         </div>
-        <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:8px 14px">
-            <div style="font-size:.65rem;opacity:.7;margin-bottom:2px">Prioritas</div>
+        <div style="background:#1c1c1a;border:1.5px solid #ffe600;padding:8px 14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:#ffe600;text-transform:uppercase;margin-bottom:2px">Prioritas</div>
             <div style="font-weight:700;text-transform:uppercase">{{ $tugasAktif->prioritas }}</div>
         </div>
-        <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:8px 14px">
-            <div style="font-size:.65rem;opacity:.7;margin-bottom:2px">Kontak Driver</div>
+        <div style="background:#1c1c1a;border:1.5px solid #ffe600;padding:8px 14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:#ffe600;text-transform:uppercase;margin-bottom:2px">Kontak Driver</div>
             <div style="font-weight:700">{{ $tugasAktif->driver->phone ?? '–' }}</div>
         </div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="{{ route('rider.restock.show', $tugasAktif) }}" class="btn btn-success"><x-icon name="map-pin" :size="15" /> Kelola Pengantaran</a>
+        <a href="{{ route('rider.restock.show', $tugasAktif) }}" class="btn btn-primary"><x-icon name="map-pin" :size="15" /> Kelola Pengantaran</a>
         @if($tugasAktif->status === 'diambil')
         <form method="POST" action="{{ route('rider.restock.antar', $tugasAktif) }}">
             @csrf
-            <button type="submit" class="btn btn-outline" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff"><x-icon name="play" :size="14" /> Mulai Antar</button>
+            <button type="submit" class="btn btn-outline"><x-icon name="play" :size="14" /> Mulai Antar</button>
         </form>
         @endif
     </div>
@@ -96,7 +96,7 @@
         <div class="card-body" style="padding:12px">
             @forelse($antrianMenunggu as $req)
             <div class="lokasi-list-item">
-                <div class="lokasi-thumb" style="background:{{ $req->prioritas === 'mendesak' ? '#fee2e2' : 'var(--blue-soft)' }};color:{{ $req->prioritas === 'mendesak' ? 'var(--danger)' : 'var(--blue)' }}">
+                <div class="lokasi-thumb" style="background:{{ $req->prioritas === 'mendesak' ? 'var(--red)' : 'var(--yellow)' }};color:{{ $req->prioritas === 'mendesak' ? '#fff' : 'var(--ink)' }}">
                     <x-icon :name="$req->prioritas === 'mendesak' ? 'alert-triangle' : 'package'" :size="20" />
                 </div>
                 <div class="lokasi-info">

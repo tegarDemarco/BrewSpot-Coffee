@@ -24,7 +24,7 @@
 <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap">
     <div class="card" style="flex:1;min-width:200px">
         <div class="card-body" style="display:flex;align-items:center;gap:14px">
-            <div style="width:44px;height:44px;background:#d1fae5;color:#065f46;border-radius:10px;display:grid;place-items:center"><x-icon name="map-pin" :size="20" /></div>
+            <div style="width:44px;height:44px;background:var(--mint);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center"><x-icon name="map-pin" :size="20" /></div>
             <div>
                 <div style="font-size:.7rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.06em">Lokasi Aktif</div>
                 <div style="font-weight:800;font-size:.95rem">{{ $kunjunganAktif->lokasiMangkal->nama_lokasi }}</div>
@@ -76,21 +76,21 @@
         <div class="card-header"><h3>Ringkasan Periode</h3></div>
         <div class="card-body">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
-                <div style="background:var(--gray-50);border-radius:10px;padding:14px;border:1px solid var(--gray-200)">
-                    <div style="font-size:.7rem;color:var(--gray-500);font-weight:600;margin-bottom:4px">Total Penjualan</div>
-                    <div style="font-size:1.1rem;font-weight:800;color:var(--navy)">Rp {{ number_format($totalPenjualan,0,',','.') }}</div>
+                <div style="background:var(--paper);padding:14px;border:2px solid var(--ink)">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--gray-500);font-weight:700;text-transform:uppercase;margin-bottom:4px">Total Penjualan</div>
+                    <div style="font-size:1.1rem;font-weight:800;color:var(--ink)">Rp {{ number_format($totalPenjualan,0,',','.') }}</div>
                 </div>
-                <div style="background:var(--gray-50);border-radius:10px;padding:14px;border:1px solid var(--gray-200)">
-                    <div style="font-size:.7rem;color:var(--gray-500);font-weight:600;margin-bottom:4px">Total Transaksi</div>
-                    <div style="font-size:1.1rem;font-weight:800;color:var(--navy)">{{ $totalTranCount }}</div>
+                <div style="background:var(--paper);padding:14px;border:2px solid var(--ink)">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--gray-500);font-weight:700;text-transform:uppercase;margin-bottom:4px">Total Transaksi</div>
+                    <div style="font-size:1.1rem;font-weight:800;color:var(--ink)">{{ $totalTranCount }}</div>
                 </div>
-                <div style="background:var(--gray-50);border-radius:10px;padding:14px;border:1px solid var(--gray-200)">
-                    <div style="font-size:.7rem;color:var(--gray-500);font-weight:600;margin-bottom:4px">Rata-rata/Transaksi</div>
-                    <div style="font-size:1.1rem;font-weight:800;color:var(--navy)">Rp {{ $totalTranCount > 0 ? number_format($totalPenjualan/$totalTranCount,0,',','.') : 0 }}</div>
+                <div style="background:var(--paper);padding:14px;border:2px solid var(--ink)">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--gray-500);font-weight:700;text-transform:uppercase;margin-bottom:4px">Rata-rata/Transaksi</div>
+                    <div style="font-size:1.1rem;font-weight:800;color:var(--ink)">Rp {{ $totalTranCount > 0 ? number_format($totalPenjualan/$totalTranCount,0,',','.') : 0 }}</div>
                 </div>
-                <div style="background:var(--gray-50);border-radius:10px;padding:14px;border:1px solid var(--gray-200)">
-                    <div style="font-size:.7rem;color:var(--gray-500);font-weight:600;margin-bottom:4px">Dibatalkan</div>
-                    <div style="font-size:1.1rem;font-weight:800;color:var(--danger)">{{ $dibatalkan }}</div>
+                <div style="background:var(--paper);padding:14px;border:2px solid var(--ink)">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--gray-500);font-weight:700;text-transform:uppercase;margin-bottom:4px">Dibatalkan</div>
+                    <div style="font-size:1.1rem;font-weight:800;color:var(--red)">{{ $dibatalkan }}</div>
                 </div>
             </div>
             <canvas id="chartPie" height="200"></canvas>
@@ -104,8 +104,8 @@ const payData = {!! json_encode($byPayment) !!};
 if (Object.keys(payData).length > 0) {
     new Chart(document.getElementById('chartPie').getContext('2d'), {
         type: 'doughnut',
-        data: { labels: Object.keys(payData), datasets: [{ data: Object.values(payData), backgroundColor: ['#1a56db','#f59e0b','#10b981','#ef4444'], borderWidth: 0 }] },
-        options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ font:{size:11,family:'Plus Jakarta Sans'}, boxWidth:12, padding:14 } } } }
+        data: { labels: Object.keys(payData), datasets: [{ data: Object.values(payData), backgroundColor: ['#0a0a0a','#ffe600','#ff3b1d','#bbf7d0'], borderColor: '#0a0a0a', borderWidth: 2 }] },
+        options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ color:'#0a0a0a', font:{size:11,family:'Space Grotesk',weight:'bold'}, boxWidth:12, padding:14 } } } }
     });
 }
 </script>

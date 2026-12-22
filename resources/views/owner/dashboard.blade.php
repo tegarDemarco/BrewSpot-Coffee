@@ -10,7 +10,7 @@
         <p>Ringkasan aktivitas usaha kamu hari ini</p>
     </div>
     <div class="action-bar">
-        <span style="font-size:.8rem;color:var(--gray-500);background:#fff;border:1px solid var(--gray-200);padding:7px 14px;border-radius:8px;display:flex;align-items:center;gap:6px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:7px 12px;box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;gap:6px">
             <x-icon name="calendar" :size="14" /> {{ now()->locale('id')->isoFormat('D MMMM Y') }}
         </span>
         <a href="{{ route('owner.rute.create') }}" class="btn btn-primary btn-sm">+ Buat Rute</a>
@@ -56,7 +56,7 @@
     <div class="card">
         <div class="card-header">
             <h3>Penjualan Berdasarkan Lokasi</h3>
-            <select style="font-size:.75rem;border:1px solid var(--gray-200);border-radius:7px;padding:4px 10px;color:var(--gray-700);background:#fff;cursor:pointer">
+            <select style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:700;border:2px solid var(--ink);border-radius:0;padding:4px 10px;color:var(--ink);background:#fff;cursor:pointer">
                 <option>7 Hari Terakhir</option>
                 <option>30 Hari Terakhir</option>
             </select>
@@ -72,13 +72,13 @@
         </div>
         <div class="card-body" style="padding:0">
             @forelse($lokasiteratas->take(3) as $i => $l)
-            <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--gray-100)">
-                <div style="width:40px;height:40px;border-radius:8px;background:var(--blue-soft);color:var(--blue);overflow:hidden;display:grid;place-items:center;flex-shrink:0"><x-icon name="map-pin" :size="18" /></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--gray-200)">
+                <div style="width:40px;height:40px;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);display:grid;place-items:center;flex-shrink:0"><x-icon name="map-pin" :size="18" /></div>
                 <div style="flex:1">
                     <div style="font-weight:700;font-size:.85rem">#{{ $i+1 }} {{ $l->nama_lokasi }}</div>
                     <div style="font-size:.73rem;color:var(--gray-500)">Rp {{ number_format($l->total_penjualan,0,',','.') }} • {{ $l->jumlah_transaksi }} Transaksi</div>
                 </div>
-                <div style="width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.7rem">→</div>
+                <div style="width:28px;height:28px;border:2px solid var(--ink);background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:.75rem;font-weight:700">→</div>
             </div>
             @empty
             <div class="empty-state" style="padding:30px 0"><div class="ei"><x-icon name="bar-chart" :size="24" /></div><p>Belum ada data</p></div>
@@ -128,7 +128,7 @@
 
 <!-- TIPS -->
 <div class="tips-card">
-    <div class="tips-icon" style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center"><x-icon name="lightbulb" :size="22" /></div>
+    <div class="tips-icon"><x-icon name="lightbulb" :size="22" /></div>
     <div class="tips-body">
         <h4>Tips untuk kamu</h4>
         <p>
@@ -149,16 +149,16 @@ const lokLabels = {!! json_encode($lokasiteratas->take(5)->pluck('nama_lokasi')-
 const lokData   = {!! json_encode($lokasiteratas->take(5)->pluck('total_penjualan')) !!};
 new Chart(document.getElementById('chartLokasi').getContext('2d'), {
     type: 'bar',
-    data: { labels: lokLabels, datasets: [{ data: lokData, backgroundColor: '#1a56db', borderRadius: 6, barThickness: 32 }] },
-    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10}}}, x:{grid:{display:false},ticks:{font:{size:10}}} } }
+    data: { labels: lokLabels, datasets: [{ data: lokData, backgroundColor: '#0a0a0a', hoverBackgroundColor: '#ff3b1d', borderColor: '#0a0a0a', borderWidth: 2, borderRadius: 0, barThickness: 32 }] },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'#d4d4ca'},ticks:{color:'#0a0a0a',callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10,weight:'bold'}}}, x:{grid:{display:false},ticks:{color:'#0a0a0a',font:{size:10,weight:'bold'}}} } }
 });
 new Chart(document.getElementById('chartHarian').getContext('2d'), {
     type: 'line',
     data: {
         labels: {!! json_encode($chartLabels) !!},
-        datasets: [{ data: {!! json_encode($chartData) !!}, borderColor:'#1a56db', backgroundColor:'rgba(26,86,219,.06)', borderWidth:2.5, pointBackgroundColor:'#1a56db', pointRadius:3, tension:.4, fill:true }]
+        datasets: [{ data: {!! json_encode($chartData) !!}, borderColor:'#ff3b1d', backgroundColor:'rgba(255,230,0,.35)', borderWidth:3, pointBackgroundColor:'#0a0a0a', pointBorderColor:'#ffe600', pointBorderWidth:2, pointRadius:4, tension:0, fill:true }]
     },
-    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10}}}, x:{grid:{display:false},ticks:{font:{size:10}}} } }
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true,grid:{color:'#d4d4ca'},ticks:{color:'#0a0a0a',callback:v=>'Rp'+Math.round(v/1000)+'K',font:{size:10,weight:'bold'}}}, x:{grid:{display:false},ticks:{color:'#0a0a0a',font:{size:10,weight:'bold'}}} } }
 });
 </script>
 @endpush

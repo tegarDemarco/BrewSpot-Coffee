@@ -73,6 +73,9 @@
                         @if($item->item_type==='bahan_baku' && $item->bahanBaku)
                             {{ rtrim(rtrim(number_format($item->bahanBaku->stok, 2, ',', '.'), '0'), ',') }} {{ $item->bahanBaku->satuan }}
                             @if($restock->stok_dipotong) <span class="badge badge-green">Terpotong</span> @endif
+                        @elseif($item->item_type==='menu' && $item->menu)
+                            {{ rtrim(rtrim(number_format($item->menu->stok_produksi, 2, ',', '.'), '0'), ',') }} cup
+                            @if($restock->stok_dipotong) <span class="badge badge-green">Terpotong</span> @endif
                         @else – @endif
                     </td>
                 </tr>

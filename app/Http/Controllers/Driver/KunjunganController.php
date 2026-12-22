@@ -9,7 +9,7 @@ class KunjunganController extends Controller {
     public function mulai(Request $r) {
         $driver = auth()->user();
         // AB-04: hanya satu kunjungan aktif
-        if ($driver->kunjunganAktif) {
+        if ($driver->kunjunganAktif()->exists()) {
             return back()->withErrors(['error' => 'Anda masih memiliki kunjungan aktif. Selesaikan terlebih dahulu.']);
         }
         $r->validate(['lokasi_mangkal_id' => 'required|exists:lokasi_mangkal,id']);
@@ -33,9 +33,20 @@ class KunjunganController extends Controller {
     }
 
     public function aktif() {
-        $kunjungan = auth()->user()->kunjunganAktif()->with(['lokasiMangkal','sales.details.menu'])->first();
+        $driver    = auth()->user();
+        $kunjungan = $driver->kunjunganAktif()->with(['lokasiMangkal','sales.details.menu'])->first();
         $menus     = Menu::aktif()->orderBy('kategori')->orderBy('nama_menu')->get();
-        return view('driver.kunjungan.aktif', compact('kunjungan','menus'));
+        $lokasiAktif = $kunjungan ? collect() : LokasiMangkal::aktif()->orderBy('nama_lokasi')->get();
+        $ruteHariIni = $kunjungan ? null : Rute::where('driver_id', $driver->id)
+            ->whereDate('tanggal_berlaku', today())
+            ->where('status', 'aktif')
+            ->with([
+                'details.lokasiMangkal',
+                'details.kunjungan' => fn($q) => $q->where('driver_id', $driver->id),
+            ])
+            ->first();
+
+        return view('driver.kunjungan.aktif', compact('kunjungan', 'menus', 'lokasiAktif', 'ruteHariIni'));
     }
 
     public function selesai(Kunjungan $kunjungan) {

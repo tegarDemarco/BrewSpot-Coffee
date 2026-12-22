@@ -5,199 +5,239 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title','BrewSpot') – BrewSpot</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
-    /* ===================== DESIGN TOKENS ===================== */
+    /* ===================== DESIGN TOKENS (SWISS NEO-BRUTALISM) ===================== */
     :root {
-        --navy:       #0d1b3e;
-        --navy-mid:   #152150;
-        --navy-light: #1e3a6e;
-        --blue:       #1a56db;
-        --blue-mid:   #3b82f6;
-        --blue-soft:  #dbeafe;
-        --accent:     #f59e0b;
-        --accent-soft:#fef3c7;
-        --success:    #10b981;
-        --danger:     #ef4444;
-        --warning:    #f59e0b;
+        --ink:        #0a0a0a;
+        --paper:      #f5f5f0;
+        --yellow:     #ffe600;
+        --red:        #ff3b1d;
+        --mint:       #bbf7d0;
+        --navy:       #0a0a0a;
+        --navy-mid:   #1f1f1d;
+        --navy-light: #272724;
+        --blue:       #ff3b1d;
+        --blue-mid:   #e02f14;
+        --blue-soft:  #fff9c4;
+        --accent:     #ffe600;
+        --accent-soft:#fff9c4;
+        --success:    #16a34a;
+        --danger:     #ff3b1d;
+        --warning:    #ffe600;
         --white:      #ffffff;
-        --gray-50:    #f8fafc;
-        --gray-100:   #f1f5f9;
-        --gray-200:   #e2e8f0;
-        --gray-400:   #94a3b8;
-        --gray-500:   #64748b;
-        --gray-700:   #334155;
-        --gray-900:   #0f172a;
-        --sidebar-w:  240px;
+        --gray-50:    #f5f5f0;
+        --gray-100:   #eaeae2;
+        --gray-200:   #d4d4ca;
+        --gray-300:   #b8b8ad;
+        --gray-400:   #71716a;
+        --gray-500:   #52524c;
+        --gray-700:   #272724;
+        --gray-900:   #0a0a0a;
+        --sidebar-w:  246px;
         --topbar-h:   64px;
-        --radius:     12px;
-        --radius-lg:  16px;
-        --shadow:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
-        --shadow-md:  0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
-        --shadow-lg:  0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+        --radius:     0px;
+        --radius-lg:  0px;
+        --border:     2px solid #0a0a0a;
+        --shadow:     3px 3px 0 #0a0a0a;
+        --shadow-md:  4px 4px 0 #0a0a0a;
+        --shadow-lg:  6px 6px 0 #0a0a0a;
     }
     /* ===================== RESET ===================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--gray-50); color: var(--gray-900); min-height: 100vh; display: flex; font-size: 14px; line-height: 1.5; }
+    body { font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; display: flex; font-size: 14px; line-height: 1.5; }
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; }
     img { max-width: 100%; }
 
     /* ===================== SIDEBAR ===================== */
     .sidebar {
-        width: var(--sidebar-w); background: var(--navy);
+        width: var(--sidebar-w); background: #ffffff; border-right: 2px solid var(--ink);
         height: 100vh; height: 100dvh; position: fixed; top: 0; bottom: 0; left: 0; z-index: 200;
         display: flex; flex-direction: column; overflow: hidden;
     }
-    /* Logo */
     .sidebar-brand {
-        padding: 20px 20px 16px; display: flex; align-items: center; gap: 10px;
-        border-bottom: 1px solid rgba(255,255,255,.07); flex-shrink: 0;
+        padding: 16px 18px; display: flex; align-items: center; gap: 11px;
+        background: var(--yellow); border-bottom: 2px solid var(--ink); flex-shrink: 0;
     }
     .brand-logo {
-        width: 36px; height: 36px; flex-shrink: 0;
+        width: 34px; height: 34px; flex-shrink: 0;
     }
-    .brand-text h2 { font-size: .95rem; font-weight: 800; color: #fff; letter-spacing: .01em; line-height: 1.1; }
-    .brand-text span { font-size: .65rem; color: rgba(255,255,255,.45); font-weight: 400; letter-spacing: .08em; }
+    .brand-text h2 {
+        font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: 1.35rem;
+        font-weight: 400; color: var(--ink); letter-spacing: .04em; line-height: 1; text-transform: uppercase;
+    }
+    .brand-text span {
+        font-family: 'IBM Plex Mono', monospace; font-size: .62rem; color: var(--ink);
+        font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: 2px;
+    }
 
     /* Nav */
     .sidebar-nav {
-        flex: 1; min-height: 0; padding: 10px 0; overflow-y: auto;
+        flex: 1; min-height: 0; padding: 0; overflow-y: auto;
         overscroll-behavior: contain; scrollbar-width: thin;
-        scrollbar-color: rgba(255,255,255,.18) transparent;
+        scrollbar-color: var(--ink) transparent;
     }
     .sidebar-nav::-webkit-scrollbar { width: 5px; }
     .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
-    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 999px; }
-    .sidebar-nav::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.32); }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: var(--ink); }
+    .sidebar-nav::-webkit-scrollbar-thumb:hover { background: var(--red); }
     .nav-label {
-        padding: 14px 20px 5px; font-size: .6rem; font-weight: 700;
-        text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.3);
+        padding: 8px 18px; font-family: 'IBM Plex Mono', monospace; font-size: .64rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .1em; color: var(--gray-500);
+        background: var(--gray-50); border-bottom: 1px solid var(--ink);
     }
     .nav-link {
-        display: flex; align-items: center; gap: 10px; padding: 9px 20px;
-        color: rgba(255,255,255,.55); font-size: .825rem; font-weight: 500;
-        transition: all .15s; position: relative; border-radius: 0;
+        display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+        color: var(--ink); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+        transition: background .12s, color .12s; position: relative; border-radius: 0;
+        border-bottom: 1px solid var(--gray-200);
     }
-    .nav-link:hover { color: rgba(255,255,255,.9); background: rgba(255,255,255,.06); }
+    .nav-link:hover { color: var(--ink); background: var(--yellow-soft, #fff9c4); }
     .nav-link.active {
-        color: #fff; background: rgba(255,255,255,.1);
-        border-right: 3px solid var(--accent);
+        color: var(--ink); background: var(--yellow); font-weight: 700;
+        border-left: 5px solid var(--ink); border-bottom: 1px solid var(--ink);
     }
-    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; opacity: .8; }
-    .nav-link.active svg { opacity: 1; }
+    .nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
     .nav-badge {
-        margin-left: auto; background: var(--accent); color: #fff;
-        font-size: .6rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+        margin-left: auto; background: var(--red); color: #fff; border: 1.5px solid var(--ink);
+        font-family: 'IBM Plex Mono', monospace; font-size: .6rem; font-weight: 700; padding: 1px 6px; border-radius: 0;
     }
 
     /* Sidebar footer */
     .sidebar-footer {
-        padding: 12px 16px 16px; border-top: 1px solid rgba(255,255,255,.07); flex-shrink: 0;
+        padding: 12px 14px 14px; border-top: 2px solid var(--ink); background: var(--paper); flex-shrink: 0;
     }
     .sidebar-user {
-        display: flex; align-items: center; gap: 10px; padding: 8px;
-        border-radius: var(--radius); margin-bottom: 8px;
-        background: rgba(255,255,255,.05);
+        display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+        border-radius: 0; margin-bottom: 8px; background: #fff; border: 2px solid var(--ink);
+        box-shadow: 2px 2px 0 var(--ink);
     }
     .user-avatar {
-        width: 34px; height: 34px; border-radius: 50%;
-        background: var(--blue); display: grid; place-items: center;
-        font-size: .78rem; font-weight: 700; color: #fff; flex-shrink: 0;
+        width: 32px; height: 32px; border-radius: 0; border: 1.5px solid var(--ink);
+        background: var(--ink); display: grid; place-items: center;
+        font-family: 'IBM Plex Mono', monospace; font-size: .74rem; font-weight: 700; color: var(--yellow); flex-shrink: 0;
     }
     .user-info { flex: 1; min-width: 0; }
-    .user-name { font-size: .8rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-role { font-size: .65rem; color: rgba(255,255,255,.4); }
+    .user-name { font-size: .78rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+    .user-role { font-family: 'IBM Plex Mono', monospace; font-size: .64rem; color: var(--gray-500); text-transform: uppercase; }
     .btn-logout {
-        display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px;
-        background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
-        border-radius: 8px; color: rgba(255,255,255,.6); font-size: .78rem; font-weight: 500;
-        transition: .15s;
+        display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 8px 10px;
+        background: #fff; border: 2px solid var(--ink); border-radius: 0; color: var(--ink);
+        font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+        box-shadow: 2px 2px 0 var(--ink); transition: .12s;
     }
-    .btn-logout:hover { background: rgba(239,68,68,.2); border-color: rgba(239,68,68,.3); color: #fff; }
+    .btn-logout:hover { background: var(--red); color: #fff; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 
     /* ===================== MAIN ===================== */
     .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
 
     /* ===================== TOPBAR ===================== */
     .topbar {
-        height: var(--topbar-h); background: #fff; border-bottom: 1px solid var(--gray-200);
-        display: flex; align-items: center; padding: 0 28px; gap: 16px;
-        position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+        height: var(--topbar-h); background: #fff; border-bottom: 2px solid var(--ink);
+        display: flex; align-items: center; padding: 0 24px; gap: 16px;
+        position: sticky; top: 0; z-index: 100;
     }
-    .topbar-left { flex: 1; }
-    .topbar-title { font-size: 1.05rem; font-weight: 800; color: var(--gray-900); }
-    .topbar-sub { font-size: .75rem; color: var(--gray-500); margin-top: 1px; }
+    .topbar-left { flex: 1; min-width: 0; }
+    .topbar-title {
+        font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 400;
+        color: var(--ink); letter-spacing: .03em; text-transform: uppercase; line-height: 1.1;
+    }
+    .topbar-sub { font-size: .73rem; color: var(--gray-500); margin-top: 2px; font-weight: 500; }
     .topbar-right { display: flex; align-items: center; gap: 10px; }
     .topbar-btn {
-        width: 36px; height: 36px; border-radius: 50%; background: var(--gray-100);
-        border: none; display: grid; place-items: center; color: var(--gray-500);
-        transition: .15s; cursor: pointer; position: relative;
+        width: 38px; height: 38px; border-radius: 0; background: #fff;
+        border: 2px solid var(--ink); display: grid; place-items: center; color: var(--ink);
+        box-shadow: 2px 2px 0 var(--ink); transition: .12s; cursor: pointer; position: relative;
     }
-    .topbar-btn:hover { background: var(--gray-200); color: var(--gray-700); }
+    .topbar-btn:hover { background: var(--yellow); color: var(--ink); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
     .notif-dot {
-        position: absolute; top: 6px; right: 6px; width: 7px; height: 7px;
-        background: var(--danger); border-radius: 50%; border: 1.5px solid #fff;
+        position: absolute; top: 5px; right: 5px; width: 7px; height: 7px;
+        background: var(--red); border-radius: 0; border: 1.5px solid var(--ink);
     }
     .topbar-user {
-        display: flex; align-items: center; gap: 8px; padding: 5px 10px;
-        background: var(--gray-100); border-radius: 999px; cursor: pointer;
+        display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 5px;
+        background: #fff; border: 2px solid var(--ink); border-radius: 0; cursor: pointer;
+        box-shadow: 2px 2px 0 var(--ink);
     }
-    .topbar-user .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #fff; }
-    .topbar-user .uname { font-size: .8rem; font-weight: 600; color: var(--gray-700); }
+    .topbar-user .avatar {
+        width: 28px; height: 28px; border-radius: 0; background: var(--ink);
+        display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace;
+        font-size: .68rem; font-weight: 700; color: var(--yellow);
+    }
+    .topbar-user .uname { font-size: .78rem; font-weight: 700; color: var(--ink); text-transform: uppercase; }
     .role-badge {
-        font-size: .65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-        background: var(--navy); color: #fff;
+        font-family: 'IBM Plex Mono', monospace; font-size: .62rem; font-weight: 700;
+        padding: 2px 7px; border-radius: 0; border: 1.5px solid var(--ink);
+        background: var(--ink); color: var(--yellow); text-transform: uppercase; letter-spacing: .04em;
     }
-    .role-badge.driver { background: var(--blue); }
-    .role-badge.rider  { background: #0f766e; }
+    .role-badge.driver  { background: var(--yellow); color: var(--ink); }
+    .role-badge.rider   { background: var(--red); color: #fff; }
+    .role-badge.barista { background: #fff; color: var(--ink); }
 
     /* ===================== CONTENT ===================== */
-    .content { padding: 24px 28px; flex: 1; }
+    .content { padding: 24px 26px; flex: 1; }
 
     /* ===================== PAGE HEADER ===================== */
-    .page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 22px; gap: 12px; flex-wrap: wrap; }
-    .page-header h1 { font-size: 1.3rem; font-weight: 800; color: var(--gray-900); line-height: 1.2; }
-    .page-header p { font-size: .8rem; color: var(--gray-500); margin-top: 3px; }
+    .page-header {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        margin-bottom: 22px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); gap: 12px; flex-wrap: wrap;
+    }
+    .page-header h1 {
+        font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 400;
+        color: var(--ink); line-height: 1; letter-spacing: .02em; text-transform: uppercase;
+    }
+    .page-header p { font-size: .8rem; color: var(--gray-500); margin-top: 5px; font-weight: 500; }
 
     /* ===================== STAT CARDS ===================== */
-    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .stat-card {
-        background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
-        padding: 18px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+        background: #fff; border-radius: 0; border: 2px solid var(--ink);
+        padding: 18px 18px 16px; box-shadow: var(--shadow-md); position: relative; overflow: hidden;
     }
     .stat-card::before {
-        content: ''; position: absolute; right: -16px; top: -16px;
-        width: 64px; height: 64px; border-radius: 50%;
+        content: ''; position: absolute; right: 0; top: 0;
+        width: 14px; height: 14px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
     }
-    .stat-card.blue::before { background: rgba(26,86,219,.08); }
-    .stat-card.green::before { background: rgba(16,185,129,.08); }
-    .stat-card.orange::before { background: rgba(245,158,11,.08); }
-    .stat-card.purple::before { background: rgba(139,92,246,.08); }
+    .stat-card.blue::before   { background: var(--yellow); }
+    .stat-card.green::before  { background: var(--mint); }
+    .stat-card.orange::before { background: var(--red); }
+    .stat-card.purple::before { background: var(--ink); }
     .stat-icon {
-        width: 40px; height: 40px; border-radius: 10px;
+        width: 40px; height: 40px; border-radius: 0; border: 2px solid var(--ink);
         display: grid; place-items: center; margin-bottom: 12px;
     }
-    .stat-card.blue .stat-icon { background: var(--blue-soft); color: var(--blue); }
-    .stat-card.green .stat-icon { background: #d1fae5; color: #065f46; }
-    .stat-card.orange .stat-icon { background: var(--accent-soft); color: #92400e; }
-    .stat-card.purple .stat-icon { background: #ede9fe; color: #5b21b6; }
-    .stat-value { font-size: 1.45rem; font-weight: 800; color: var(--gray-900); line-height: 1; }
-    .stat-label { font-size: .72rem; color: var(--gray-500); font-weight: 500; margin-top: 4px; }
-    .stat-trend { font-size: .72rem; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 3px; }
-    .stat-trend.up { color: var(--success); }
-    .stat-trend.down { color: var(--danger); }
+    .stat-card.blue .stat-icon   { background: var(--yellow); color: var(--ink); }
+    .stat-card.green .stat-icon  { background: var(--mint); color: var(--ink); }
+    .stat-card.orange .stat-icon { background: var(--red); color: #fff; }
+    .stat-card.purple .stat-icon { background: var(--ink); color: var(--yellow); }
+    .stat-value {
+        font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: 1.7rem; font-weight: 400;
+        color: var(--ink); line-height: 1.05; letter-spacing: .02em; font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+        font-family: 'IBM Plex Mono', monospace; font-size: .68rem; color: var(--gray-500);
+        font-weight: 700; margin-top: 6px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .stat-trend { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; font-weight: 700; margin-top: 6px; display: flex; align-items: center; gap: 3px; }
+    .stat-trend.up { color: #15803d; }
+    .stat-trend.down { color: var(--red); }
 
     /* ===================== CARDS ===================== */
-    .card { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow); overflow: hidden; }
-    .card-header { padding: 16px 20px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .card-header h3 { font-size: .9rem; font-weight: 700; color: var(--gray-900); }
-    .card-body { padding: 20px; }
+    .card { background: #fff; border-radius: 0; border: 2px solid var(--ink); box-shadow: var(--shadow-md); overflow: hidden; }
+    .card-header {
+        padding: 13px 18px; border-bottom: 2px solid var(--ink); background: #fff;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .card-header h3 { font-size: .86rem; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+    .card-body { padding: 18px; }
 
     /* ===================== GRID LAYOUTS ===================== */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -207,136 +247,172 @@
     @media(max-width: 1100px) { .grid-2, .grid-3, .grid-col-7-5, .grid-col-6-6 { grid-template-columns: 1fr; } }
 
     /* ===================== BADGES ===================== */
-    .badge { padding: 3px 10px; border-radius: 999px; font-size: .68rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-    .badge-green { background: #d1fae5; color: #065f46; }
-    .badge-blue { background: var(--blue-soft); color: #1e40af; }
-    .badge-red { background: #fee2e2; color: #991b1b; }
-    .badge-orange { background: var(--accent-soft); color: #92400e; }
-    .badge-gray { background: var(--gray-100); color: var(--gray-700); }
-    .badge-navy { background: var(--navy); color: #fff; }
+    .badge {
+        padding: 3px 8px; border-radius: 0; border: 1.5px solid var(--ink);
+        font-family: 'IBM Plex Mono', monospace; font-size: .64rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .04em;
+        display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .badge-green  { background: var(--mint); color: var(--ink); }
+    .badge-blue   { background: var(--yellow); color: var(--ink); }
+    .badge-red    { background: var(--red); color: #fff; }
+    .badge-orange { background: #fed7aa; color: var(--ink); }
+    .badge-gray   { background: var(--gray-100); color: var(--ink); }
+    .badge-navy   { background: var(--ink); color: var(--yellow); }
 
     /* ===================== BUTTONS ===================== */
-    .btn { padding: 9px 18px; border-radius: 10px; font-size: .82rem; font-weight: 600; cursor: pointer; border: none; transition: all .15s; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-mid); box-shadow: 0 4px 12px rgba(13,27,62,.3); transform: translateY(-1px); }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-blue:hover { background: #1d4ed8; transform: translateY(-1px); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover { background: #059669; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #dc2626; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--gray-200); }
-    .btn-outline:hover { background: var(--gray-50); border-color: var(--navy); }
-    .btn-ghost { background: transparent; color: var(--gray-500); }
-    .btn-ghost:hover { background: var(--gray-100); color: var(--gray-700); }
-    .btn-sm { padding: 6px 12px; font-size: .75rem; border-radius: 8px; }
-    .btn-xs { padding: 4px 9px; font-size: .7rem; border-radius: 6px; }
+    .btn {
+        padding: 9px 16px; border-radius: 0; font-size: .76rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
+        border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+        transition: all .12s; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-primary { background: var(--yellow); color: var(--ink); }
+    .btn-primary:hover { background: #f5dc00; color: var(--ink); }
+    .btn-blue { background: var(--ink); color: #fff; }
+    .btn-blue:hover { background: var(--red); color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; color: #fff; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: #dc2626; color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+    .btn-outline:hover { background: var(--yellow); color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid transparent; box-shadow: none; }
+    .btn-ghost:hover { background: var(--yellow); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+    .btn-sm { padding: 6px 12px; font-size: .72rem; border-radius: 0; }
+    .btn-xs { padding: 4px 9px; font-size: .68rem; border-radius: 0; }
 
     /* ===================== FORMS ===================== */
     .form-group { margin-bottom: 18px; }
-    .form-label { display: block; font-size: .8rem; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
-    .form-control {
-        width: 100%; padding: 10px 13px; border: 1.5px solid var(--gray-200);
-        border-radius: 10px; font-size: .85rem; font-family: inherit; transition: .15s;
-        background: #fff; color: var(--gray-900);
+    .form-label {
+        display: block; font-family: 'IBM Plex Mono', monospace; font-size: .72rem; font-weight: 700;
+        color: var(--ink); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em;
     }
-    .form-control:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,219,.1); }
+    .form-control {
+        width: 100%; padding: 10px 12px; border: 2px solid var(--ink);
+        border-radius: 0; font-size: .85rem; font-family: inherit; transition: .12s;
+        background: #fff; color: var(--ink);
+    }
+    .form-control:focus { outline: none; border-color: var(--ink); background: #fffef5; box-shadow: 3px 3px 0 var(--yellow); }
     .form-control::placeholder { color: var(--gray-400); }
     select.form-control { cursor: pointer; }
     textarea.form-control { resize: vertical; min-height: 90px; }
-    .form-hint { font-size: .72rem; color: var(--gray-400); margin-top: 4px; }
+    .form-hint { font-size: .72rem; color: var(--gray-500); margin-top: 4px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
     /* ===================== ALERTS ===================== */
-    .alert { padding: 12px 16px; border-radius: 10px; font-size: .82rem; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 10px; }
-    .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-    .alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .alert-warning { background: var(--accent-soft); color: #92400e; border: 1px solid #fcd34d; }
-    .alert-info { background: var(--blue-soft); color: #1e40af; border: 1px solid #bfdbfe; }
+    .alert {
+        padding: 12px 16px; border-radius: 0; border: 2px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink); font-size: .82rem; font-weight: 600;
+        margin-bottom: 18px; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .alert-success { background: var(--mint); color: var(--ink); }
+    .alert-danger { background: var(--red); color: #fff; }
+    .alert-warning { background: var(--yellow); color: var(--ink); }
+    .alert-info { background: #fff; color: var(--ink); }
 
     /* ===================== TABLE ===================== */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: .825rem; }
     thead th {
-        background: var(--gray-50); padding: 10px 16px; text-align: left;
-        font-size: .68rem; font-weight: 700; color: var(--gray-500);
-        text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
-        border-bottom: 1px solid var(--gray-200);
+        background: var(--ink); padding: 11px 16px; text-align: left;
+        font-family: 'IBM Plex Mono', monospace; font-size: .66rem; font-weight: 700; color: #fff;
+        text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
+        border-bottom: 2px solid var(--ink);
     }
-    tbody td { padding: 12px 16px; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+    tbody td { padding: 12px 16px; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: var(--gray-50); }
+    tbody tr:hover { background: #fffef0; }
 
     /* ===================== PAGINATION ===================== */
-    .pagination { display: flex; gap: 4px; align-items: center; justify-content: flex-end; margin-top: 16px; }
-    .page-link { padding: 6px 11px; border-radius: 7px; font-size: .78rem; border: 1px solid var(--gray-200); color: var(--gray-700); transition: .15s; }
-    .page-link:hover, .page-link.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pagination { display: flex; gap: 5px; align-items: center; justify-content: flex-end; margin-top: 16px; }
+    .page-link {
+        padding: 6px 11px; border-radius: 0; font-family: 'IBM Plex Mono', monospace; font-size: .75rem;
+        font-weight: 700; border: 2px solid var(--ink); background: #fff; color: var(--ink); transition: .12s;
+    }
+    .page-link:hover, .page-link.active { background: var(--yellow); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 
     /* ===================== RUTE STEPS ===================== */
     .rute-steps { display: flex; flex-direction: column; gap: 0; }
     .rute-step { display: flex; gap: 14px; position: relative; }
-    .rute-step:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 36px; bottom: -4px; width: 2px; background: var(--gray-200); }
-    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: .78rem; display: grid; place-items: center; flex-shrink: 0; margin-top: 6px; border: 2px solid var(--blue-soft); }
-    .step-num.done { background: var(--success); color: #fff; border-color: var(--success); }
-    .step-num.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .rute-step:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 38px; bottom: -4px; width: 2px; background: var(--ink); }
+    .step-num {
+        width: 32px; height: 32px; border-radius: 0; background: #fff; color: var(--ink);
+        font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .78rem;
+        display: grid; place-items: center; flex-shrink: 0; margin-top: 6px; border: 2px solid var(--ink);
+    }
+    .step-num.done { background: var(--mint); color: var(--ink); border-color: var(--ink); }
+    .step-num.active { background: var(--red); color: #fff; border-color: var(--ink); }
     .step-body { flex: 1; padding: 8px 0 18px; }
-    .step-body h4 { font-size: .875rem; font-weight: 700; color: var(--gray-900); }
+    .step-body h4 { font-size: .875rem; font-weight: 700; color: var(--ink); text-transform: uppercase; }
     .step-body p { font-size: .78rem; color: var(--gray-500); margin-top: 2px; }
 
     /* ===================== SPECIAL: ACTIVE KUNJUNGAN ===================== */
     .kunjungan-hero {
-        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-        border-radius: var(--radius-lg); padding: 22px 24px; color: #fff;
-        position: relative; overflow: hidden; margin-bottom: 20px;
+        background: var(--ink); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow);
+        border-radius: 0; padding: 22px 24px; color: #fff;
+        position: relative; overflow: hidden; margin-bottom: 22px;
     }
-    .kunjungan-hero::after { content: ''; position: absolute; right: -28px; bottom: -28px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.14) 0%, transparent 70%); pointer-events: none; }
-    .kunjungan-hero .kj-status { font-size: .68rem; font-weight: 700; letter-spacing: .1em; color: #4ade80; margin-bottom: 4px; }
-    .kunjungan-hero h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 2px; }
-    .kunjungan-hero p { font-size: .8rem; opacity: .75; }
+    .kunjungan-hero .kj-status {
+        font-family: 'IBM Plex Mono', monospace; font-size: .68rem; font-weight: 700;
+        letter-spacing: .1em; color: var(--yellow); margin-bottom: 6px; text-transform: uppercase;
+    }
+    .kunjungan-hero h2 {
+        font-family: 'Anton', 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 400;
+        letter-spacing: .02em; text-transform: uppercase; margin-bottom: 3px;
+    }
+    .kunjungan-hero p { font-size: .8rem; opacity: .82; }
 
     /* ===================== TIPS CARD ===================== */
     .tips-card {
-        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-        border-radius: var(--radius-lg); padding: 18px 20px; color: #fff;
+        background: var(--yellow); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+        border-radius: 0; padding: 18px 20px; color: var(--ink);
         display: flex; align-items: center; gap: 16px; margin-top: 20px;
     }
-    .tips-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .tips-icon {
+        width: 44px; height: 44px; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+        display: grid; place-items: center; flex-shrink: 0;
+    }
     .tips-body { flex: 1; }
-    .tips-body h4 { font-size: .875rem; font-weight: 700; margin-bottom: 4px; }
-    .tips-body p { font-size: .78rem; opacity: .8; line-height: 1.5; }
+    .tips-body h4 { font-size: .88rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 3px; }
+    .tips-body p { font-size: .79rem; line-height: 1.5; }
 
     /* ===================== EMPTY STATE ===================== */
-    .empty-state { text-align: center; padding: 48px 20px; color: var(--gray-400); }
-    .empty-state .ei { width: 58px; height: 58px; border-radius: 16px; background: var(--gray-100); color: var(--gray-400); display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
-    .empty-state p { font-size: .85rem; }
+    .empty-state { text-align: center; padding: 44px 20px; color: var(--gray-500); }
+    .empty-state .ei {
+        width: 56px; height: 56px; border-radius: 0; border: 2px solid var(--ink);
+        background: var(--yellow); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+    }
+    .empty-state p { font-size: .85rem; font-weight: 600; }
 
-    /* ===================== LOCATION CARD (wireframe style) ===================== */
+    /* ===================== LOCATION CARD (BRUTALIST GRID) ===================== */
     .lokasi-list-item {
         display: flex; align-items: center; gap: 12px; padding: 12px;
-        border: 1px solid var(--gray-200); border-radius: 10px; margin-bottom: 10px;
-        background: #fff; transition: .15s;
+        border: 2px solid var(--ink); border-radius: 0; margin-bottom: 10px;
+        background: #fff; transition: .12s;
     }
-    .lokasi-list-item:hover { border-color: var(--blue); box-shadow: var(--shadow-md); }
+    .lokasi-list-item:hover { background: #fffef0; box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
     .lokasi-thumb {
-        width: 52px; height: 52px; border-radius: 8px; background: var(--blue-soft);
-        display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0;
+        width: 48px; height: 48px; border-radius: 0; border: 2px solid var(--ink); background: var(--yellow);
+        color: var(--ink); display: grid; place-items: center; flex-shrink: 0;
     }
     .lokasi-info { flex: 1; }
-    .lokasi-info strong { font-size: .875rem; font-weight: 700; display: block; }
+    .lokasi-info strong { font-size: .86rem; font-weight: 700; display: block; text-transform: uppercase; }
     .lokasi-info span { font-size: .75rem; color: var(--gray-500); }
 
     /* ===================== INPUT GROUP ===================== */
     .input-group { position: relative; }
     .input-group .form-control { padding-left: 36px; }
-    .input-group .ig-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: .9rem; }
+    .input-group .ig-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ink); font-size: .9rem; }
 
     /* ===================== EXPORT / ACTION BAR ===================== */
     .action-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     /* ===================== SCROLLBAR ===================== */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 999px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--ink); }
 
     @media(max-width:768px) {
         .sidebar { transform: translateX(-100%); }
@@ -344,8 +420,8 @@
         .content { padding: 16px; }
     }
     .notif-dropdown {
-        display: none; position: absolute; right: 0; top: 46px; width: 330px;
-        background: #fff; border: 1px solid var(--gray-200); border-radius: 14px;
+        display: none; position: absolute; right: 0; top: 46px; width: 340px;
+        background: #fff; border: 2px solid var(--ink); border-radius: 0;
         box-shadow: var(--shadow-lg); z-index: 999; overflow: hidden;
     }
     .notif-dropdown.open { display: block; }
@@ -356,14 +432,14 @@
 <!-- ========== SIDEBAR ========== -->
 <aside class="sidebar">
     <div class="sidebar-brand">
-        <!-- SVG LOGO: White Map Pin + Coffee Bean (Wireframe) -->
+        <!-- SVG LOGO: Swiss Ink Pin + Coffee Bean -->
         <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 3C11.925 3 7 7.925 7 14C7 21.2 18 33 18 33C18 33 29 21.2 29 14C29 7.925 24.075 3 18 3Z" fill="#ffffff"/>
-            <ellipse cx="18" cy="14" rx="5.2" ry="6.5" transform="rotate(-18 18 14)" fill="#0d1b3e"/>
-            <path d="M16.2 8.2C18.2 11.5 17.8 16.5 19.8 19.8" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M18 3C11.925 3 7 7.925 7 14C7 21.2 18 33 18 33C18 33 29 21.2 29 14C29 7.925 24.075 3 18 3Z" fill="#0a0a0a"/>
+            <ellipse cx="18" cy="14" rx="5.2" ry="6.5" transform="rotate(-18 18 14)" fill="#ffe600"/>
+            <path d="M16.2 8.2C18.2 11.5 17.8 16.5 19.8 19.8" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
         <div class="brand-text">
-            <h2>BrewSpot</h2>
+            <h2>BREWSPOT.</h2>
             <span>coffee | on the move</span>
         </div>
     </div>
@@ -413,6 +489,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                 Rider
             </a>
+            <a href="{{ route('owner.barista.index') }}" class="nav-link {{ request()->routeIs('owner.barista.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                Barista
+            </a>
+            <a href="{{ route('owner.produksi.index') }}" class="nav-link {{ request()->routeIs('owner.produksi.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+                Produksi Barista
+            </a>
             <a href="{{ route('owner.restock.index') }}" class="nav-link {{ request()->routeIs('owner.restock.*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                 Restock Lapangan
@@ -442,6 +526,20 @@
             <a href="{{ route('rider.riwayat') }}" class="nav-link {{ request()->routeIs('rider.riwayat') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 Riwayat Pengantaran
+            </a>
+        @elseif(auth()->user()->isBarista())
+            <div class="nav-label">Menu Barista</div>
+            <a href="{{ route('barista.dashboard') }}" class="nav-link {{ request()->routeIs('barista.dashboard') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="{{ route('barista.produksi.index') }}" class="nav-link {{ request()->routeIs('barista.produksi.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                Produksi Produk
+            </a>
+            <a href="{{ route('barista.stok') }}" class="nav-link {{ request()->routeIs('barista.stok') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                Stok & Kebutuhan
             </a>
         @else
             <div class="nav-label">Main Menu</div>
@@ -498,7 +596,7 @@
         </div>
         <div class="topbar-right">
             @auth
-            <button type="button" id="topbarAiBtn" class="topbar-btn" title="Tanya Brew.AI" aria-label="Buka Brew.AI" style="background:#eff6ff;border:1.5px solid #bfdbfe;box-shadow:0 3px 10px rgba(26,86,219,.12)">
+            <button type="button" id="topbarAiBtn" class="topbar-btn" title="Tanya Brew.AI" aria-label="Buka Brew.AI" style="background:var(--yellow);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)">
                 <x-brewai-avatar :size="24" :animated="true" />
             </button>
             @php
@@ -511,16 +609,16 @@
                 <button type="button" class="topbar-btn" onclick="document.getElementById('notifDropdown').classList.toggle('open')" title="Notifikasi" style="position:relative">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     @if($unreadNotifCount > 0)
-                    <span style="position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:.62rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff">{{ $unreadNotifCount > 9 ? '9+' : $unreadNotifCount }}</span>
+                    <span style="position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:0;background:var(--red);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.62rem;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--ink)">{{ $unreadNotifCount > 9 ? '9+' : $unreadNotifCount }}</span>
                     @endif
                 </button>
                 <div id="notifDropdown" class="notif-dropdown">
-                    <div style="padding:12px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between">
-                        <strong style="font-size:.85rem;color:var(--navy)">Notifikasi @if($unreadNotifCount > 0)<span class="badge badge-blue" style="margin-left:4px">{{ $unreadNotifCount }} baru</span>@endif</strong>
+                    <div style="padding:12px 16px;border-bottom:2px solid var(--ink);background:var(--yellow);display:flex;align-items:center;justify-content:space-between">
+                        <strong style="font-size:.82rem;color:var(--ink);text-transform:uppercase;letter-spacing:.04em">Notifikasi @if($unreadNotifCount > 0)<span class="badge badge-navy" style="margin-left:4px">{{ $unreadNotifCount }} baru</span>@endif</strong>
                         @if($unreadNotifCount > 0)
                         <form method="POST" action="{{ route('notifications.read-all') }}">
                             @csrf
-                            <button type="submit" style="background:none;border:none;color:var(--blue);font-size:.72rem;font-weight:600;cursor:pointer">Tandai dibaca</button>
+                            <button type="submit" style="background:#fff;border:1.5px solid var(--ink);padding:2px 8px;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:700;text-transform:uppercase;cursor:pointer">Tandai dibaca</button>
                         </form>
                         @endif
                     </div>
@@ -528,21 +626,21 @@
                         @forelse($navNotifs as $nf)
                         <form method="POST" action="{{ route('notifications.read', $nf) }}" style="margin:0">
                             @csrf
-                            <button type="submit" style="width:100%;text-align:left;background:{{ $nf->is_read ? '#fff' : '#eff6ff' }};border:none;border-bottom:1px solid var(--gray-100);padding:11px 16px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:.15s" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='{{ $nf->is_read ? '#fff' : '#eff6ff' }}'">
-                                <span style="width:30px;height:30px;border-radius:9px;background:{{ $nf->type === 'warning' ? 'var(--accent-soft)' : ($nf->type === 'success' ? '#d1fae5' : 'var(--blue-soft)') }};color:{{ $nf->type === 'warning' ? '#92400e' : ($nf->type === 'success' ? '#065f46' : 'var(--blue)') }};display:grid;place-items:center;flex-shrink:0"><x-icon :name="$nf->icon ?: 'bell'" :size="15" /></span>
+                            <button type="submit" style="width:100%;text-align:left;background:{{ $nf->is_read ? '#fff' : '#fffbeb' }};border:none;border-bottom:1px solid var(--gray-200);padding:11px 16px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:.12s" onmouseover="this.style.background='#fff9c4'" onmouseout="this.style.background='{{ $nf->is_read ? '#fff' : '#fffbeb' }}'">
+                                <span style="width:30px;height:30px;border-radius:0;border:1.5px solid var(--ink);background:{{ $nf->type === 'warning' ? 'var(--yellow)' : ($nf->type === 'success' ? 'var(--mint)' : '#fff') }};color:var(--ink);display:grid;place-items:center;flex-shrink:0"><x-icon :name="$nf->icon ?: 'bell'" :size="15" /></span>
                                 <div style="flex:1;min-width:0">
                                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                                        <span style="font-size:.78rem;font-weight:{{ $nf->is_read ? '600' : '800' }};color:var(--gray-900)">{{ $nf->title }}</span>
-                                        @if(!$nf->is_read)<span style="width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0"></span>@endif
+                                        <span style="font-size:.78rem;font-weight:700;color:var(--ink)">{{ $nf->title }}</span>
+                                        @if(!$nf->is_read)<span style="width:8px;height:8px;border-radius:0;background:var(--red);border:1px solid var(--ink);flex-shrink:0"></span>@endif
                                     </div>
                                     <div style="font-size:.73rem;color:var(--gray-500);margin-top:2px;line-height:1.35">{{ $nf->message }}</div>
-                                    <div style="font-size:.66rem;color:var(--gray-400);margin-top:3px">{{ $nf->created_at->diffForHumans() }}</div>
+                                    <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:var(--gray-400);margin-top:3px">{{ $nf->created_at->diffForHumans() }}</div>
                                 </div>
                             </button>
                         </form>
                         @empty
-                        <div style="padding:28px 16px;text-align:center;color:var(--gray-400);font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:8px">
-                            <span style="width:40px;height:40px;border-radius:12px;background:var(--gray-100);display:grid;place-items:center;color:var(--gray-400)"><x-icon name="bell" :size="18" /></span>
+                        <div style="padding:28px 16px;text-align:center;color:var(--gray-500);font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:8px">
+                            <span style="width:40px;height:40px;border-radius:0;border:2px solid var(--ink);background:var(--yellow);display:grid;place-items:center;color:var(--ink)"><x-icon name="bell" :size="18" /></span>
                             <span>Belum ada notifikasi</span>
                         </div>
                         @endforelse
@@ -552,7 +650,7 @@
             <div class="topbar-user">
                 <div class="avatar">{{ strtoupper(substr(auth()->user()->name,0,2)) }}</div>
                 <span class="uname">{{ Str::words(auth()->user()->name, 1, '') }}</span>
-                <span class="role-badge {{ auth()->user()->isDriver() ? 'driver' : (auth()->user()->isRider() ? 'rider' : '') }}">{{ auth()->user()->isOwner() ? 'Pemilik Usaha' : (auth()->user()->isRider() ? 'Rider' : 'Driver') }}</span>
+                <span class="role-badge {{ auth()->user()->isDriver() ? 'driver' : (auth()->user()->isRider() ? 'rider' : (auth()->user()->isBarista() ? 'barista' : '')) }}">{{ auth()->user()->isOwner() ? 'Pemilik Usaha' : (auth()->user()->isRider() ? 'Rider' : (auth()->user()->isBarista() ? 'Barista' : 'Driver')) }}</span>
             </div>
             @endauth
         </div>

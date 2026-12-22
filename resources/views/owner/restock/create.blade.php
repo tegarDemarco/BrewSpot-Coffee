@@ -81,9 +81,13 @@
 @endsection
 
 @push('scripts')
+@php
+    $restockMenusJson = $menus->map(fn($m) => ['id' => $m->id, 'nama' => $m->nama_menu, 'satuan' => 'cup', 'stok' => $m->stok_produksi])->values();
+    $restockBahanJson = $bahanBaku->map(fn($b) => ['id' => $b->id, 'nama' => $b->nama_bahan, 'satuan' => $b->satuan, 'stok' => $b->stok])->values();
+@endphp
 <script>
-const restockMenus = @json($menus->map(fn($m) => ['id' => $m->id, 'nama' => $m->nama_menu, 'satuan' => 'cup'])->values());
-const restockBahan = @json($bahanBaku->map(fn($b) => ['id' => $b->id, 'nama' => $b->nama_bahan, 'satuan' => $b->satuan, 'stok' => $b->stok])->values());
+const restockMenus = @json($restockMenusJson);
+const restockBahan = @json($restockBahanJson);
 let itemIdx = 0;
 
 document.getElementById('driverSelect').addEventListener('change', function () {
@@ -95,7 +99,7 @@ document.getElementById('driverSelect').addEventListener('change', function () {
 
 function buildOptions(type) {
     if (type === 'menu') {
-        return restockMenus.map(m => `<option value="${m.id}" data-satuan="${m.satuan}">${m.nama} (cup)</option>`).join('');
+        return restockMenus.map(m => `<option value="${m.id}" data-satuan="${m.satuan}">${m.nama} (stok produksi: ${m.stok} cup)</option>`).join('');
     }
     return restockBahan.map(b => `<option value="${b.id}" data-satuan="${b.satuan}">${b.nama} (sisa ${b.stok} ${b.satuan})</option>`).join('');
 }
@@ -104,10 +108,10 @@ function addRestockItem() {
     itemIdx++;
     const idx = itemIdx;
     document.getElementById('restock-items-container').insertAdjacentHTML('beforeend', `
-        <div class="rs-item-row" style="border:1.5px solid var(--gray-200);border-radius:10px;padding:12px;margin-bottom:10px">
+        <div class="rs-item-row" style="border:2px solid var(--ink);padding:12px;margin-bottom:10px;background:#fff">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-                <strong style="font-size:.8rem;color:var(--blue)">Item #${idx}</strong>
-                <button type="button" onclick="this.closest('.rs-item-row').remove()" style="background:#fee2e2;border:none;border-radius:6px;padding:2px 8px;color:#991b1b;font-size:.72rem">Hapus</button>
+                <strong style="font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--ink);text-transform:uppercase">Item #${idx}</strong>
+                <button type="button" onclick="this.closest('.rs-item-row').remove()" style="background:var(--red);border:1.5px solid var(--ink);padding:2px 8px;color:#fff;font-size:.72rem;font-weight:700">Hapus</button>
             </div>
             <div style="display:grid;grid-template-columns:130px 1fr;gap:8px;margin-bottom:8px">
                 <select name="items[${idx}][item_type]" class="form-control rs-type" required>

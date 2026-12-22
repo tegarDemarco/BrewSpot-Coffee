@@ -19,7 +19,7 @@
                 <td style="color:var(--gray-400)">{{ $riders->firstItem() + $i }}</td>
                 <td>
                     <div style="display:flex;align-items:center;gap:10px">
-                        <div style="width:36px;height:36px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;flex-shrink:0">{{ strtoupper(substr($r->name,0,2)) }}</div>
+                        <div style="width:36px;height:36px;border:2px solid var(--ink);background:var(--red);color:#fff;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:700;flex-shrink:0">{{ strtoupper(substr($r->name,0,2)) }}</div>
                         <div><strong>{{ $r->name }}</strong></div>
                     </div>
                 </td>

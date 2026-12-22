@@ -36,21 +36,24 @@
 
     $restockMarkers = $openRestocks->map(function ($r) {
         $loc = $r->lokasiMangkal;
-        if (! $loc || $loc->latitude === null || $loc->longitude === null) return null;
+        $gpsValid = \App\Models\LokasiMangkal::isWithinWonosobo($r->driver_latitude, $r->driver_longitude);
+        $lat = $gpsValid ? $r->driver_latitude : $loc?->latitude;
+        $lng = $gpsValid ? $r->driver_longitude : $loc?->longitude;
+        if (! \App\Models\LokasiMangkal::isWithinWonosobo($lat, $lng)) return null;
         return [
             'id' => 'r_' . $r->id,
             'kind' => 'restock',
             'kode' => $r->kode_restock,
             'driver' => $r->driver->name ?? 'Driver',
-            'lokasi' => $loc->nama_lokasi,
-            'alamat' => $loc->alamat,
+            'lokasi' => $loc->nama_lokasi ?? 'Koordinat GPS Driver',
+            'alamat' => $loc->alamat ?? 'Lokasi real-time perangkat driver',
             'status' => $r->status,
             'status_label' => $r->status_label,
             'prioritas' => $r->prioritas,
             'items_count' => $r->items->count(),
             'url' => route('rider.restock.show', $r),
-            'latitude' => (float) $loc->latitude,
-            'longitude' => (float) $loc->longitude,
+            'latitude' => (float) $lat,
+            'longitude' => (float) $lng,
         ];
     })->filter()->values();
 @endphp
@@ -89,7 +92,7 @@
             <div class="card-body" style="padding:12px;max-height:240px;overflow-y:auto">
                 @forelse($openRestocks as $r)
                 <div class="lokasi-list-item" style="cursor:pointer" onclick="window.focusRiderMarker('r_{{ $r->id }}')">
-                    <div class="lokasi-thumb" style="width:42px;height:42px;background:{{ $r->prioritas==='mendesak' ? '#fee2e2' : 'var(--accent-soft)' }};color:{{ $r->prioritas==='mendesak' ? 'var(--danger)' : '#92400e' }}">
+                    <div class="lokasi-thumb" style="width:42px;height:42px;background:{{ $r->prioritas==='mendesak' ? 'var(--red)' : 'var(--yellow)' }};color:{{ $r->prioritas==='mendesak' ? '#fff' : 'var(--ink)' }}">
                         <x-icon name="truck" :size="18" />
                     </div>
                     <div class="lokasi-info">
@@ -110,7 +113,7 @@
             <div class="card-body" style="padding:12px;max-height:220px;overflow-y:auto">
                 @forelse($activeDrivers as $k)
                 <div class="lokasi-list-item" style="cursor:pointer" onclick="window.focusRiderMarker('k_{{ $k->id }}')">
-                    <div class="lokasi-thumb" style="width:42px;height:42px;background:#d1fae5;color:#065f46"><x-icon name="map-pin" :size="18" /></div>
+                    <div class="lokasi-thumb" style="width:42px;height:42px;background:var(--mint);color:var(--ink)"><x-icon name="map-pin" :size="18" /></div>
                     <div class="lokasi-info">
                         <strong>{{ $k->driver->name ?? 'Driver' }}</strong>
                         <span>{{ $k->lokasiMangkal->nama_lokasi ?? '-' }} • sejak {{ $k->waktu_mulai?->format('H:i') }}</span>
@@ -164,10 +167,10 @@
         }).addTo(map);
         m.bindPopup(`
             <div>
-                <strong style="color:#0d1b3e;font-size:13px">${window.BrewSpotOSM.escapeHtml(d.label)}</strong>
-                <div style="font-size:11px;color:#065f46;font-weight:700;margin:3px 0">Sedang Mangkal sejak ${window.BrewSpotOSM.escapeHtml(d.mulai)}</div>
-                <div style="font-size:11.5px;color:#475569">${window.BrewSpotOSM.escapeHtml(d.lokasi)}<br>${window.BrewSpotOSM.escapeHtml(d.alamat)}</div>
-                <div style="font-size:11px;color:#64748b;margin-top:5px">HP: ${window.BrewSpotOSM.escapeHtml(d.phone)}</div>
+                <strong style="color:#0a0a0a;font-size:13px;text-transform:uppercase">${window.BrewSpotOSM.escapeHtml(d.label)}</strong>
+                <div style="font-size:11px;color:#14532d;font-weight:700;margin:3px 0">Sedang Mangkal sejak ${window.BrewSpotOSM.escapeHtml(d.mulai)}</div>
+                <div style="font-size:11.5px;color:#52524c">${window.BrewSpotOSM.escapeHtml(d.lokasi)}<br>${window.BrewSpotOSM.escapeHtml(d.alamat)}</div>
+                <div style="font-size:11px;color:#52524c;margin-top:5px">HP: ${window.BrewSpotOSM.escapeHtml(d.phone)}</div>
             </div>
         `, { className: 'bs-osm-popup' });
         markerMap[d.id] = { marker: m, pt };
@@ -182,10 +185,10 @@
         }).addTo(map);
         m.bindPopup(`
             <div>
-                <strong style="color:#0d1b3e;font-size:13px">${window.BrewSpotOSM.escapeHtml(r.kode)}</strong>
-                <div style="font-size:11.5px;color:#475569;margin:3px 0">Driver: <strong>${window.BrewSpotOSM.escapeHtml(r.driver)}</strong> (${r.items_count} item)</div>
-                <div style="font-size:11px;color:#64748b;margin-bottom:7px">${window.BrewSpotOSM.escapeHtml(r.lokasi)} • ${window.BrewSpotOSM.escapeHtml(r.status_label)}</div>
-                <a href="${window.BrewSpotOSM.escapeHtml(r.url)}" style="background:#0d1b3e;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none">Buka Restock</a>
+                <strong style="color:#0a0a0a;font-size:13px">${window.BrewSpotOSM.escapeHtml(r.kode)}</strong>
+                <div style="font-size:11.5px;color:#52524c;margin:3px 0">Driver: <strong>${window.BrewSpotOSM.escapeHtml(r.driver)}</strong> (${r.items_count} item)</div>
+                <div style="font-size:11px;color:#52524c;margin-bottom:7px">${window.BrewSpotOSM.escapeHtml(r.lokasi)} • ${window.BrewSpotOSM.escapeHtml(r.status_label)}</div>
+                <a href="${window.BrewSpotOSM.escapeHtml(r.url)}" style="background:#ffe600;color:#0a0a0a;border:1.5px solid #0a0a0a;padding:4px 9px;font-size:11px;font-weight:700;text-decoration:none;text-transform:uppercase">Buka Restock</a>
             </div>
         `, { className: 'bs-osm-popup' });
         markerMap[r.id] = { marker: m, pt };

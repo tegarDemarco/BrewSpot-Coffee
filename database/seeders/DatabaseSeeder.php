@@ -1,6 +1,6 @@
 <?php
 namespace Database\Seeders;
-use App\Models\{User, LokasiMangkal, Menu, Rute, RuteDetail, Kunjungan, Sale, SaleDetail, Restock, RestockItem};
+use App\Models\{User, LokasiMangkal, Menu, MenuProduction, Rute, RuteDetail, Kunjungan, Sale, SaleDetail, Restock, RestockItem};
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
@@ -23,6 +23,11 @@ class DatabaseSeeder extends Seeder {
         $rider1 = User::create([
             'name' => 'Andi Pratama', 'email' => 'rider@brewspot.id',
             'password' => Hash::make('password'), 'role' => 'rider', 'is_active' => true, 'phone' => '083456789012',
+        ]);
+
+        $barista1 = User::create([
+            'name' => 'Raka Wijaya', 'email' => 'barista@brewspot.id',
+            'password' => Hash::make('password'), 'role' => 'barista', 'is_active' => true, 'phone' => '084567890123',
         ]);
 
         // Lokasi (Kabupaten Wonosobo, Jawa Tengah - OpenStreetMap)
@@ -99,8 +104,16 @@ class DatabaseSeeder extends Seeder {
             ['Cokelat Panas', 'Minuman cokelat hangat', 12000, 'non-kopi'],
         ];
         $menus = [];
-        foreach ($menuData as $m) {
-            $menus[] = Menu::create(['nama_menu'=>$m[0],'deskripsi'=>$m[1],'harga'=>$m[2],'kategori'=>$m[3],'is_active'=>true]);
+        foreach ($menuData as $idx => $m) {
+            $menus[] = Menu::create([
+                'nama_menu' => $m[0],
+                'deskripsi' => $m[1],
+                'harga' => $m[2],
+                'kategori' => $m[3],
+                'stok_produksi' => $idx === 2 ? 6 : 25,
+                'stok_minimum' => 10,
+                'is_active' => true,
+            ]);
         }
 
         // Rute + data historis
@@ -167,6 +180,20 @@ class DatabaseSeeder extends Seeder {
             'nama_item' => $menus[1]->nama_menu,
             'qty' => 20,
             'satuan' => 'cup',
+        ]);
+
+        // Sample Produksi Barista
+        MenuProduction::create([
+            'barista_id' => $barista1->id,
+            'menu_id' => $menus[1]->id,
+            'qty_hasil' => 25,
+            'satuan' => 'cup',
+            'stok_ditambahkan' => true,
+            'bahan_dipotong' => false,
+            'status' => 'selesai',
+            'catatan' => 'Batch pagi siap dikirim rider ke titik mangkal.',
+            'waktu_produksi' => now()->subHours(2),
+            'waktu_selesai' => now()->subHour(),
         ]);
     }
 }
